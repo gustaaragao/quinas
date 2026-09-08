@@ -1,0 +1,12 @@
+/--
+Programa 3:
+O código a seguir implementa funções e algoritmos importantes de Aritmética Binária e Teoria dos Números.
+
+Recursos Utilizados:
+1. 
+--/
+
+-- Função Main
+++ [ numero Main [] :
+    [ Bissecao [0,0 | 5,0 | 0,001 | MinhaFuncao] ]
+]

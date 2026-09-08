@@ -1,0 +1,27 @@
+- Literais e Tipos:
+    - Numerais inteiros em decimal (ex.: 42) e em binário (0b10101).
+    - Numerais reais com vírgula decimal (ex.: 3,1415).
+    - Booleanos (V e F).
+    - Tipos primitivos nas declarações: numero e booleano.
+- Identificadores:
+    - Pelo menos 2 letras (sem números, sem _, sem acentos).
+    - Funções começando obrigatoriamente com letra maiúscula.
+    - Variáveis/parâmetros comuns.
+- Operadores Aritméticos:
+    - Soma +, subtração/unário -, multiplicação ., divisão real /, divisão inteira //, resto \, potência ’.
+- Operadores Relacionais e Lógicos:
+    - Maior >>, menor <<, igualdade ==.
+    - E ^, ou v, não unário ¬.
+    - Precedência com < e >.
+- Estruturas Sintáticas:
+    - Ponto de entrada executável: ++ [ ... ].
+    - Funções com parâmetros múltiplos (separador |) e funções sem parâmetros ($\epsilon$).
+    - Guardas com múltiplos ramos e o caso padrão: [ (|| exp = exp)+ (|| '#' = exp) ].
+    - Bloco de expressões com declaração de constantes locais: [ [¨ tipo ID [exp] ] exp ].
+    - Funções de alta ordem:
+        - Assinatura como parâmetro de função: tipo IDFUNCAO [ parametros_assinatura ].
+        - Passagem de identificador de função (IDFUNCAO) como argumento em uma chamada.
+    - Funções matemáticas predefinidas da linguagem (Seno, Cosseno, Tangente, Logaritmo).
+    - Comentários:
+        - Linha: -- no início da linha.
+        - Bloco: /-- e --/.

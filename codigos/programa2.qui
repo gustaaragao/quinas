@@ -1,0 +1,25 @@
+/--
+Programa 2:
+O código a seguir implementa o Método da Bisseção que consiste em uma técnica numérica iterativa 
+usada para encontrar a raiz de uma função contínua dividindo repetidamente um intervalo ao meio.
+
+Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bissecao.html
+
+Recursos Utilizados:
+1. 
+--/
+
+[ numero Funcao [numero xx] : 
+    [ <xx ^ 2,0> - 4,0 ]        -- xx ^ 2 - 4
+]
+
+[ numero Bissecao [numero aa | numero bb | numero tol | numero Funcao [numero]] : 
+    [ 
+
+    ]
+]
+
+-- Função Main
+++ [ numero Main [] :
+    [ Bissecao [0,0 | 5,0 | 0,001 | MinhaFuncao] ]
+]
