@@ -19,6 +19,8 @@ Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bis
 /-- 
 Função maluca: f(x) = (sen(x) * cos(x) * tan(x)) - log10(x)^2
 
+Veja que o domínio de f(x) é (0, INFINITO).
+
 Fiz o plot da função no WolframAlpha:
 https://www.wolframalpha.com/input?i=%28%5Csin%28x%29*%5Ccos%28x%29%29-%5Clog%28x%29%5E%7B2%7D
 
@@ -65,5 +67,5 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
 
 -- Função Main
 ++ [ numero Main [] :
-    [ Bissecao [MinhaFuncao | 0,0 | 5,0 | 0,001 | 500] ]
+    [ Bissecao [MinhaFuncao | 0,1 | 5,0 | 0,001 | 500] ]
 ]
