@@ -4,22 +4,66 @@ O código a seguir implementa o Método da Bisseção que consiste em uma técni
 usada para encontrar a raiz de uma função contínua dividindo repetidamente um intervalo ao meio.
 
 Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bissecao.html
-
-Recursos Utilizados:
-1. 
 --/
 
-[ numero Funcao [numero xx] : 
-    [ <xx ^ 2,0> - 4,0 ]        -- xx ^ 2 - 4
+-- Função para calcular o valor absoluto de um número x
+[ numero ValorAbsoluto [numero xx] : 
+    [
+        [
+            || <xx << 0> = <-1> . xx
+            || # = xx
+        ]
+    ]
 ]
 
-[ numero Bissecao [numero aa | numero bb | numero tol | numero Funcao [numero]] : 
-    [ 
+/-- 
+Função maluca: f(x) = (sen(x) * cos(x) * tan(x)) - log10(x)^2
 
+Fiz o plot da função no WolframAlpha:
+https://www.wolframalpha.com/input?i=%28%5Csin%28x%29*%5Ccos%28x%29%29-%5Clog%28x%29%5E%7B2%7D
+
+Note que nossa função maluca ela é contínua no intervalo que estamos passando, então podemos usar
+o método da bisseção.
+
+Essa função é uma trapaça para usar todos os operadores, seguinda
+a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa medida."
+--/
+[ numero MinhaFuncao [numero xx] :
+    [ 
+        [ ¨ numero valSeno [ Seno [xx] ] ]
+        [ ¨ numero valCosseno [ Cosseno [xx] ] ]
+        [ ¨ numero valTangente [ Tangente [xx] ] ]
+        [ ¨ numero valLog [ Logaritmo [xx] ] ]
+
+        < <valSeno . valCosseno . valTangente> - < <valLog> ‘ 0b10 > >
+    ]
+]
+
+-- Implementação do Método da Bisseção
+[ numero Bissecao [
+    numero Funcao [numero] | numero aa | numero bb | 
+    numero tol | numero maxIter
+] : 
+    [
+        [ ¨ numero offset [ ValorAbsoluto [ bb - aa ] / 2 ] ]
+        [ ¨ numero pp [ aa + offset ] ]
+        [ ¨ numero fa [ Funcao [aa] ] ]
+        [ ¨ numero fp [ Funcao [pp] ] ]
+
+        [
+            -- Caso eu encontre a resposta, retorne a resposta
+            || <fp == 0> = pp
+            || <offset << tol> = pp
+            -- Caso eu ultrapasse a quantidade máxima de iterações 
+            || <maxIter == 0> = pp
+            -- Passo recursivo:
+            || < <fa . fp> >> 0 > = Bissecao[ Funcao | pp | bb | tol | maxIter - 1 ]
+            || # = Bissecao[ Funcao | aa | pp | tol | maxIter - 1 ]
+        ]
     ]
 ]
 
 -- Função Main
 ++ [ numero Main [] :
-    [ Bissecao [0,0 | 5,0 | 0,001 | MinhaFuncao] ]
+    [ Bissecao [MinhaFuncao | 0,0 | 5,0 | 0,001 | 500] ]
 ]

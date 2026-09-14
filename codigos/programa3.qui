@@ -1,12 +1,91 @@
 /--
 Programa 3:
-O código a seguir implementa funções e algoritmos importantes de Aritmética Binária e Teoria dos Números.
+O código a seguir implementa funções e operadores importantes da Aritmética Binária.
 
-Recursos Utilizados:
-1. 
+AND NOT, OR, XOR
+
+Os operadores de shift já estão implementados, pois >> equivale a dividir por 2 (de forma inteira)
+e << equivale a multiplicar por 2.
 --/
+
+-- Fazer a operação a & b (and bit a bit)
+[ numero And [numero aa | numero bb | numero qtdBits] : 
+    [
+        -- Verifico se o bit menos significativo de aa e bb está ativo ou não
+        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
+        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [
+            -- Caso Base
+            || <qtdBits == 0> = 0
+            -- Ambos os bits menos significativos estão ativos?
+            || <xx ^ yy> = 1 + <2 . And [ aa // 2 | bb // 2 | qtdBits - 1]> 
+            || # = 2 . And [ aa // 2 | bb // 2 | qtdBits - 1]
+        ]
+    ]
+]
+
+-- Fazer a operação ~a (negação bit a bit)
+[ numero Not [numero aa | numero qtdBits] : 
+    [
+        -- Verifico se o bit menos significativo de aa está ativo ou não
+        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
+        [
+            -- Caso Base
+            || <qtdBits == 0> = 0
+            -- Ambos os bits menos significativos estão ativos?
+            || <¬xx> = 1 + <2 . Not [ aa // 2 | qtdBits - 1]> 
+            || # = 2 . Not [ aa // 2 | qtdBits - 1]
+        ]
+    ]
+]
+
+-- Como eu tenho o AND e NOT implementados, eu poderia apenas utilizar 
+-- eles para fazer as demais portas
+
+-- Fazer a operação a | b (or)
+[ numero Or [numero aa | numero bb | numero qtdBits] : 
+    [
+        -- Verifico se o bit menos significativo de aa e bb está ativo ou não
+        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
+        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [
+            -- Caso Base
+            || <qtdBits == 0> = 0
+            -- Ambos os bits menos significativos estão ativos?
+            || <xx v yy> = 1 + <2 . Or [ aa // 2 | bb // 2 | qtdBits - 1]> 
+            || # = 2 . Or [ aa // 2 | bb // 2 | qtdBits - 1]
+        ]
+    ]
+]
+
+-- Fazer a operação a ^ b (xor)
+[ numero Xor [numero aa | numero bb | numero qtdBits] : 
+    [
+        -- Verifico se o bit menos significativo de aa e bb está ativo ou não
+        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
+        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [
+            -- Caso Base
+            || <qtdBits == 0> = 0
+            -- Ambos os bits menos significativos estão ativos?
+            || <xx == yy> = 2 . Xor [ aa // 2 | bb // 2 | qtdBits - 1] 
+            || # = 1 + <2 . Xor [ aa // 2 | bb // 2 | qtdBits - 1]>
+        ]
+    ]
+]
 
 -- Função Main
 ++ [ numero Main [] :
-    [ Bissecao [0,0 | 5,0 | 0,001 | MinhaFuncao] ]
+    [ 
+        -- Teste com a = 1100 (12) e b = 1010 (10), em 4 bits
+        -- (a OR b) = (a AND b) + (a XOR b)
+        --   And = 1000 = 8   Or = 1110 = 14   Xor = 0110 = 6
+        --   logo 14 - <8 + 6> = 0
+        -- Not(a) + a = 2^n - 1   (n = 4  ->  15)
+        --   Not(1100) = 0011 = 3   ->   <3 + 12> - 15 = 0
+        -- A resposta esperada é 0
+        < Or [0b1100 | 0b1010 | 4] - < And [0b1100 | 0b1010 | 4] + Xor [0b1100 | 0b1010 | 4] > >
+        +
+        < < Not [0b1100 | 4] + 0b1100 > - 15 >
+    ]
 ]
