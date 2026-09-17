@@ -19,13 +19,10 @@ Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bis
 /-- 
 Função maluca: f(x) = (sen(x) * cos(x) * tan(x)) - log10(x)^2
 
-Veja que o domínio de f(x) é (0, INFINITO).
+Veja que o domínio contínuo de f(x) é (0, INFINITO).
 
 Fiz o plot da função no WolframAlpha:
 https://www.wolframalpha.com/input?i=%28%5Csin%28x%29*%5Ccos%28x%29%29-%5Clog%28x%29%5E%7B2%7D
-
-Note que nossa função maluca ela é contínua no intervalo que estamos passando, então podemos usar
-o método da bisseção.
 
 Essa função é uma trapaça para usar todos os operadores, seguinda
 a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa medida."
@@ -37,7 +34,7 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
         [ ¨ numero valTangente [ Tangente [xx] ] ]
         [ ¨ numero valLog [ Logaritmo [xx] ] ]
 
-        < <valSeno . valCosseno . valTangente> - < <valLog> ‘ 0b10 > >
+        < <valSeno . valCosseno . valTangente> - < <valLog> ‘ 2 > >
     ]
 ]
 

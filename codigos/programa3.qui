@@ -2,7 +2,7 @@
 Programa 3:
 O código a seguir implementa funções e operadores importantes da Aritmética Binária.
 
-AND NOT, OR, XOR
+AND, NOT, OR e XOR
 
 Os operadores de shift já estão implementados, pois >> equivale a dividir por 2 (de forma inteira)
 e << equivale a multiplicar por 2.
@@ -38,9 +38,6 @@ e << equivale a multiplicar por 2.
         ]
     ]
 ]
-
--- Como eu tenho o AND e NOT implementados, eu poderia apenas utilizar 
--- eles para fazer as demais portas
 
 -- Fazer a operação a | b (or)
 [ numero Or [numero aa | numero bb | numero qtdBits] : 

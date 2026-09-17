@@ -1,13 +1,11 @@
 /--
 Programa 1:
-O código a seguir implementa funções importantes de um Lançamento Horizontal Oblíquo,
-utilizando as fórmulas aprendidas na disciplina de Física 1
 
-Recursos Utilizados:
-1. 
 --/
+
+
 
 -- Função Principal Main
 ++ [ numero Main [] :
-    [ Bissecao [0,0 | 5,0 | 0,001 | MinhaFuncao] ]
+
 ]
