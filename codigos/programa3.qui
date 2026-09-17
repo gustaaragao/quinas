@@ -12,8 +12,8 @@ e << equivale a multiplicar por 2.
 [ numero And [numero aa | numero bb | numero qtdBits] : 
     [
         -- Verifico se o bit menos significativo de aa e bb está ativo ou não
-        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
-        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [ booleano xx [ <aa \ 2> == 1 ] ]
+        [ booleano yy [ <bb \ 2> == 1 ] ]
         [
             -- Caso Base
             || <qtdBits == 0> = 0
@@ -28,7 +28,7 @@ e << equivale a multiplicar por 2.
 [ numero Not [numero aa | numero qtdBits] : 
     [
         -- Verifico se o bit menos significativo de aa está ativo ou não
-        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
+        [ booleano xx [ <aa \ 2> == 1 ] ]
         [
             -- Caso Base
             || <qtdBits == 0> = 0
@@ -43,8 +43,8 @@ e << equivale a multiplicar por 2.
 [ numero Or [numero aa | numero bb | numero qtdBits] : 
     [
         -- Verifico se o bit menos significativo de aa e bb está ativo ou não
-        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
-        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [ booleano xx [ <aa \ 2> == 1 ] ]
+        [ booleano yy [ <bb \ 2> == 1 ] ]
         [
             -- Caso Base
             || <qtdBits == 0> = 0
@@ -59,8 +59,8 @@ e << equivale a multiplicar por 2.
 [ numero Xor [numero aa | numero bb | numero qtdBits] : 
     [
         -- Verifico se o bit menos significativo de aa e bb está ativo ou não
-        [ ¨ booleano xx [ <aa \ 2> == 1 ] ]
-        [ ¨ booleano yy [ <bb \ 2> == 1 ] ]
+        [ booleano xx [ <aa \ 2> == 1 ] ]
+        [ booleano yy [ <bb \ 2> == 1 ] ]
         [
             -- Caso Base
             || <qtdBits == 0> = 0
