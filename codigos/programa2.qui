@@ -29,10 +29,10 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
 --/
 [ numero MinhaFuncao [numero xx] :
     [ 
-        [ numero valSeno [ Seno [xx] ] ]
-        [ numero valCosseno [ Cosseno [xx] ] ]
-        [ numero valTangente [ Tangente [xx] ] ]
-        [ numero valLog [ Logaritmo [xx] ] ]
+        [ ¨ numero valSeno [ Seno [xx] ] ]
+        [ ¨ numero valCosseno [ Cosseno [xx] ] ]
+        [ ¨ numero valTangente [ Tangente [xx] ] ]
+        [ ¨ numero valLog [ Logaritmo [xx] ] ]
 
         < <valSeno . valCosseno . valTangente> - < <valLog> ´ 2 > >
     ]
@@ -44,10 +44,10 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
     numero tol | numero maxIter
 ] : 
     [
-        [ numero offset [ ValorAbsoluto [ bb - aa ] / 2 ] ]
-        [ numero pp [ aa + offset ] ]
-        [ numero fa [ Funcao [aa] ] ]
-        [ numero fp [ Funcao [pp] ] ]
+        [ ¨ numero offset [ ValorAbsoluto [ bb - aa ] / 2 ] ]
+        [ ¨ numero pp [ aa + offset ] ]
+        [ ¨ numero fa [ Funcao [aa] ] ]
+        [ ¨ numero fp [ Funcao [pp] ] ]
 
         [
             -- Caso eu encontre a resposta, retorne a resposta
