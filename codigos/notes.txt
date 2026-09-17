@@ -1,7 +1,7 @@
 - Literais e Tipos:
     - Numerais inteiros em decimal (ex.: 42) e em binário (0b10101). (ok)
     - Numerais reais com vírgula decimal (ex.: 3,1415). (ok)
-    - Booleanos (V e F).
+    - Booleanos (V e F). (ok)
     - Tipos primitivos nas declarações: numero e booleano. (ok)
 - Identificadores:
     - Pelo menos 2 letras (sem números, sem _, sem acentos). (ok)
