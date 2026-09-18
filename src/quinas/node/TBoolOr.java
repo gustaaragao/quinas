@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TAnd extends Token
+public final class TBoolOr extends Token
 {
-    public TAnd()
+    public TBoolOr()
     {
-        super.setText("^");
+        super.setText("v");
     }
 
-    public TAnd(int line, int pos)
+    public TBoolOr(int line, int pos)
     {
-        super.setText("^");
+        super.setText("v");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TAnd extends Token
     @Override
     public Object clone()
     {
-      return new TAnd(getLine(), getPos());
+      return new TBoolOr(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTAnd(this);
+        ((Analysis) sw).caseTBoolOr(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TAnd text.");
+        throw new RuntimeException("Cannot change TBoolOr text.");
     }
 }

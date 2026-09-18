@@ -105,7 +105,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTNumeroDecimal(TNumeroDecimal node)
+    public void caseTNumeroReal(TNumeroReal node)
     {
         defaultCase(node);
     }
@@ -117,7 +117,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTNumero(TNumero node)
+    public void caseTNumeroDecimal(TNumeroDecimal node)
     {
         defaultCase(node);
     }
@@ -195,19 +195,85 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTAnd(TAnd node)
+    public void caseTBoolAnd(TBoolAnd node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTNot(TNot node)
+    public void caseTBoolNot(TBoolNot node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTOr(TOr node)
+    public void caseTBoolOr(TBoolOr node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTParEsq(TParEsq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTParDir(TParDir node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTModificadorConstante(TModificadorConstante node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTModificadorFuncMain(TModificadorFuncMain node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTColchEsq(TColchEsq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTColchDir(TColchDir node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTBarraDupla(TBarraDupla node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTIgual(TIgual node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTCerquilha(TCerquilha node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTSeparadorParam(TSeparadorParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTDoisPontos(TDoisPontos node)
     {
         defaultCase(node);
     }

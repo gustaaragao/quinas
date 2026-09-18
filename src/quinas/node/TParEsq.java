@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TNot extends Token
+public final class TParEsq extends Token
 {
-    public TNot()
+    public TParEsq()
     {
-        super.setText("¬");
+        super.setText("<");
     }
 
-    public TNot(int line, int pos)
+    public TParEsq(int line, int pos)
     {
-        super.setText("¬");
+        super.setText("<");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TNot extends Token
     @Override
     public Object clone()
     {
-      return new TNot(getLine(), getPos());
+      return new TParEsq(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTNot(this);
+        ((Analysis) sw).caseTParEsq(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TNot text.");
+        throw new RuntimeException("Cannot change TParEsq text.");
     }
 }

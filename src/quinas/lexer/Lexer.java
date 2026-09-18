@@ -424,6 +424,116 @@ public class Lexer
                     case 24:
                         {
                             @SuppressWarnings("hiding") Token token = new24(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 25:
+                        {
+                            @SuppressWarnings("hiding") Token token = new25(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 26:
+                        {
+                            @SuppressWarnings("hiding") Token token = new26(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 27:
+                        {
+                            @SuppressWarnings("hiding") Token token = new27(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 28:
+                        {
+                            @SuppressWarnings("hiding") Token token = new28(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 29:
+                        {
+                            @SuppressWarnings("hiding") Token token = new29(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 30:
+                        {
+                            @SuppressWarnings("hiding") Token token = new30(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 31:
+                        {
+                            @SuppressWarnings("hiding") Token token = new31(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 32:
+                        {
+                            @SuppressWarnings("hiding") Token token = new32(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 33:
+                        {
+                            @SuppressWarnings("hiding") Token token = new33(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 34:
+                        {
+                            @SuppressWarnings("hiding") Token token = new34(
+                                start_line + 1,
+                                start_pos + 1);
+                            pushBack(accept_length);
+                            this.pos = accept_pos;
+                            this.line = accept_line;
+                            return token;
+                        }
+                    case 35:
+                        {
+                            @SuppressWarnings("hiding") Token token = new35(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
@@ -459,9 +569,9 @@ public class Lexer
     Token new3(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TFalso(line, pos); }
     Token new4(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIdFuncao(text, line, pos); }
     Token new5(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIdConstante(text, line, pos); }
-    Token new6(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeroDecimal(text, line, pos); }
+    Token new6(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeroReal(text, line, pos); }
     Token new7(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeroBinario(text, line, pos); }
-    Token new8(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumero(text, line, pos); }
+    Token new8(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeroDecimal(text, line, pos); }
     Token new9(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TComentarioLinha(text, line, pos); }
     Token new10(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TComentarioBloco(text, line, pos); }
     Token new11(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TSoma(line, pos); }
@@ -474,10 +584,21 @@ public class Lexer
     Token new18(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TMaiorQue(line, pos); }
     Token new19(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TMenorQue(line, pos); }
     Token new20(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIgualdade(line, pos); }
-    Token new21(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TAnd(line, pos); }
-    Token new22(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNot(line, pos); }
-    Token new23(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TOr(line, pos); }
-    Token new24(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TVazio(text, line, pos); }
+    Token new21(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TBoolAnd(line, pos); }
+    Token new22(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TBoolNot(line, pos); }
+    Token new23(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TBoolOr(line, pos); }
+    Token new24(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TParEsq(line, pos); }
+    Token new25(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TParDir(line, pos); }
+    Token new26(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TModificadorConstante(line, pos); }
+    Token new27(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TModificadorFuncMain(line, pos); }
+    Token new28(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TColchEsq(line, pos); }
+    Token new29(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TColchDir(line, pos); }
+    Token new30(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TBarraDupla(line, pos); }
+    Token new31(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIgual(line, pos); }
+    Token new32(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TCerquilha(line, pos); }
+    Token new33(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TSeparadorParam(line, pos); }
+    Token new34(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TDoisPontos(line, pos); }
+    Token new35(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TVazio(text, line, pos); }
 
     private int getChar() throws IOException
     {
@@ -537,69 +658,77 @@ public class Lexer
     private static int[][][][] gotoTable;
 /*  {
         { // INITIAL
-            {{10, 10, 1}, {13, 13, 2}, {32, 32, 3}, {43, 43, 4}, {45, 45, 5}, {46, 46, 6}, {47, 47, 7}, {48, 48, 8}, {49, 57, 9}, {60, 60, 10}, {61, 61, 11}, {62, 62, 12}, {65, 69, 13}, {70, 70, 14}, {71, 85, 13}, {86, 86, 15}, {87, 90, 13}, {92, 92, 16}, {94, 94, 17}, {97, 97, 18}, {98, 98, 19}, {99, 109, 18}, {110, 110, 20}, {111, 117, 18}, {118, 118, 21}, {119, 122, 18}, {172, 172, 22}, {180, 180, 23}, },
+            {{10, 10, 1}, {13, 13, 2}, {32, 32, 3}, {35, 35, 4}, {43, 43, 5}, {45, 45, 6}, {46, 46, 7}, {47, 47, 8}, {48, 48, 9}, {49, 57, 10}, {58, 58, 11}, {60, 60, 12}, {61, 61, 13}, {62, 62, 14}, {65, 69, 15}, {70, 70, 16}, {71, 85, 15}, {86, 86, 17}, {87, 90, 15}, {91, 91, 18}, {92, 92, 19}, {93, 93, 20}, {94, 94, 21}, {97, 97, 22}, {98, 98, 23}, {99, 109, 22}, {110, 110, 24}, {111, 117, 22}, {118, 118, 25}, {119, 122, 22}, {124, 124, 26}, {168, 168, 27}, {172, 172, 28}, {180, 180, 29}, },
             {{10, 32, -2}, },
             {{10, 32, -2}, },
             {{10, 32, -2}, },
             {},
-            {{45, 45, 24}, },
+            {{43, 43, 30}, },
+            {{45, 45, 31}, },
             {},
-            {{45, 45, 25}, {47, 47, 26}, },
-            {{44, 44, 27}, {48, 57, 9}, {98, 98, 28}, },
-            {{44, 57, -10}, },
-            {{60, 60, 29}, },
-            {{61, 61, 30}, },
-            {{62, 62, 31}, },
-            {{65, 90, 32}, {97, 122, 33}, },
-            {{65, 122, -15}, },
-            {{65, 122, -15}, },
+            {{45, 45, 32}, {47, 47, 33}, },
+            {{44, 44, 34}, {48, 57, 10}, {98, 98, 35}, },
+            {{44, 57, -11}, },
             {},
-            {},
-            {{65, 90, 34}, {97, 122, 35}, },
-            {{65, 90, 34}, {97, 110, 35}, {111, 111, 36}, {112, 122, 35}, },
-            {{65, 90, 34}, {97, 116, 35}, {117, 117, 37}, {118, 122, 35}, },
-            {{65, 122, -20}, },
-            {},
-            {},
-            {{0, 9, 38}, {11, 12, 38}, {14, 65535, 38}, },
-            {{45, 45, 39}, },
-            {},
-            {{48, 57, 40}, },
-            {{48, 49, 41}, },
+            {{60, 60, 36}, },
+            {{61, 61, 37}, },
+            {{62, 62, 38}, },
+            {{65, 90, 39}, {97, 122, 40}, },
+            {{65, 122, -17}, },
+            {{65, 122, -17}, },
             {},
             {},
             {},
-            {{65, 122, -15}, },
-            {{65, 122, -15}, },
-            {{65, 122, -20}, },
-            {{65, 122, -20}, },
-            {{65, 110, -21}, {111, 111, 42}, {112, 122, 35}, },
-            {{65, 90, 34}, {97, 108, 35}, {109, 109, 43}, {110, 122, 35}, },
-            {{0, 65535, -26}, },
-            {{0, 44, 44}, {45, 45, 45}, {46, 65535, 44}, },
-            {{48, 57, 40}, },
-            {{48, 49, 41}, },
-            {{65, 90, 34}, {97, 107, 35}, {108, 108, 46}, {109, 122, 35}, },
-            {{65, 90, 34}, {97, 100, 35}, {101, 101, 47}, {102, 122, 35}, },
-            {{0, 65535, -41}, },
-            {{0, 44, 48}, {45, 45, 45}, {46, 46, 48}, {47, 47, 49}, {48, 65535, 48}, },
-            {{65, 100, -45}, {101, 101, 50}, {102, 122, 35}, },
-            {{65, 90, 34}, {97, 113, 35}, {114, 114, 51}, {115, 122, 35}, },
-            {{0, 65535, -41}, },
             {},
-            {{65, 90, 34}, {97, 97, 52}, {98, 122, 35}, },
-            {{65, 110, -21}, {111, 111, 53}, {112, 122, 35}, },
-            {{65, 90, 34}, {97, 109, 35}, {110, 110, 54}, {111, 122, 35}, },
-            {{65, 122, -20}, },
-            {{65, 110, -21}, {111, 111, 55}, {112, 122, 35}, },
-            {{65, 122, -20}, },
+            {{65, 90, 41}, {97, 122, 42}, },
+            {{65, 90, 41}, {97, 110, 42}, {111, 111, 43}, {112, 122, 42}, },
+            {{65, 90, 41}, {97, 116, 42}, {117, 117, 44}, {118, 122, 42}, },
+            {{65, 122, -24}, },
+            {{124, 124, 45}, },
+            {},
+            {},
+            {},
+            {},
+            {{0, 9, 46}, {11, 12, 46}, {14, 65535, 46}, },
+            {{45, 45, 47}, },
+            {},
+            {{48, 57, 48}, },
+            {{48, 49, 49}, },
+            {},
+            {},
+            {},
+            {{65, 122, -17}, },
+            {{65, 122, -17}, },
+            {{65, 122, -24}, },
+            {{65, 122, -24}, },
+            {{65, 110, -25}, {111, 111, 50}, {112, 122, 42}, },
+            {{65, 90, 41}, {97, 108, 42}, {109, 109, 51}, {110, 122, 42}, },
+            {},
+            {{0, 65535, -33}, },
+            {{0, 44, 52}, {45, 45, 53}, {46, 65535, 52}, },
+            {{48, 57, 48}, },
+            {{48, 49, 49}, },
+            {{65, 90, 41}, {97, 107, 42}, {108, 108, 54}, {109, 122, 42}, },
+            {{65, 90, 41}, {97, 100, 42}, {101, 101, 55}, {102, 122, 42}, },
+            {{0, 65535, -49}, },
+            {{0, 44, 56}, {45, 45, 53}, {46, 46, 56}, {47, 47, 57}, {48, 65535, 56}, },
+            {{65, 100, -53}, {101, 101, 58}, {102, 122, 42}, },
+            {{65, 90, 41}, {97, 113, 42}, {114, 114, 59}, {115, 122, 42}, },
+            {{0, 65535, -49}, },
+            {},
+            {{65, 90, 41}, {97, 97, 60}, {98, 122, 42}, },
+            {{65, 110, -25}, {111, 111, 61}, {112, 122, 42}, },
+            {{65, 90, 41}, {97, 109, 42}, {110, 110, 62}, {111, 122, 42}, },
+            {{65, 122, -24}, },
+            {{65, 110, -25}, {111, 111, 63}, {112, 122, 42}, },
+            {{65, 122, -24}, },
         }
     };*/
 
     private static int[][] accept;
 /*  {
         // INITIAL
-        {-1, 24, 24, 24, 11, 12, 13, 14, 8, 8, -1, -1, -1, -1, 3, 2, 15, 21, -1, -1, -1, 23, 22, 17, 9, -1, 16, -1, -1, 19, 20, 18, 4, 4, 5, 5, 5, 5, 9, -1, 6, 7, 5, 5, -1, -1, 5, 5, -1, 10, 5, 5, 5, 0, 5, 1, },
+        {-1, 35, 35, 35, 32, 11, 12, 13, 14, 8, 8, 34, 24, 31, 25, -1, 3, 2, 28, 15, 29, 21, -1, -1, -1, 23, 33, 26, 22, 17, 27, 9, -1, 16, -1, -1, 19, 20, 18, 4, 4, 5, 5, 5, 5, 30, 9, -1, 6, 7, 5, 5, -1, -1, 5, 5, -1, 10, 5, 5, 5, 0, 5, 1, },
 
     };*/
 

@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TOr extends Token
+public final class TIgual extends Token
 {
-    public TOr()
+    public TIgual()
     {
-        super.setText("v");
+        super.setText("=");
     }
 
-    public TOr(int line, int pos)
+    public TIgual(int line, int pos)
     {
-        super.setText("v");
+        super.setText("=");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TOr extends Token
     @Override
     public Object clone()
     {
-      return new TOr(getLine(), getPos());
+      return new TIgual(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTOr(this);
+        ((Analysis) sw).caseTIgual(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TOr text.");
+        throw new RuntimeException("Cannot change TIgual text.");
     }
 }

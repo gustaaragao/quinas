@@ -32,9 +32,9 @@ Tokens
 	id_constante = letra_minuscula letra+;
 
 	// Tipos primitivos
-	numero_decimal = digito+ ',' digito+;
+	numero_real = digito+ ',' digito+;
 	numero_binario = prefixo_binario binario+;
-	numero = digito+;
+	numero_decimal = digito+;
 
 	// Comentários
 	comentario_linha = '--' tudo_exceto_quebra*;
@@ -53,19 +53,32 @@ Tokens
 	menor_que = '<<';
 	igualdade = '==';
 
-	and = '^';
-	not = '¬'; 
-	or = 'v';
+	bool_and = '^';
+	bool_not = '¬';
+	bool_or = 'v';
+
+	// Símbolos de modificador de precedência
+	par_esq = '<';
+  	par_dir = '>';
+
+	// Modificadores
+	modificador_constante = '¨';
+	modificador_func_main = '++';
+
+	// Bloco e Guardas
+	colch_esq = '[';
+ 	colch_dir = ']';
+	barra_dupla = '||';
+	igual = '=';
+	cerquilha = '#';
 
 	// Função
-
-	// Bloco
-
-	// Guarda
+	separador_param = '|';
+	dois_pontos = ':';
 
 	// Vazio
 	vazio = (espaco | rc | nl)+;
 
 Ignored Tokens
-	vazio;
+	vazio, comentario_linha, comentario_bloco;
 
