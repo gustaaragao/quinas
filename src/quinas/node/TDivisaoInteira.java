@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TMenos extends Token
+public final class TDivisaoInteira extends Token
 {
-    public TMenos()
+    public TDivisaoInteira()
     {
-        super.setText("-");
+        super.setText("//");
     }
 
-    public TMenos(int line, int pos)
+    public TDivisaoInteira(int line, int pos)
     {
-        super.setText("-");
+        super.setText("//");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TMenos extends Token
     @Override
     public Object clone()
     {
-      return new TMenos(getLine(), getPos());
+      return new TDivisaoInteira(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTMenos(this);
+        ((Analysis) sw).caseTDivisaoInteira(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TMenos text.");
+        throw new RuntimeException("Cannot change TDivisaoInteira text.");
     }
 }

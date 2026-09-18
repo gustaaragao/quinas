@@ -9,12 +9,12 @@ public final class TMult extends Token
 {
     public TMult()
     {
-        super.setText("*");
+        super.setText(".");
     }
 
     public TMult(int line, int pos)
     {
-        super.setText("*");
+        super.setText(".");
         setLine(line);
         setPos(pos);
     }

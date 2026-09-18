@@ -9,7 +9,7 @@ public class Main
 	{
 		try
 		{
-			String arquivo = "teste/teste.calc";
+			String arquivo = args.length > 0 ? args[0] : "teste/teste.qui";
 
 			Lexer lexer =
 					new Lexer(

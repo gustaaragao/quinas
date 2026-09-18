@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TParDir extends Token
+public final class TVerdadeiro extends Token
 {
-    public TParDir()
+    public TVerdadeiro()
     {
-        super.setText(")");
+        super.setText("V");
     }
 
-    public TParDir(int line, int pos)
+    public TVerdadeiro(int line, int pos)
     {
-        super.setText(")");
+        super.setText("V");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TParDir extends Token
     @Override
     public Object clone()
     {
-      return new TParDir(getLine(), getPos());
+      return new TVerdadeiro(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTParDir(this);
+        ((Analysis) sw).caseTVerdadeiro(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TParDir text.");
+        throw new RuntimeException("Cannot change TVerdadeiro text.");
     }
 }

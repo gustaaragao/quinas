@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TDiv extends Token
+public final class TResto extends Token
 {
-    public TDiv()
+    public TResto()
     {
-        super.setText("/");
+        super.setText("\\");
     }
 
-    public TDiv(int line, int pos)
+    public TResto(int line, int pos)
     {
-        super.setText("/");
+        super.setText("\\");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TDiv extends Token
     @Override
     public Object clone()
     {
-      return new TDiv(getLine(), getPos());
+      return new TResto(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTDiv(this);
+        ((Analysis) sw).caseTResto(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TDiv text.");
+        throw new RuntimeException("Cannot change TResto text.");
     }
 }

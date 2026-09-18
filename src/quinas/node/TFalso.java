@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TMod extends Token
+public final class TFalso extends Token
 {
-    public TMod()
+    public TFalso()
     {
-        super.setText("%");
+        super.setText("F");
     }
 
-    public TMod(int line, int pos)
+    public TFalso(int line, int pos)
     {
-        super.setText("%");
+        super.setText("F");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TMod extends Token
     @Override
     public Object clone()
     {
-      return new TMod(getLine(), getPos());
+      return new TFalso(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTMod(this);
+        ((Analysis) sw).caseTFalso(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TMod text.");
+        throw new RuntimeException("Cannot change TFalso text.");
     }
 }

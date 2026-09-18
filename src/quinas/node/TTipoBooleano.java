@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TParEsq extends Token
+public final class TTipoBooleano extends Token
 {
-    public TParEsq()
+    public TTipoBooleano()
     {
-        super.setText("(");
+        super.setText("booleano");
     }
 
-    public TParEsq(int line, int pos)
+    public TTipoBooleano(int line, int pos)
     {
-        super.setText("(");
+        super.setText("booleano");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TParEsq extends Token
     @Override
     public Object clone()
     {
-      return new TParEsq(getLine(), getPos());
+      return new TTipoBooleano(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTParEsq(this);
+        ((Analysis) sw).caseTTipoBooleano(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TParEsq text.");
+        throw new RuntimeException("Cannot change TTipoBooleano text.");
     }
 }

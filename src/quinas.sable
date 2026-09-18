@@ -1,23 +1,71 @@
 Package quinas;
 
+// Léxico
 Helpers
 	digito = ['0' .. '9'];
+	binario = ['0' .. '1'];
+	prefixo_binario = '0b';
+
+	letra_maiuscula = ['A' .. 'Z'];
+	letra_minuscula =  ['a' .. 'z'];
+	letra = letra_minuscula | letra_maiuscula;
+	
+	virgula = ',';
 	espaco = ' ';
 	rc = 13;
 	nl = 10;
-	
-Tokens
-	numero = digito+;
-	soma = '+';
-	menos = '-';
-	mult = '*';
-	div = '/';
-	mod = '%';
-	par_esq = '(';
-	par_dir = ')';
-	arroba = '@';
-	vazio = (espaco | rc | nl)+;
 
+	tudo = [0 .. 0xffff];
+	tudo_exceto_quebra = [tudo - [rc + nl]];
+	tudo_exceto_traco = [tudo - '-'];
+	tudo_exceto_traco_barra = [tudo_exceto_traco - '/'];
+
+Tokens
+	// Palavras reservadas
+	tipo_numero = 'numero';
+	tipo_booleano = 'booleano';
+	verdadeiro = 'V';
+	falso = 'F';
+
+	// Identificadores
+	id_funcao = letra_maiuscula letra+;
+	id_constante = letra_minuscula letra+;
+
+	// Tipos primitivos
+	numero_decimal = digito+ ',' digito+;
+	numero_binario = prefixo_binario binario+;
+	numero = digito+;
+
+	// Comentários
+	comentario_linha = '--' tudo_exceto_quebra*;
+	comentario_bloco = '/--' (tudo_exceto_traco | '-'+ tudo_exceto_traco_barra)* '-'+ '/';
+
+	// Operadores
+	soma = '+';
+	sub = '-';
+	mult = '.';
+	divisao_real = '/';
+	resto = '\';
+	divisao_inteira = '//';
+	potencia = '´';
+
+	maior_que = '>>';
+	menor_que = '<<';
+	igualdade = '==';
+
+	and = '^';
+	not = '¬'; 
+	or = 'v';
+
+	// Função
+
+	// Bloco
+
+	// Guarda
+
+	// Vazio
+	vazio = (espaco | rc | nl)+;
 
 Ignored Tokens
 	vazio;
+

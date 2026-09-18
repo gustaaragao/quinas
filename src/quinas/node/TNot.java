@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class TArroba extends Token
+public final class TNot extends Token
 {
-    public TArroba()
+    public TNot()
     {
-        super.setText("@");
+        super.setText("¬");
     }
 
-    public TArroba(int line, int pos)
+    public TNot(int line, int pos)
     {
-        super.setText("@");
+        super.setText("¬");
         setLine(line);
         setPos(pos);
     }
@@ -22,18 +22,18 @@ public final class TArroba extends Token
     @Override
     public Object clone()
     {
-      return new TArroba(getLine(), getPos());
+      return new TNot(getLine(), getPos());
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseTArroba(this);
+        ((Analysis) sw).caseTNot(this);
     }
 
     @Override
     public void setText(@SuppressWarnings("unused") String text)
     {
-        throw new RuntimeException("Cannot change TArroba text.");
+        throw new RuntimeException("Cannot change TNot text.");
     }
 }

@@ -69,7 +69,67 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseTTipoNumero(TTipoNumero node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTTipoBooleano(TTipoBooleano node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTVerdadeiro(TVerdadeiro node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTFalso(TFalso node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTIdFuncao(TIdFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTIdConstante(TIdConstante node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTNumeroDecimal(TNumeroDecimal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTNumeroBinario(TNumeroBinario node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseTNumero(TNumero node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTComentarioLinha(TComentarioLinha node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTComentarioBloco(TComentarioBloco node)
     {
         defaultCase(node);
     }
@@ -81,7 +141,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTMenos(TMenos node)
+    public void caseTSub(TSub node)
     {
         defaultCase(node);
     }
@@ -93,31 +153,61 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTDiv(TDiv node)
+    public void caseTDivisaoReal(TDivisaoReal node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTMod(TMod node)
+    public void caseTResto(TResto node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTParEsq(TParEsq node)
+    public void caseTDivisaoInteira(TDivisaoInteira node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTParDir(TParDir node)
+    public void caseTPotencia(TPotencia node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTArroba(TArroba node)
+    public void caseTMaiorQue(TMaiorQue node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTMenorQue(TMenorQue node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTIgualdade(TIgualdade node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTAnd(TAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTNot(TNot node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTOr(TOr node)
     {
         defaultCase(node);
     }
