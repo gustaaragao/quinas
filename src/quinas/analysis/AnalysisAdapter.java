@@ -93,13 +93,19 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseTIdConstante(TIdConstante node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseTIdFuncao(TIdFuncao node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseTIdConstante(TIdConstante node)
+    public void caseTIdParametro(TIdParametro node)
     {
         defaultCase(node);
     }
@@ -220,12 +226,6 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseTParDir(TParDir node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseTModificadorConstante(TModificadorConstante node)
     {
         defaultCase(node);
     }
