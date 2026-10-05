@@ -29,12 +29,12 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
 --/
 [ numero MinhaFuncao [numero xx] :
     [ 
-        [ ¨ numero valSeno [ Seno [xx] ] ]
-        [ ¨ numero valCosseno [ Cosseno [xx] ] ]
-        [ ¨ numero valTangente [ Tangente [xx] ] ]
-        [ ¨ numero valLog [ Logaritmo [xx] ] ]
+        [ numero VALORSENO [ Seno [xx] ] ]
+        [ numero VALORCOSSENO [ Cosseno [xx] ] ]
+        [ numero VALORTANGENTE [ Tangente [xx] ] ]
+        [ numero VALORLOG [ Logaritmo [xx] ] ]
 
-        < <valSeno . valCosseno . valTangente> - < <valLog> ´ 2 > >
+        < <VALORSENO . VALORCOSSENO . VALORTANGENTE> - < <VALORLOG> ´ 2 > >
     ]
 ]
 
@@ -44,20 +44,20 @@ a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa
     numero tol | numero maxIter
 ] : 
     [
-        [ ¨ numero offset [ ValorAbsoluto [ bb - aa ] / 2 ] ]
-        [ ¨ numero pp [ aa + offset ] ]
-        [ ¨ numero fa [ Funcao [aa] ] ]
-        [ ¨ numero fp [ Funcao [pp] ] ]
+        [ numero OFFSET [ ValorAbsoluto [ bb - aa ] / 2 ] ]
+        [ numero PP [ aa + OFFSET ] ]
+        [ numero FA [ Funcao [aa] ] ]
+        [ numero FP [ Funcao [PP] ] ]
 
         [
             -- Caso eu encontre a resposta, retorne a resposta
-            || <fp == 0> = pp
-            || <offset << tol> = pp
+            || <FP == 0> = PP
+            || <OFFSET << tol> = PP
             -- Caso eu ultrapasse a quantidade máxima de iterações 
-            || <maxIter == 0> = pp
+            || <maxIter == 0> = PP
             -- Passo recursivo:
-            || < <fa . fp> >> 0 > = Bissecao[ Funcao | pp | bb | tol | maxIter - 1 ]
-            || # = Bissecao[ Funcao | aa | pp | tol | maxIter - 1 ]
+            || < <FA . FP> >> 0 > = Bissecao[ Funcao | PP | bb | tol | maxIter - 1 ]
+            || # = Bissecao[ Funcao | aa | PP | tol | maxIter - 1 ]
         ]
     ]
 ]
