@@ -27,6 +27,13 @@
 hs_err_pid*
 replay_pid*
 
+#Eclipse files
+**/.classpath
+**/.project
+**/module-info.java
+**/module-info.class
+bin/.gitignore
+
 # End of https://www.toptal.com/developers/gitignore/api/java
 
 # Generated using ignr.py - github.com/Antrikshy/ignr.py

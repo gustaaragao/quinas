@@ -15,8 +15,9 @@ public interface Analysis extends Switch
     void caseTTipoBooleano(TTipoBooleano node);
     void caseTVerdadeiro(TVerdadeiro node);
     void caseTFalso(TFalso node);
-    void caseTIdFuncao(TIdFuncao node);
     void caseTIdConstante(TIdConstante node);
+    void caseTIdFuncao(TIdFuncao node);
+    void caseTIdParametro(TIdParametro node);
     void caseTNumeroReal(TNumeroReal node);
     void caseTNumeroBinario(TNumeroBinario node);
     void caseTNumeroDecimal(TNumeroDecimal node);
@@ -37,7 +38,6 @@ public interface Analysis extends Switch
     void caseTBoolOr(TBoolOr node);
     void caseTParEsq(TParEsq node);
     void caseTParDir(TParDir node);
-    void caseTModificadorConstante(TModificadorConstante node);
     void caseTModificadorFuncMain(TModificadorFuncMain node);
     void caseTColchEsq(TColchEsq node);
     void caseTColchDir(TColchDir node);

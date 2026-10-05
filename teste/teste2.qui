@@ -1,0 +1,8 @@
+numero Funcao [ numero valor ]
+[
+	booleano PAR [valor \ 2 == 0]
+	[
+		|| PAR = valor / 2
+		|| # = <valor + 1> / 2
+	]
+]

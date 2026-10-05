@@ -14,7 +14,13 @@ Helpers
 	espaco = ' ';
 	rc = 13;
 	nl = 10;
-	
+	tab = 9;
+
+	tudo = [0 .. 0xffff];
+	tudo_exceto_quebra = [tudo - [rc + nl]];
+	tudo_exceto_traco = [tudo - '-'];
+	tudo_exceto_traco_barra = [tudo_exceto_traco - '/'];
+
 Tokens
 	// Palavras reservadas
 	tipo_numero = 'numero';
@@ -23,16 +29,57 @@ Tokens
 	falso = 'F';
 
 	// Identificadores
+	id_constante = letra_maiuscula letra_maiuscula+;
 	id_funcao = letra_maiuscula letra+;
-	id_constante = letra_minuscula letra+;
+	id_parametro = letra_minuscula letra_minuscula+;
 
 	// Tipos primitivos
-	numero_decimal = digito+ ',' digito+;
+	numero_real = digito+ ',' digito+;
 	numero_binario = prefixo_binario binario+;
-	numero = digito+;
+	numero_decimal = digito+;
 
-	vazio = (espaco | rc | nl)+;
+	// Comentários
+	comentario_linha = '--' tudo_exceto_quebra*;
+	comentario_bloco = '/--' (tudo_exceto_traco | '-'+ tudo_exceto_traco_barra)* '-'+ '/';
+
+	// Operadores
+	soma = '+';
+	sub = '-';
+	mult = '.';
+	divisao_real = '/';
+	resto = '\';
+	divisao_inteira = '//';
+	potencia = '´';
+
+	maior_que = '>>';
+	menor_que = '<<';
+	igualdade = '==';
+
+	bool_and = '^';
+	bool_not = '¬';
+	bool_or = 'v';
+
+	// Símbolos de modificador de precedência
+	par_esq = '<';
+  	par_dir = '>';
+
+	// Modificadores
+	modificador_func_main = '++';
+
+	// Bloco e Guardas
+	colch_esq = '[';
+ 	colch_dir = ']';
+	barra_dupla = '||';
+	igual = '=';
+	cerquilha = '#';
+
+	// Função
+	separador_param = '|';
+	dois_pontos = ':';
+
+	// Vazio
+	vazio = (espaco | rc | nl | tab)+;
 
 Ignored Tokens
-	vazio;
+	vazio, comentario_linha, comentario_bloco;
 
