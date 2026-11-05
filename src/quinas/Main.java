@@ -1,5 +1,6 @@
 package quinas;
 import quinas.lexer.*;
+import quinas.parser.*;
 import quinas.node.*;
 import java.io.*;
 
@@ -15,11 +16,9 @@ public class Main
 					new Lexer(
 							new PushbackReader(  
 									new FileReader(arquivo), 1024));			
-			Token token;
-			while(!((token = lexer.next()) instanceof EOF)) {
-				System.out.println(token.getClass());
-				System.out.println(" ( "+token.toString()+")");
-			}
+			Parser p = new Parser(lexer);
+			Start tree = p.parse();
+			tree.apply(new ASTPrinter());
 		}
 		catch(Exception e)
 		{

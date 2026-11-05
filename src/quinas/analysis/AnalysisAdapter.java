@@ -69,6 +69,90 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseStart(Start node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPrograma(APrograma node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecFuncao(ADecFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATipoNumTipo(ATipoNumTipo node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATipoBoolTipo(ATipoBoolTipo node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAListaMultListaParams(AListaMultListaParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOutrosParams(AOutrosParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOutroParam(AOutroParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAParamComumParam(AParamComumParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAVerdadeiroExp(AVerdadeiroExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFalsoExp(AFalsoExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseARealExp(ARealExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseABinExp(ABinExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecimalExp(ADecimalExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseTTipoNumero(TTipoNumero node)
     {
         defaultCase(node);

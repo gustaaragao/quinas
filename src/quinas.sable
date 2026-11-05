@@ -83,3 +83,21 @@ Tokens
 Ignored Tokens
 	vazio, comentario_linha, comentario_bloco;
 
+Productions
+	programa = dec_funcao+;
+	
+	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo id_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
+	
+	tipo =
+		{tipo_num} tipo_numero
+		|{tipo_bool} tipo_booleano;
+		
+	lista_params = {lista_mult} param outros_params;
+		
+	outros_params = outro_param*;
+	
+	outro_param = separador_param param;
+	
+	param = {param_comum} tipo id_parametro;
+		
+	exp = {verdadeiro} verdadeiro | {falso} falso | {real} numero_real | {bin} numero_binario | {decimal} numero_decimal;

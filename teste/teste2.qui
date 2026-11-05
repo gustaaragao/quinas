@@ -1,3 +1,9 @@
+-- minha função
+/--
+	Essa é a minha função
+--/
+/--/----/
+/----/--/
 numero Funcao [ numero valor ]
 [
 	booleano PAR [valor \ 2 == 0]

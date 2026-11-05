@@ -11,6 +11,21 @@ public interface Analysis extends Switch
     Object getOut(Node node);
     void setOut(Node node, Object o);
 
+    void caseStart(Start node);
+    void caseAPrograma(APrograma node);
+    void caseADecFuncao(ADecFuncao node);
+    void caseATipoNumTipo(ATipoNumTipo node);
+    void caseATipoBoolTipo(ATipoBoolTipo node);
+    void caseAListaMultListaParams(AListaMultListaParams node);
+    void caseAOutrosParams(AOutrosParams node);
+    void caseAOutroParam(AOutroParam node);
+    void caseAParamComumParam(AParamComumParam node);
+    void caseAVerdadeiroExp(AVerdadeiroExp node);
+    void caseAFalsoExp(AFalsoExp node);
+    void caseARealExp(ARealExp node);
+    void caseABinExp(ABinExp node);
+    void caseADecimalExp(ADecimalExp node);
+
     void caseTTipoNumero(TTipoNumero node);
     void caseTTipoBooleano(TTipoBooleano node);
     void caseTVerdadeiro(TVerdadeiro node);
