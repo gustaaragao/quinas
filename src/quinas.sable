@@ -90,7 +90,7 @@ Productions
 	
 	tipo =
 		{tipo_num} tipo_numero
-		|{tipo_bool} tipo_booleano;
+		| {tipo_bool} tipo_booleano;
 		
 	lista_params = {lista_mult} param outros_params;
 		
@@ -100,4 +100,12 @@ Productions
 	
 	param = {param_comum} tipo id_parametro;
 		
-	exp = {verdadeiro} verdadeiro | {falso} falso | {real} numero_real | {bin} numero_binario | {decimal} numero_decimal;
+	exp = 
+		{verdadeiro} verdadeiro
+		| {falso} falso 
+		| {real} numero_real 
+		| {bin} numero_binario 
+		| {decimal} numero_decimal
+		| {bloco_exp} colch_esq dec_const+ exp colch_dir;
+	
+	dec_const = [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq exp [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;

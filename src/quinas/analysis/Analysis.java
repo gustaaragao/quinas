@@ -25,6 +25,8 @@ public interface Analysis extends Switch
     void caseARealExp(ARealExp node);
     void caseABinExp(ABinExp node);
     void caseADecimalExp(ADecimalExp node);
+    void caseABlocoExpExp(ABlocoExpExp node);
+    void caseADecConst(ADecConst node);
 
     void caseTTipoNumero(TTipoNumero node);
     void caseTTipoBooleano(TTipoBooleano node);

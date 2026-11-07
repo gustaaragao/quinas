@@ -1,2 +1,2 @@
-++ [ numero Funcao [] : [F] ]
-[ numero Id [booleano jtem | booleano dado] : [V] ]
+++ [ numero Funcao [numero um] : [[[numero INTEIRO [3]] V]]]
+[numero Id [booleano jtem | booleano dado] : [V] ]

@@ -153,6 +153,18 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseABlocoExpExp(ABlocoExpExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecConst(ADecConst node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseTTipoNumero(TTipoNumero node)
     {
         defaultCase(node);

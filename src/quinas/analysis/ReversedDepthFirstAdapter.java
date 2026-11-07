@@ -372,4 +372,86 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         }
         outADecimalExp(node);
     }
+
+    public void inABlocoExpExp(ABlocoExpExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outABlocoExpExp(ABlocoExpExp node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseABlocoExpExp(ABlocoExpExp node)
+    {
+        inABlocoExpExp(node);
+        if(node.getColchDir() != null)
+        {
+            node.getColchDir().apply(this);
+        }
+        if(node.getExp() != null)
+        {
+            node.getExp().apply(this);
+        }
+        {
+            List<PDecConst> copy = new ArrayList<PDecConst>(node.getDecConst());
+            Collections.reverse(copy);
+            for(PDecConst e : copy)
+            {
+                e.apply(this);
+            }
+        }
+        if(node.getColchEsq() != null)
+        {
+            node.getColchEsq().apply(this);
+        }
+        outABlocoExpExp(node);
+    }
+
+    public void inADecConst(ADecConst node)
+    {
+        defaultIn(node);
+    }
+
+    public void outADecConst(ADecConst node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseADecConst(ADecConst node)
+    {
+        inADecConst(node);
+        if(node.getSegundoDir() != null)
+        {
+            node.getSegundoDir().apply(this);
+        }
+        if(node.getPrimeiroDir() != null)
+        {
+            node.getPrimeiroDir().apply(this);
+        }
+        if(node.getExp() != null)
+        {
+            node.getExp().apply(this);
+        }
+        if(node.getSegundoEsq() != null)
+        {
+            node.getSegundoEsq().apply(this);
+        }
+        if(node.getIdConstante() != null)
+        {
+            node.getIdConstante().apply(this);
+        }
+        if(node.getTipo() != null)
+        {
+            node.getTipo().apply(this);
+        }
+        if(node.getPrimeiroEsq() != null)
+        {
+            node.getPrimeiroEsq().apply(this);
+        }
+        outADecConst(node);
+    }
 }
