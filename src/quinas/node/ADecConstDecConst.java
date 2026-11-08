@@ -5,7 +5,7 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AAtribuicaoDecConst extends PDecConst
+public final class ADecConstDecConst extends PDecConst
 {
     private TColchEsq _primeiroEsq_;
     private PTipo _tipo_;
@@ -15,12 +15,12 @@ public final class AAtribuicaoDecConst extends PDecConst
     private TColchDir _primeiroDir_;
     private TColchDir _segundoDir_;
 
-    public AAtribuicaoDecConst()
+    public ADecConstDecConst()
     {
         // Constructor
     }
 
-    public AAtribuicaoDecConst(
+    public ADecConstDecConst(
         @SuppressWarnings("hiding") TColchEsq _primeiroEsq_,
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") TIdConstante _idConstante_,
@@ -49,7 +49,7 @@ public final class AAtribuicaoDecConst extends PDecConst
     @Override
     public Object clone()
     {
-        return new AAtribuicaoDecConst(
+        return new ADecConstDecConst(
             cloneNode(this._primeiroEsq_),
             cloneNode(this._tipo_),
             cloneNode(this._idConstante_),
@@ -62,7 +62,7 @@ public final class AAtribuicaoDecConst extends PDecConst
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAAtribuicaoDecConst(this);
+        ((Analysis) sw).caseADecConstDecConst(this);
     }
 
     public TColchEsq getPrimeiroEsq()

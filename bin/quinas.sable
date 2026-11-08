@@ -104,16 +104,33 @@ Productions
 	
 	outro_param = separador_param param;
 	
-	// Parametro de uma função
-	param = {param_comum} tipo id_parametro;
+	// Parametro de uma função (Declaração)
+	param =
+		{param_comum} tipo id_parametro
+		| {param_func} assinatura;
 		
-	// Nível mais baixo da expressão (atribuição e OU lógico)
-	exp =
-	{exp_or} termo_or
-	| {exp_const} dec_const exp;
+	assinatura =
+		{ass_func} tipo id_funcao colch_esq ass_params colch_dir;
+		
+	ass_params =
+		{ass_params} ass_param outros_ass_params*
+		| {ass_vazia};
+	
+	ass_param =
+		{ass_param_comum} tipo
+		| {ass_param_func} assinatura;
+		
+	outros_ass_params = {ass_params_separados} separador_param ass_param;
+	
+	// Nível mais baixo da expressão
+	exp = {atribuicao} atribuicao;
 	
 	// Declaração de uma constante
-	dec_const = {atribuicao} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+	atribuicao =
+		{termo_or} termo_or
+		| {exp_const} dec_const exp;
+	
+	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
 	
 	// Operadores lógicos 
 	termo_or =

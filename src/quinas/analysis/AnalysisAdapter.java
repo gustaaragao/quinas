@@ -129,19 +129,67 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAExpOrExp(AExpOrExp node)
+    public void caseAParamFuncParam(AParamFuncParam node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAExpConstExp(AExpConstExp node)
+    public void caseAAssFuncAssinatura(AAssFuncAssinatura node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAAtribuicaoDecConst(AAtribuicaoDecConst node)
+    public void caseAAssParamsAssParams(AAssParamsAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssVaziaAssParams(AAssVaziaAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamComumAssParam(AAssParamComumAssParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamFuncAssParam(AAssParamFuncAssParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAtribuicaoExp(AAtribuicaoExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoOrAtribuicao(ATermoOrAtribuicao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAExpConstAtribuicao(AExpConstAtribuicao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecConstDecConst(ADecConstDecConst node)
     {
         defaultCase(node);
     }

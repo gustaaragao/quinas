@@ -5,17 +5,17 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AExpConstExp extends PExp
+public final class AExpConstAtribuicao extends PAtribuicao
 {
     private PDecConst _decConst_;
     private PExp _exp_;
 
-    public AExpConstExp()
+    public AExpConstAtribuicao()
     {
         // Constructor
     }
 
-    public AExpConstExp(
+    public AExpConstAtribuicao(
         @SuppressWarnings("hiding") PDecConst _decConst_,
         @SuppressWarnings("hiding") PExp _exp_)
     {
@@ -29,7 +29,7 @@ public final class AExpConstExp extends PExp
     @Override
     public Object clone()
     {
-        return new AExpConstExp(
+        return new AExpConstAtribuicao(
             cloneNode(this._decConst_),
             cloneNode(this._exp_));
     }
@@ -37,7 +37,7 @@ public final class AExpConstExp extends PExp
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAExpConstExp(this);
+        ((Analysis) sw).caseAExpConstAtribuicao(this);
     }
 
     public PDecConst getDecConst()

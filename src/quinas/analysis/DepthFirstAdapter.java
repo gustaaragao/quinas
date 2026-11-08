@@ -283,41 +283,232 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAParamComumParam(node);
     }
 
-    public void inAExpOrExp(AExpOrExp node)
+    public void inAParamFuncParam(AParamFuncParam node)
     {
         defaultIn(node);
     }
 
-    public void outAExpOrExp(AExpOrExp node)
+    public void outAParamFuncParam(AParamFuncParam node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAExpOrExp(AExpOrExp node)
+    public void caseAParamFuncParam(AParamFuncParam node)
     {
-        inAExpOrExp(node);
+        inAParamFuncParam(node);
+        if(node.getAssinatura() != null)
+        {
+            node.getAssinatura().apply(this);
+        }
+        outAParamFuncParam(node);
+    }
+
+    public void inAAssFuncAssinatura(AAssFuncAssinatura node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssFuncAssinatura(AAssFuncAssinatura node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssFuncAssinatura(AAssFuncAssinatura node)
+    {
+        inAAssFuncAssinatura(node);
+        if(node.getTipo() != null)
+        {
+            node.getTipo().apply(this);
+        }
+        if(node.getIdFuncao() != null)
+        {
+            node.getIdFuncao().apply(this);
+        }
+        if(node.getColchEsq() != null)
+        {
+            node.getColchEsq().apply(this);
+        }
+        if(node.getAssParams() != null)
+        {
+            node.getAssParams().apply(this);
+        }
+        if(node.getColchDir() != null)
+        {
+            node.getColchDir().apply(this);
+        }
+        outAAssFuncAssinatura(node);
+    }
+
+    public void inAAssParamsAssParams(AAssParamsAssParams node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssParamsAssParams(AAssParamsAssParams node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssParamsAssParams(AAssParamsAssParams node)
+    {
+        inAAssParamsAssParams(node);
+        if(node.getAssParam() != null)
+        {
+            node.getAssParam().apply(this);
+        }
+        {
+            List<POutrosAssParams> copy = new ArrayList<POutrosAssParams>(node.getOutrosAssParams());
+            for(POutrosAssParams e : copy)
+            {
+                e.apply(this);
+            }
+        }
+        outAAssParamsAssParams(node);
+    }
+
+    public void inAAssVaziaAssParams(AAssVaziaAssParams node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssVaziaAssParams(AAssVaziaAssParams node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssVaziaAssParams(AAssVaziaAssParams node)
+    {
+        inAAssVaziaAssParams(node);
+        outAAssVaziaAssParams(node);
+    }
+
+    public void inAAssParamComumAssParam(AAssParamComumAssParam node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssParamComumAssParam(AAssParamComumAssParam node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssParamComumAssParam(AAssParamComumAssParam node)
+    {
+        inAAssParamComumAssParam(node);
+        if(node.getTipo() != null)
+        {
+            node.getTipo().apply(this);
+        }
+        outAAssParamComumAssParam(node);
+    }
+
+    public void inAAssParamFuncAssParam(AAssParamFuncAssParam node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssParamFuncAssParam(AAssParamFuncAssParam node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssParamFuncAssParam(AAssParamFuncAssParam node)
+    {
+        inAAssParamFuncAssParam(node);
+        if(node.getAssinatura() != null)
+        {
+            node.getAssinatura().apply(this);
+        }
+        outAAssParamFuncAssParam(node);
+    }
+
+    public void inAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    {
+        inAAssParamsSeparadosOutrosAssParams(node);
+        if(node.getSeparadorParam() != null)
+        {
+            node.getSeparadorParam().apply(this);
+        }
+        if(node.getAssParam() != null)
+        {
+            node.getAssParam().apply(this);
+        }
+        outAAssParamsSeparadosOutrosAssParams(node);
+    }
+
+    public void inAAtribuicaoExp(AAtribuicaoExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAtribuicaoExp(AAtribuicaoExp node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAtribuicaoExp(AAtribuicaoExp node)
+    {
+        inAAtribuicaoExp(node);
+        if(node.getAtribuicao() != null)
+        {
+            node.getAtribuicao().apply(this);
+        }
+        outAAtribuicaoExp(node);
+    }
+
+    public void inATermoOrAtribuicao(ATermoOrAtribuicao node)
+    {
+        defaultIn(node);
+    }
+
+    public void outATermoOrAtribuicao(ATermoOrAtribuicao node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseATermoOrAtribuicao(ATermoOrAtribuicao node)
+    {
+        inATermoOrAtribuicao(node);
         if(node.getTermoOr() != null)
         {
             node.getTermoOr().apply(this);
         }
-        outAExpOrExp(node);
+        outATermoOrAtribuicao(node);
     }
 
-    public void inAExpConstExp(AExpConstExp node)
+    public void inAExpConstAtribuicao(AExpConstAtribuicao node)
     {
         defaultIn(node);
     }
 
-    public void outAExpConstExp(AExpConstExp node)
+    public void outAExpConstAtribuicao(AExpConstAtribuicao node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAExpConstExp(AExpConstExp node)
+    public void caseAExpConstAtribuicao(AExpConstAtribuicao node)
     {
-        inAExpConstExp(node);
+        inAExpConstAtribuicao(node);
         if(node.getDecConst() != null)
         {
             node.getDecConst().apply(this);
@@ -326,23 +517,23 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getExp().apply(this);
         }
-        outAExpConstExp(node);
+        outAExpConstAtribuicao(node);
     }
 
-    public void inAAtribuicaoDecConst(AAtribuicaoDecConst node)
+    public void inADecConstDecConst(ADecConstDecConst node)
     {
         defaultIn(node);
     }
 
-    public void outAAtribuicaoDecConst(AAtribuicaoDecConst node)
+    public void outADecConstDecConst(ADecConstDecConst node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAAtribuicaoDecConst(AAtribuicaoDecConst node)
+    public void caseADecConstDecConst(ADecConstDecConst node)
     {
-        inAAtribuicaoDecConst(node);
+        inADecConstDecConst(node);
         if(node.getPrimeiroEsq() != null)
         {
             node.getPrimeiroEsq().apply(this);
@@ -371,7 +562,7 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getSegundoDir().apply(this);
         }
-        outAAtribuicaoDecConst(node);
+        outADecConstDecConst(node);
     }
 
     public void inATermoAndTermoOr(ATermoAndTermoOr node)

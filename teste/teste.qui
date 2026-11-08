@@ -1,5 +1,6 @@
-[numero Funcao [] : 
+[numero Funcao [booleano Minhafuncao [numero | booleano Outrafuncao[numero]] | numero um | booleano Novafuncao[numero]] : 
 	[
-		Minhafuncao[2 + Outrafuncao[Minhafuncao]]
+		[booleano VALOR [Minhafuncao[1 | Novafuncao]]]
+		VALOR + 1
 	]
 ]

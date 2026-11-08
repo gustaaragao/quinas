@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AExpOrExp extends PExp
+public final class AAssParamFuncAssParam extends PAssParam
 {
-    private PTermoOr _termoOr_;
+    private PAssinatura _assinatura_;
 
-    public AExpOrExp()
+    public AAssParamFuncAssParam()
     {
         // Constructor
     }
 
-    public AExpOrExp(
-        @SuppressWarnings("hiding") PTermoOr _termoOr_)
+    public AAssParamFuncAssParam(
+        @SuppressWarnings("hiding") PAssinatura _assinatura_)
     {
         // Constructor
-        setTermoOr(_termoOr_);
+        setAssinatura(_assinatura_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AExpOrExp(
-            cloneNode(this._termoOr_));
+        return new AAssParamFuncAssParam(
+            cloneNode(this._assinatura_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAExpOrExp(this);
+        ((Analysis) sw).caseAAssParamFuncAssParam(this);
     }
 
-    public PTermoOr getTermoOr()
+    public PAssinatura getAssinatura()
     {
-        return this._termoOr_;
+        return this._assinatura_;
     }
 
-    public void setTermoOr(PTermoOr node)
+    public void setAssinatura(PAssinatura node)
     {
-        if(this._termoOr_ != null)
+        if(this._assinatura_ != null)
         {
-            this._termoOr_.parent(null);
+            this._assinatura_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AExpOrExp extends PExp
             node.parent(this);
         }
 
-        this._termoOr_ = node;
+        this._assinatura_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._termoOr_);
+            + toString(this._assinatura_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._termoOr_ == child)
+        if(this._assinatura_ == child)
         {
-            this._termoOr_ = null;
+            this._assinatura_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AExpOrExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._termoOr_ == oldChild)
+        if(this._assinatura_ == oldChild)
         {
-            setTermoOr((PTermoOr) newChild);
+            setAssinatura((PAssinatura) newChild);
             return;
         }
 
