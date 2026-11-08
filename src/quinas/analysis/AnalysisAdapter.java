@@ -291,6 +291,12 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAChamadaTermoPar(AChamadaTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseABlocoExpTermoPar(ABlocoExpTermoPar node)
     {
         defaultCase(node);
@@ -310,6 +316,42 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseAIfIf(AIfIf node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAChamadaFuncChamada(AChamadaFuncChamada node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgsMultListaArgs(AArgsMultListaArgs node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgsVazioListaArgs(AArgsVazioListaArgs node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgExpArg(AArgExpArg node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgFuncArg(AArgFuncArg node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
     {
         defaultCase(node);
     }

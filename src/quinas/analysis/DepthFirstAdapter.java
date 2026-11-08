@@ -982,6 +982,27 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAGuardaTermoPar(node);
     }
 
+    public void inAChamadaTermoPar(AChamadaTermoPar node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAChamadaTermoPar(AChamadaTermoPar node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAChamadaTermoPar(AChamadaTermoPar node)
+    {
+        inAChamadaTermoPar(node);
+        if(node.getChamada() != null)
+        {
+            node.getChamada().apply(this);
+        }
+        outAChamadaTermoPar(node);
+    }
+
     public void inABlocoExpTermoPar(ABlocoExpTermoPar node)
     {
         defaultIn(node);
@@ -1111,6 +1132,151 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getSegundaExp().apply(this);
         }
         outAIfIf(node);
+    }
+
+    public void inAChamadaFuncChamada(AChamadaFuncChamada node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAChamadaFuncChamada(AChamadaFuncChamada node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAChamadaFuncChamada(AChamadaFuncChamada node)
+    {
+        inAChamadaFuncChamada(node);
+        if(node.getIdFuncao() != null)
+        {
+            node.getIdFuncao().apply(this);
+        }
+        if(node.getColchEsq() != null)
+        {
+            node.getColchEsq().apply(this);
+        }
+        if(node.getListaArgs() != null)
+        {
+            node.getListaArgs().apply(this);
+        }
+        if(node.getColchDir() != null)
+        {
+            node.getColchDir().apply(this);
+        }
+        outAChamadaFuncChamada(node);
+    }
+
+    public void inAArgsMultListaArgs(AArgsMultListaArgs node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAArgsMultListaArgs(AArgsMultListaArgs node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAArgsMultListaArgs(AArgsMultListaArgs node)
+    {
+        inAArgsMultListaArgs(node);
+        if(node.getArg() != null)
+        {
+            node.getArg().apply(this);
+        }
+        {
+            List<POutrosArgs> copy = new ArrayList<POutrosArgs>(node.getOutrosArgs());
+            for(POutrosArgs e : copy)
+            {
+                e.apply(this);
+            }
+        }
+        outAArgsMultListaArgs(node);
+    }
+
+    public void inAArgsVazioListaArgs(AArgsVazioListaArgs node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAArgsVazioListaArgs(AArgsVazioListaArgs node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAArgsVazioListaArgs(AArgsVazioListaArgs node)
+    {
+        inAArgsVazioListaArgs(node);
+        outAArgsVazioListaArgs(node);
+    }
+
+    public void inAArgExpArg(AArgExpArg node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAArgExpArg(AArgExpArg node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAArgExpArg(AArgExpArg node)
+    {
+        inAArgExpArg(node);
+        if(node.getExp() != null)
+        {
+            node.getExp().apply(this);
+        }
+        outAArgExpArg(node);
+    }
+
+    public void inAArgFuncArg(AArgFuncArg node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAArgFuncArg(AArgFuncArg node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAArgFuncArg(AArgFuncArg node)
+    {
+        inAArgFuncArg(node);
+        if(node.getIdFuncao() != null)
+        {
+            node.getIdFuncao().apply(this);
+        }
+        outAArgFuncArg(node);
+    }
+
+    public void inAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
+    {
+        inAArgSeparadoOutrosArgs(node);
+        if(node.getSeparadorParam() != null)
+        {
+            node.getSeparadorParam().apply(this);
+        }
+        if(node.getArg() != null)
+        {
+            node.getArg().apply(this);
+        }
+        outAArgSeparadoOutrosArgs(node);
     }
 
     public void inAEscopoBlocoExp(AEscopoBlocoExp node)

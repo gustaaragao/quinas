@@ -48,10 +48,17 @@ public interface Analysis extends Switch
     void caseANotExpoente(ANotExpoente node);
     void caseAFinalTermoPar(AFinalTermoPar node);
     void caseAGuardaTermoPar(AGuardaTermoPar node);
+    void caseAChamadaTermoPar(AChamadaTermoPar node);
     void caseABlocoExpTermoPar(ABlocoExpTermoPar node);
     void caseAParentesesTermoPar(AParentesesTermoPar node);
     void caseAIfElseGuarda(AIfElseGuarda node);
     void caseAIfIf(AIfIf node);
+    void caseAChamadaFuncChamada(AChamadaFuncChamada node);
+    void caseAArgsMultListaArgs(AArgsMultListaArgs node);
+    void caseAArgsVazioListaArgs(AArgsVazioListaArgs node);
+    void caseAArgExpArg(AArgExpArg node);
+    void caseAArgFuncArg(AArgFuncArg node);
+    void caseAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node);
     void caseAEscopoBlocoExp(AEscopoBlocoExp node);
     void caseAVerdadeiroFinal(AVerdadeiroFinal node);
     void caseAFalsoFinal(AFalsoFinal node);

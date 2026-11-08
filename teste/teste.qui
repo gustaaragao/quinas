@@ -1,5 +1,5 @@
 [numero Funcao [] : 
 	[
-		-3´2
+		Minhafuncao[2 + Outrafuncao[Minhafuncao]]
 	]
 ]

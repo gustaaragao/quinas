@@ -158,6 +158,7 @@ Productions
 	termo_par =
 		{final} final
 		| {guarda} guarda
+		| {chamada} chamada
 		| {bloco_exp} bloco_exp
 		| {parenteses} par_esq exp par_dir;
 	
@@ -165,6 +166,19 @@ Productions
 	guarda = {if_else} colch_esq if+ barra_dupla cerquilha igual exp colch_dir;
 	
 	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
+	
+	// Chamada de função
+	chamada = {chamada_func} id_funcao colch_esq lista_args colch_dir;
+	
+	lista_args =
+		{args_mult} arg outros_args*
+		| {args_vazio};
+		
+	arg =
+		{arg_exp} exp
+		| {arg_func} id_funcao;
+		
+	outros_args = {arg_separado} separador_param arg;
 	
 	// Bloco de expressão (Escopo)
 	bloco_exp = {escopo} colch_esq dec_const exp colch_dir;
