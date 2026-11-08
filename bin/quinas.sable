@@ -127,10 +127,34 @@ Productions
 		| {igualdade} termo_eq igualdade termo_ineq;
 	
 	termo_ineq =
-		{literal} literal
-		| {maior_que} termo_ineq maior_que literal
-		| {menor_que} termo_ineq menor_que literal;
+		{literal} parcela
+		| {maior_que} termo_ineq maior_que parcela
+		| {menor_que} termo_ineq menor_que parcela;
 		
+	parcela =
+		{fator} fator
+		| {soma} parcela soma fator
+		| {sub} parcela sub fator;
+	
+	fator =
+		{pot} pot
+		| {mult} fator mult pot
+		| {divisao_real} fator divisao_real pot
+		| {divisao_inteira} fator divisao_inteira pot
+		| {resto} fator resto pot;
+		
+	pot =
+		{expoente} expoente
+		| pot potencia expoente;
+		
+	expoente =
+		{termo_par} termo_par
+		| bool_not termo_par;
+		
+	termo_par =
+		{literal} literal
+		| {parenteses} par_esq exp par_dir;
+	
 	// Valores finais
 	literal =
 		{verdadeiro} verdadeiro

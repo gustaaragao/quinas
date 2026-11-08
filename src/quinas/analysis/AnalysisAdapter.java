@@ -195,6 +195,90 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAFatorParcela(AFatorParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseASomaParcela(ASomaParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseASubParcela(ASubParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPotFator(APotFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMultFator(AMultFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADivisaoRealFator(ADivisaoRealFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADivisaoInteiraFator(ADivisaoInteiraFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseARestoFator(ARestoFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAExpoentePot(AExpoentePot node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPot(APot node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoParExpoente(ATermoParExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAExpoente(AExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseALiteralTermoPar(ALiteralTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAParentesesTermoPar(AParentesesTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseAVerdadeiroLiteral(AVerdadeiroLiteral node)
     {
         defaultCase(node);

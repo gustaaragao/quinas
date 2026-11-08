@@ -7,7 +7,7 @@ import quinas.analysis.*;
 @SuppressWarnings("nls")
 public final class ALiteralTermoIneq extends PTermoIneq
 {
-    private PLiteral _literal_;
+    private PParcela _parcela_;
 
     public ALiteralTermoIneq()
     {
@@ -15,10 +15,10 @@ public final class ALiteralTermoIneq extends PTermoIneq
     }
 
     public ALiteralTermoIneq(
-        @SuppressWarnings("hiding") PLiteral _literal_)
+        @SuppressWarnings("hiding") PParcela _parcela_)
     {
         // Constructor
-        setLiteral(_literal_);
+        setParcela(_parcela_);
 
     }
 
@@ -26,7 +26,7 @@ public final class ALiteralTermoIneq extends PTermoIneq
     public Object clone()
     {
         return new ALiteralTermoIneq(
-            cloneNode(this._literal_));
+            cloneNode(this._parcela_));
     }
 
     @Override
@@ -35,16 +35,16 @@ public final class ALiteralTermoIneq extends PTermoIneq
         ((Analysis) sw).caseALiteralTermoIneq(this);
     }
 
-    public PLiteral getLiteral()
+    public PParcela getParcela()
     {
-        return this._literal_;
+        return this._parcela_;
     }
 
-    public void setLiteral(PLiteral node)
+    public void setParcela(PParcela node)
     {
-        if(this._literal_ != null)
+        if(this._parcela_ != null)
         {
-            this._literal_.parent(null);
+            this._parcela_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ALiteralTermoIneq extends PTermoIneq
             node.parent(this);
         }
 
-        this._literal_ = node;
+        this._parcela_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._literal_);
+            + toString(this._parcela_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._literal_ == child)
+        if(this._parcela_ == child)
         {
-            this._literal_ = null;
+            this._parcela_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ALiteralTermoIneq extends PTermoIneq
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._literal_ == oldChild)
+        if(this._parcela_ == oldChild)
         {
-            setLiteral((PLiteral) newChild);
+            setParcela((PParcela) newChild);
             return;
         }
 
