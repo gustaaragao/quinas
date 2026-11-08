@@ -279,6 +279,12 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseABlocoExpTermoPar(ABlocoExpTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseAParentesesTermoPar(AParentesesTermoPar node)
     {
         defaultCase(node);
@@ -292,6 +298,12 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseAIfIf(AIfIf node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAEscopoBlocoExp(AEscopoBlocoExp node)
     {
         defaultCase(node);
     }

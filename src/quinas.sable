@@ -155,12 +155,15 @@ Productions
 	termo_par =
 		{final} final
 		| {guarda} guarda
+		| {bloco_exp} bloco_exp
 		| {parenteses} par_esq exp par_dir;
 	
 	// Guarda (if-else)
 	guarda = {if_else} colch_esq if+ barra_dupla cerquilha igual exp colch_dir;
 	
 	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
+	
+	bloco_exp = {escopo} colch_esq dec_const exp colch_dir;
 	
 	// Valores finais
 	final =

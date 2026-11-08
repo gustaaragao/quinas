@@ -940,6 +940,27 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAGuardaTermoPar(node);
     }
 
+    public void inABlocoExpTermoPar(ABlocoExpTermoPar node)
+    {
+        defaultIn(node);
+    }
+
+    public void outABlocoExpTermoPar(ABlocoExpTermoPar node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseABlocoExpTermoPar(ABlocoExpTermoPar node)
+    {
+        inABlocoExpTermoPar(node);
+        if(node.getBlocoExp() != null)
+        {
+            node.getBlocoExp().apply(this);
+        }
+        outABlocoExpTermoPar(node);
+    }
+
     public void inAParentesesTermoPar(AParentesesTermoPar node)
     {
         defaultIn(node);
@@ -1048,6 +1069,39 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getSegundaExp().apply(this);
         }
         outAIfIf(node);
+    }
+
+    public void inAEscopoBlocoExp(AEscopoBlocoExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAEscopoBlocoExp(AEscopoBlocoExp node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAEscopoBlocoExp(AEscopoBlocoExp node)
+    {
+        inAEscopoBlocoExp(node);
+        if(node.getColchEsq() != null)
+        {
+            node.getColchEsq().apply(this);
+        }
+        if(node.getDecConst() != null)
+        {
+            node.getDecConst().apply(this);
+        }
+        if(node.getExp() != null)
+        {
+            node.getExp().apply(this);
+        }
+        if(node.getColchDir() != null)
+        {
+            node.getColchDir().apply(this);
+        }
+        outAEscopoBlocoExp(node);
     }
 
     public void inAVerdadeiroFinal(AVerdadeiroFinal node)
