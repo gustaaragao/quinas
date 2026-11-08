@@ -152,6 +152,7 @@ Productions
 		
 	expoente =
 		{termo_par} termo_par
+		| {menos} sub termo_par
 		| {not} bool_not termo_par;
 		
 	termo_par =

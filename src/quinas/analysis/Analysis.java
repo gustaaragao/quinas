@@ -44,6 +44,7 @@ public interface Analysis extends Switch
     void caseAExpoentePot(AExpoentePot node);
     void caseAPot(APot node);
     void caseATermoParExpoente(ATermoParExpoente node);
+    void caseAMenosExpoente(AMenosExpoente node);
     void caseANotExpoente(ANotExpoente node);
     void caseAFinalTermoPar(AFinalTermoPar node);
     void caseAGuardaTermoPar(AGuardaTermoPar node);

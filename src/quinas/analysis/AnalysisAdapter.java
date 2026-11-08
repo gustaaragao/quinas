@@ -267,6 +267,12 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAMenosExpoente(AMenosExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseANotExpoente(ANotExpoente node)
     {
         defaultCase(node);

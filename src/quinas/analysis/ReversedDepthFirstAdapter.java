@@ -892,6 +892,31 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outATermoParExpoente(node);
     }
 
+    public void inAMenosExpoente(AMenosExpoente node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAMenosExpoente(AMenosExpoente node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAMenosExpoente(AMenosExpoente node)
+    {
+        inAMenosExpoente(node);
+        if(node.getTermoPar() != null)
+        {
+            node.getTermoPar().apply(this);
+        }
+        if(node.getSub() != null)
+        {
+            node.getSub().apply(this);
+        }
+        outAMenosExpoente(node);
+    }
+
     public void inANotExpoente(ANotExpoente node)
     {
         defaultIn(node);

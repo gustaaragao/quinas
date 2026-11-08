@@ -1,10 +1,5 @@
 [numero Funcao [] : 
 	[
-		[numero UM [1]]
-		[
-			|| <1 + 2> . 3´2 == UM = 1
-			|| [[booleano VALOR [F]] VALOR v 2 >> UM] = 2
-			|| # = 3
-		]
+		-3´2
 	]
 ]
