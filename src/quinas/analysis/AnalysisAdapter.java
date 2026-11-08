@@ -129,7 +129,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseABlocoExpExp(ABlocoExpExp node)
+    public void caseAExpConstExp(AExpConstExp node)
     {
         defaultCase(node);
     }
@@ -153,13 +153,43 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseALiteralTermoAnd(ALiteralTermoAnd node)
+    public void caseATermoEqTermoAnd(ATermoEqTermoAnd node)
     {
         defaultCase(node);
     }
 
     @Override
     public void caseAOrTermoAnd(AOrTermoAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoIneqTermoEq(ATermoIneqTermoEq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseALiteralTermoIneq(ALiteralTermoIneq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMenorQueTermoIneq(AMenorQueTermoIneq node)
     {
         defaultCase(node);
     }

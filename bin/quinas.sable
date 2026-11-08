@@ -84,36 +84,54 @@ Ignored Tokens
 	vazio, comentario_linha, comentario_bloco;
 
 Productions
+	// Estrutura do programa, sequencia de declarações de função
 	programa = dec_funcao+;
 	
+	// Declaração de uma função
 	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo id_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
 	
+	// tipos primitivos
 	tipo =
 		{tipo_num} tipo_numero
 		| {tipo_bool} tipo_booleano;
 		
+	// lista de parametros de uma função (incompleto, falta a opção de lista vazia)
 	lista_params = {lista_mult} param outros_params;
 		
 	outros_params = outro_param*;
 	
 	outro_param = separador_param param;
 	
+	// Parametro de uma função
 	param = {param_comum} tipo id_parametro;
 		
+	// Nível mais baixo da expressão (atribuição e OU lógico)
 	exp =
 	{exp_or} termo_or
-	| {bloco_exp} colch_esq dec_const+ exp colch_dir;
+	| {exp_const} dec_const exp;
 	
+	// Declaração de uma constante
 	dec_const = {atribuicao} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
 	
+	// Operadores lógicos 
 	termo_or =
 		{termo_and} termo_and
 		| {and} termo_or bool_or termo_and;
 	
 	termo_and =
-		{literal} literal
-		| {or} termo_and bool_and literal;
+		{termo_eq} termo_eq
+		| {or} termo_and bool_and termo_eq;
 		
+	termo_eq =
+		{termo_ineq} termo_ineq
+		| {igualdade} termo_eq igualdade termo_ineq;
+	
+	termo_ineq =
+		{literal} literal
+		| {maior_que} termo_ineq maior_que literal
+		| {menor_que} termo_ineq menor_que literal;
+		
+	// Valores finais
 	literal =
 		{verdadeiro} verdadeiro
 		| {falso} falso 

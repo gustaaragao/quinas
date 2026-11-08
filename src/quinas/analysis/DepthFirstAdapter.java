@@ -287,40 +287,29 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAExpOrExp(node);
     }
 
-    public void inABlocoExpExp(ABlocoExpExp node)
+    public void inAExpConstExp(AExpConstExp node)
     {
         defaultIn(node);
     }
 
-    public void outABlocoExpExp(ABlocoExpExp node)
+    public void outAExpConstExp(AExpConstExp node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseABlocoExpExp(ABlocoExpExp node)
+    public void caseAExpConstExp(AExpConstExp node)
     {
-        inABlocoExpExp(node);
-        if(node.getColchEsq() != null)
+        inAExpConstExp(node);
+        if(node.getDecConst() != null)
         {
-            node.getColchEsq().apply(this);
-        }
-        {
-            List<PDecConst> copy = new ArrayList<PDecConst>(node.getDecConst());
-            for(PDecConst e : copy)
-            {
-                e.apply(this);
-            }
+            node.getDecConst().apply(this);
         }
         if(node.getExp() != null)
         {
             node.getExp().apply(this);
         }
-        if(node.getColchDir() != null)
-        {
-            node.getColchDir().apply(this);
-        }
-        outABlocoExpExp(node);
+        outAExpConstExp(node);
     }
 
     public void inAAtribuicaoDecConst(AAtribuicaoDecConst node)
@@ -418,25 +407,25 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAAndTermoOr(node);
     }
 
-    public void inALiteralTermoAnd(ALiteralTermoAnd node)
+    public void inATermoEqTermoAnd(ATermoEqTermoAnd node)
     {
         defaultIn(node);
     }
 
-    public void outALiteralTermoAnd(ALiteralTermoAnd node)
+    public void outATermoEqTermoAnd(ATermoEqTermoAnd node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseALiteralTermoAnd(ALiteralTermoAnd node)
+    public void caseATermoEqTermoAnd(ATermoEqTermoAnd node)
     {
-        inALiteralTermoAnd(node);
-        if(node.getLiteral() != null)
+        inATermoEqTermoAnd(node);
+        if(node.getTermoEq() != null)
         {
-            node.getLiteral().apply(this);
+            node.getTermoEq().apply(this);
         }
-        outALiteralTermoAnd(node);
+        outATermoEqTermoAnd(node);
     }
 
     public void inAOrTermoAnd(AOrTermoAnd node)
@@ -461,11 +450,140 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getBoolAnd().apply(this);
         }
+        if(node.getTermoEq() != null)
+        {
+            node.getTermoEq().apply(this);
+        }
+        outAOrTermoAnd(node);
+    }
+
+    public void inATermoIneqTermoEq(ATermoIneqTermoEq node)
+    {
+        defaultIn(node);
+    }
+
+    public void outATermoIneqTermoEq(ATermoIneqTermoEq node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseATermoIneqTermoEq(ATermoIneqTermoEq node)
+    {
+        inATermoIneqTermoEq(node);
+        if(node.getTermoIneq() != null)
+        {
+            node.getTermoIneq().apply(this);
+        }
+        outATermoIneqTermoEq(node);
+    }
+
+    public void inAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    {
+        inAIgualdadeTermoEq(node);
+        if(node.getTermoEq() != null)
+        {
+            node.getTermoEq().apply(this);
+        }
+        if(node.getIgualdade() != null)
+        {
+            node.getIgualdade().apply(this);
+        }
+        if(node.getTermoIneq() != null)
+        {
+            node.getTermoIneq().apply(this);
+        }
+        outAIgualdadeTermoEq(node);
+    }
+
+    public void inALiteralTermoIneq(ALiteralTermoIneq node)
+    {
+        defaultIn(node);
+    }
+
+    public void outALiteralTermoIneq(ALiteralTermoIneq node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseALiteralTermoIneq(ALiteralTermoIneq node)
+    {
+        inALiteralTermoIneq(node);
         if(node.getLiteral() != null)
         {
             node.getLiteral().apply(this);
         }
-        outAOrTermoAnd(node);
+        outALiteralTermoIneq(node);
+    }
+
+    public void inAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    {
+        inAMaiorQueTermoIneq(node);
+        if(node.getTermoIneq() != null)
+        {
+            node.getTermoIneq().apply(this);
+        }
+        if(node.getMaiorQue() != null)
+        {
+            node.getMaiorQue().apply(this);
+        }
+        if(node.getLiteral() != null)
+        {
+            node.getLiteral().apply(this);
+        }
+        outAMaiorQueTermoIneq(node);
+    }
+
+    public void inAMenorQueTermoIneq(AMenorQueTermoIneq node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAMenorQueTermoIneq(AMenorQueTermoIneq node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAMenorQueTermoIneq(AMenorQueTermoIneq node)
+    {
+        inAMenorQueTermoIneq(node);
+        if(node.getTermoIneq() != null)
+        {
+            node.getTermoIneq().apply(this);
+        }
+        if(node.getMenorQue() != null)
+        {
+            node.getMenorQue().apply(this);
+        }
+        if(node.getLiteral() != null)
+        {
+            node.getLiteral().apply(this);
+        }
+        outAMenorQueTermoIneq(node);
     }
 
     public void inAVerdadeiroLiteral(AVerdadeiroLiteral node)

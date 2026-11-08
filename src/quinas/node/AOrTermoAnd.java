@@ -9,7 +9,7 @@ public final class AOrTermoAnd extends PTermoAnd
 {
     private PTermoAnd _termoAnd_;
     private TBoolAnd _boolAnd_;
-    private PLiteral _literal_;
+    private PTermoEq _termoEq_;
 
     public AOrTermoAnd()
     {
@@ -19,14 +19,14 @@ public final class AOrTermoAnd extends PTermoAnd
     public AOrTermoAnd(
         @SuppressWarnings("hiding") PTermoAnd _termoAnd_,
         @SuppressWarnings("hiding") TBoolAnd _boolAnd_,
-        @SuppressWarnings("hiding") PLiteral _literal_)
+        @SuppressWarnings("hiding") PTermoEq _termoEq_)
     {
         // Constructor
         setTermoAnd(_termoAnd_);
 
         setBoolAnd(_boolAnd_);
 
-        setLiteral(_literal_);
+        setTermoEq(_termoEq_);
 
     }
 
@@ -36,7 +36,7 @@ public final class AOrTermoAnd extends PTermoAnd
         return new AOrTermoAnd(
             cloneNode(this._termoAnd_),
             cloneNode(this._boolAnd_),
-            cloneNode(this._literal_));
+            cloneNode(this._termoEq_));
     }
 
     @Override
@@ -95,16 +95,16 @@ public final class AOrTermoAnd extends PTermoAnd
         this._boolAnd_ = node;
     }
 
-    public PLiteral getLiteral()
+    public PTermoEq getTermoEq()
     {
-        return this._literal_;
+        return this._termoEq_;
     }
 
-    public void setLiteral(PLiteral node)
+    public void setTermoEq(PTermoEq node)
     {
-        if(this._literal_ != null)
+        if(this._termoEq_ != null)
         {
-            this._literal_.parent(null);
+            this._termoEq_.parent(null);
         }
 
         if(node != null)
@@ -117,7 +117,7 @@ public final class AOrTermoAnd extends PTermoAnd
             node.parent(this);
         }
 
-        this._literal_ = node;
+        this._termoEq_ = node;
     }
 
     @Override
@@ -126,7 +126,7 @@ public final class AOrTermoAnd extends PTermoAnd
         return ""
             + toString(this._termoAnd_)
             + toString(this._boolAnd_)
-            + toString(this._literal_);
+            + toString(this._termoEq_);
     }
 
     @Override
@@ -145,9 +145,9 @@ public final class AOrTermoAnd extends PTermoAnd
             return;
         }
 
-        if(this._literal_ == child)
+        if(this._termoEq_ == child)
         {
-            this._literal_ = null;
+            this._termoEq_ = null;
             return;
         }
 
@@ -170,9 +170,9 @@ public final class AOrTermoAnd extends PTermoAnd
             return;
         }
 
-        if(this._literal_ == oldChild)
+        if(this._termoEq_ == oldChild)
         {
-            setLiteral((PLiteral) newChild);
+            setTermoEq((PTermoEq) newChild);
             return;
         }
 

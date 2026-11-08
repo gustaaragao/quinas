@@ -1,1 +1,6 @@
-[numero Funcao [numero parametro] : [[[booleano VALOR [V v F v V v V ^ F ^ V] ]V]]]
+[numero Funcao [numero parametro] : 
+	[
+		[numero UM [1]]
+		1 == 2
+	]
+]

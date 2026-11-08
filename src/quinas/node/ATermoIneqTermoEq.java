@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ALiteralTermoAnd extends PTermoAnd
+public final class ATermoIneqTermoEq extends PTermoEq
 {
-    private PLiteral _literal_;
+    private PTermoIneq _termoIneq_;
 
-    public ALiteralTermoAnd()
+    public ATermoIneqTermoEq()
     {
         // Constructor
     }
 
-    public ALiteralTermoAnd(
-        @SuppressWarnings("hiding") PLiteral _literal_)
+    public ATermoIneqTermoEq(
+        @SuppressWarnings("hiding") PTermoIneq _termoIneq_)
     {
         // Constructor
-        setLiteral(_literal_);
+        setTermoIneq(_termoIneq_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ALiteralTermoAnd(
-            cloneNode(this._literal_));
+        return new ATermoIneqTermoEq(
+            cloneNode(this._termoIneq_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseALiteralTermoAnd(this);
+        ((Analysis) sw).caseATermoIneqTermoEq(this);
     }
 
-    public PLiteral getLiteral()
+    public PTermoIneq getTermoIneq()
     {
-        return this._literal_;
+        return this._termoIneq_;
     }
 
-    public void setLiteral(PLiteral node)
+    public void setTermoIneq(PTermoIneq node)
     {
-        if(this._literal_ != null)
+        if(this._termoIneq_ != null)
         {
-            this._literal_.parent(null);
+            this._termoIneq_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ALiteralTermoAnd extends PTermoAnd
             node.parent(this);
         }
 
-        this._literal_ = node;
+        this._termoIneq_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._literal_);
+            + toString(this._termoIneq_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._literal_ == child)
+        if(this._termoIneq_ == child)
         {
-            this._literal_ = null;
+            this._termoIneq_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ALiteralTermoAnd extends PTermoAnd
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._literal_ == oldChild)
+        if(this._termoIneq_ == oldChild)
         {
-            setLiteral((PLiteral) newChild);
+            setTermoIneq((PTermoIneq) newChild);
             return;
         }
 
