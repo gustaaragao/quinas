@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ALiteralTermoIneq extends PTermoIneq
+public final class AFinalTermoIneq extends PTermoIneq
 {
     private PParcela _parcela_;
 
-    public ALiteralTermoIneq()
+    public AFinalTermoIneq()
     {
         // Constructor
     }
 
-    public ALiteralTermoIneq(
+    public AFinalTermoIneq(
         @SuppressWarnings("hiding") PParcela _parcela_)
     {
         // Constructor
@@ -25,14 +25,14 @@ public final class ALiteralTermoIneq extends PTermoIneq
     @Override
     public Object clone()
     {
-        return new ALiteralTermoIneq(
+        return new AFinalTermoIneq(
             cloneNode(this._parcela_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseALiteralTermoIneq(this);
+        ((Analysis) sw).caseAFinalTermoIneq(this);
     }
 
     public PParcela getParcela()

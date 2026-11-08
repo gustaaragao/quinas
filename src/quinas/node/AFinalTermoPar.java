@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AFalsoLiteral extends PLiteral
+public final class AFinalTermoPar extends PTermoPar
 {
-    private TFalso _falso_;
+    private PFinal _final_;
 
-    public AFalsoLiteral()
+    public AFinalTermoPar()
     {
         // Constructor
     }
 
-    public AFalsoLiteral(
-        @SuppressWarnings("hiding") TFalso _falso_)
+    public AFinalTermoPar(
+        @SuppressWarnings("hiding") PFinal _final_)
     {
         // Constructor
-        setFalso(_falso_);
+        setFinal(_final_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AFalsoLiteral(
-            cloneNode(this._falso_));
+        return new AFinalTermoPar(
+            cloneNode(this._final_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAFalsoLiteral(this);
+        ((Analysis) sw).caseAFinalTermoPar(this);
     }
 
-    public TFalso getFalso()
+    public PFinal getFinal()
     {
-        return this._falso_;
+        return this._final_;
     }
 
-    public void setFalso(TFalso node)
+    public void setFinal(PFinal node)
     {
-        if(this._falso_ != null)
+        if(this._final_ != null)
         {
-            this._falso_.parent(null);
+            this._final_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AFalsoLiteral extends PLiteral
             node.parent(this);
         }
 
-        this._falso_ = node;
+        this._final_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._falso_);
+            + toString(this._final_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._falso_ == child)
+        if(this._final_ == child)
         {
-            this._falso_ = null;
+            this._final_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AFalsoLiteral extends PLiteral
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._falso_ == oldChild)
+        if(this._final_ == oldChild)
         {
-            setFalso((TFalso) newChild);
+            setFinal((PFinal) newChild);
             return;
         }
 

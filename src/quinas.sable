@@ -127,7 +127,7 @@ Productions
 		| {igualdade} termo_eq igualdade termo_ineq;
 	
 	termo_ineq =
-		{literal} parcela
+		{final} parcela
 		| {maior_que} termo_ineq maior_que parcela
 		| {menor_que} termo_ineq menor_que parcela;
 		
@@ -152,13 +152,15 @@ Productions
 		| bool_not termo_par;
 		
 	termo_par =
-		{literal} literal
+		{final} final
 		| {parenteses} par_esq exp par_dir;
 	
 	// Valores finais
-	literal =
+	final =
 		{verdadeiro} verdadeiro
 		| {falso} falso 
 		| {real} numero_real 
 		| {bin} numero_binario 
-		| {decimal} numero_decimal;
+		| {decimal} numero_decimal
+		| {id_const} id_constante
+		| {id_param} id_parametro;

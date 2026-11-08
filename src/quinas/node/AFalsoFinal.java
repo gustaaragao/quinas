@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ABinLiteral extends PLiteral
+public final class AFalsoFinal extends PFinal
 {
-    private TNumeroBinario _numeroBinario_;
+    private TFalso _falso_;
 
-    public ABinLiteral()
+    public AFalsoFinal()
     {
         // Constructor
     }
 
-    public ABinLiteral(
-        @SuppressWarnings("hiding") TNumeroBinario _numeroBinario_)
+    public AFalsoFinal(
+        @SuppressWarnings("hiding") TFalso _falso_)
     {
         // Constructor
-        setNumeroBinario(_numeroBinario_);
+        setFalso(_falso_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ABinLiteral(
-            cloneNode(this._numeroBinario_));
+        return new AFalsoFinal(
+            cloneNode(this._falso_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseABinLiteral(this);
+        ((Analysis) sw).caseAFalsoFinal(this);
     }
 
-    public TNumeroBinario getNumeroBinario()
+    public TFalso getFalso()
     {
-        return this._numeroBinario_;
+        return this._falso_;
     }
 
-    public void setNumeroBinario(TNumeroBinario node)
+    public void setFalso(TFalso node)
     {
-        if(this._numeroBinario_ != null)
+        if(this._falso_ != null)
         {
-            this._numeroBinario_.parent(null);
+            this._falso_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ABinLiteral extends PLiteral
             node.parent(this);
         }
 
-        this._numeroBinario_ = node;
+        this._falso_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._numeroBinario_);
+            + toString(this._falso_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._numeroBinario_ == child)
+        if(this._falso_ == child)
         {
-            this._numeroBinario_ = null;
+            this._falso_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ABinLiteral extends PLiteral
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._numeroBinario_ == oldChild)
+        if(this._falso_ == oldChild)
         {
-            setNumeroBinario((TNumeroBinario) newChild);
+            setFalso((TFalso) newChild);
             return;
         }
 

@@ -2,7 +2,7 @@
 
 package quinas.node;
 
-public abstract class PLiteral extends Node
+public abstract class PFinal extends Node
 {
     // Empty body
 }

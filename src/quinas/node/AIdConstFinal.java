@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ADecimalLiteral extends PLiteral
+public final class AIdConstFinal extends PFinal
 {
-    private TNumeroDecimal _numeroDecimal_;
+    private TIdConstante _idConstante_;
 
-    public ADecimalLiteral()
+    public AIdConstFinal()
     {
         // Constructor
     }
 
-    public ADecimalLiteral(
-        @SuppressWarnings("hiding") TNumeroDecimal _numeroDecimal_)
+    public AIdConstFinal(
+        @SuppressWarnings("hiding") TIdConstante _idConstante_)
     {
         // Constructor
-        setNumeroDecimal(_numeroDecimal_);
+        setIdConstante(_idConstante_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ADecimalLiteral(
-            cloneNode(this._numeroDecimal_));
+        return new AIdConstFinal(
+            cloneNode(this._idConstante_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseADecimalLiteral(this);
+        ((Analysis) sw).caseAIdConstFinal(this);
     }
 
-    public TNumeroDecimal getNumeroDecimal()
+    public TIdConstante getIdConstante()
     {
-        return this._numeroDecimal_;
+        return this._idConstante_;
     }
 
-    public void setNumeroDecimal(TNumeroDecimal node)
+    public void setIdConstante(TIdConstante node)
     {
-        if(this._numeroDecimal_ != null)
+        if(this._idConstante_ != null)
         {
-            this._numeroDecimal_.parent(null);
+            this._idConstante_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ADecimalLiteral extends PLiteral
             node.parent(this);
         }
 
-        this._numeroDecimal_ = node;
+        this._idConstante_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._numeroDecimal_);
+            + toString(this._idConstante_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._numeroDecimal_ == child)
+        if(this._idConstante_ == child)
         {
-            this._numeroDecimal_ = null;
+            this._idConstante_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ADecimalLiteral extends PLiteral
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._numeroDecimal_ == oldChild)
+        if(this._idConstante_ == oldChild)
         {
-            setNumeroDecimal((TNumeroDecimal) newChild);
+            setIdConstante((TIdConstante) newChild);
             return;
         }
 

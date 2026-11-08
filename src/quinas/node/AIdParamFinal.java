@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AVerdadeiroLiteral extends PLiteral
+public final class AIdParamFinal extends PFinal
 {
-    private TVerdadeiro _verdadeiro_;
+    private TIdParametro _idParametro_;
 
-    public AVerdadeiroLiteral()
+    public AIdParamFinal()
     {
         // Constructor
     }
 
-    public AVerdadeiroLiteral(
-        @SuppressWarnings("hiding") TVerdadeiro _verdadeiro_)
+    public AIdParamFinal(
+        @SuppressWarnings("hiding") TIdParametro _idParametro_)
     {
         // Constructor
-        setVerdadeiro(_verdadeiro_);
+        setIdParametro(_idParametro_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AVerdadeiroLiteral(
-            cloneNode(this._verdadeiro_));
+        return new AIdParamFinal(
+            cloneNode(this._idParametro_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAVerdadeiroLiteral(this);
+        ((Analysis) sw).caseAIdParamFinal(this);
     }
 
-    public TVerdadeiro getVerdadeiro()
+    public TIdParametro getIdParametro()
     {
-        return this._verdadeiro_;
+        return this._idParametro_;
     }
 
-    public void setVerdadeiro(TVerdadeiro node)
+    public void setIdParametro(TIdParametro node)
     {
-        if(this._verdadeiro_ != null)
+        if(this._idParametro_ != null)
         {
-            this._verdadeiro_.parent(null);
+            this._idParametro_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AVerdadeiroLiteral extends PLiteral
             node.parent(this);
         }
 
-        this._verdadeiro_ = node;
+        this._idParametro_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._verdadeiro_);
+            + toString(this._idParametro_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._verdadeiro_ == child)
+        if(this._idParametro_ == child)
         {
-            this._verdadeiro_ = null;
+            this._idParametro_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AVerdadeiroLiteral extends PLiteral
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._verdadeiro_ == oldChild)
+        if(this._idParametro_ == oldChild)
         {
-            setVerdadeiro((TVerdadeiro) newChild);
+            setIdParametro((TIdParametro) newChild);
             return;
         }
 

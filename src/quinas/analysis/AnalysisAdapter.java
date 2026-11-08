@@ -177,7 +177,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseALiteralTermoIneq(ALiteralTermoIneq node)
+    public void caseAFinalTermoIneq(AFinalTermoIneq node)
     {
         defaultCase(node);
     }
@@ -267,7 +267,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseALiteralTermoPar(ALiteralTermoPar node)
+    public void caseAFinalTermoPar(AFinalTermoPar node)
     {
         defaultCase(node);
     }
@@ -279,31 +279,43 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    public void caseAVerdadeiroFinal(AVerdadeiroFinal node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAFalsoLiteral(AFalsoLiteral node)
+    public void caseAFalsoFinal(AFalsoFinal node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseARealLiteral(ARealLiteral node)
+    public void caseARealFinal(ARealFinal node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseABinLiteral(ABinLiteral node)
+    public void caseABinFinal(ABinFinal node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseADecimalLiteral(ADecimalLiteral node)
+    public void caseADecimalFinal(ADecimalFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIdConstFinal(AIdConstFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIdParamFinal(AIdParamFinal node)
     {
         defaultCase(node);
     }

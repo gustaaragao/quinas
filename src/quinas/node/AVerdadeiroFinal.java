@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ALiteralTermoPar extends PTermoPar
+public final class AVerdadeiroFinal extends PFinal
 {
-    private PLiteral _literal_;
+    private TVerdadeiro _verdadeiro_;
 
-    public ALiteralTermoPar()
+    public AVerdadeiroFinal()
     {
         // Constructor
     }
 
-    public ALiteralTermoPar(
-        @SuppressWarnings("hiding") PLiteral _literal_)
+    public AVerdadeiroFinal(
+        @SuppressWarnings("hiding") TVerdadeiro _verdadeiro_)
     {
         // Constructor
-        setLiteral(_literal_);
+        setVerdadeiro(_verdadeiro_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ALiteralTermoPar(
-            cloneNode(this._literal_));
+        return new AVerdadeiroFinal(
+            cloneNode(this._verdadeiro_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseALiteralTermoPar(this);
+        ((Analysis) sw).caseAVerdadeiroFinal(this);
     }
 
-    public PLiteral getLiteral()
+    public TVerdadeiro getVerdadeiro()
     {
-        return this._literal_;
+        return this._verdadeiro_;
     }
 
-    public void setLiteral(PLiteral node)
+    public void setVerdadeiro(TVerdadeiro node)
     {
-        if(this._literal_ != null)
+        if(this._verdadeiro_ != null)
         {
-            this._literal_.parent(null);
+            this._verdadeiro_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ALiteralTermoPar extends PTermoPar
             node.parent(this);
         }
 
-        this._literal_ = node;
+        this._verdadeiro_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._literal_);
+            + toString(this._verdadeiro_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._literal_ == child)
+        if(this._verdadeiro_ == child)
         {
-            this._literal_ = null;
+            this._verdadeiro_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ALiteralTermoPar extends PTermoPar
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._literal_ == oldChild)
+        if(this._verdadeiro_ == oldChild)
         {
-            setLiteral((PLiteral) newChild);
+            setVerdadeiro((TVerdadeiro) newChild);
             return;
         }
 

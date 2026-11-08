@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ARealLiteral extends PLiteral
+public final class ARealFinal extends PFinal
 {
     private TNumeroReal _numeroReal_;
 
-    public ARealLiteral()
+    public ARealFinal()
     {
         // Constructor
     }
 
-    public ARealLiteral(
+    public ARealFinal(
         @SuppressWarnings("hiding") TNumeroReal _numeroReal_)
     {
         // Constructor
@@ -25,14 +25,14 @@ public final class ARealLiteral extends PLiteral
     @Override
     public Object clone()
     {
-        return new ARealLiteral(
+        return new ARealFinal(
             cloneNode(this._numeroReal_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseARealLiteral(this);
+        ((Analysis) sw).caseARealFinal(this);
     }
 
     public TNumeroReal getNumeroReal()

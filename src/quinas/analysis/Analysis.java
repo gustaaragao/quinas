@@ -29,7 +29,7 @@ public interface Analysis extends Switch
     void caseAOrTermoAnd(AOrTermoAnd node);
     void caseATermoIneqTermoEq(ATermoIneqTermoEq node);
     void caseAIgualdadeTermoEq(AIgualdadeTermoEq node);
-    void caseALiteralTermoIneq(ALiteralTermoIneq node);
+    void caseAFinalTermoIneq(AFinalTermoIneq node);
     void caseAMaiorQueTermoIneq(AMaiorQueTermoIneq node);
     void caseAMenorQueTermoIneq(AMenorQueTermoIneq node);
     void caseAFatorParcela(AFatorParcela node);
@@ -44,13 +44,15 @@ public interface Analysis extends Switch
     void caseAPot(APot node);
     void caseATermoParExpoente(ATermoParExpoente node);
     void caseAExpoente(AExpoente node);
-    void caseALiteralTermoPar(ALiteralTermoPar node);
+    void caseAFinalTermoPar(AFinalTermoPar node);
     void caseAParentesesTermoPar(AParentesesTermoPar node);
-    void caseAVerdadeiroLiteral(AVerdadeiroLiteral node);
-    void caseAFalsoLiteral(AFalsoLiteral node);
-    void caseARealLiteral(ARealLiteral node);
-    void caseABinLiteral(ABinLiteral node);
-    void caseADecimalLiteral(ADecimalLiteral node);
+    void caseAVerdadeiroFinal(AVerdadeiroFinal node);
+    void caseAFalsoFinal(AFalsoFinal node);
+    void caseARealFinal(ARealFinal node);
+    void caseABinFinal(ABinFinal node);
+    void caseADecimalFinal(ADecimalFinal node);
+    void caseAIdConstFinal(AIdConstFinal node);
+    void caseAIdParamFinal(AIdParamFinal node);
 
     void caseTTipoNumero(TTipoNumero node);
     void caseTTipoBooleano(TTipoBooleano node);

@@ -509,25 +509,25 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outAIgualdadeTermoEq(node);
     }
 
-    public void inALiteralTermoIneq(ALiteralTermoIneq node)
+    public void inAFinalTermoIneq(AFinalTermoIneq node)
     {
         defaultIn(node);
     }
 
-    public void outALiteralTermoIneq(ALiteralTermoIneq node)
+    public void outAFinalTermoIneq(AFinalTermoIneq node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseALiteralTermoIneq(ALiteralTermoIneq node)
+    public void caseAFinalTermoIneq(AFinalTermoIneq node)
     {
-        inALiteralTermoIneq(node);
+        inAFinalTermoIneq(node);
         if(node.getParcela() != null)
         {
             node.getParcela().apply(this);
         }
-        outALiteralTermoIneq(node);
+        outAFinalTermoIneq(node);
     }
 
     public void inAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
@@ -900,25 +900,25 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outAExpoente(node);
     }
 
-    public void inALiteralTermoPar(ALiteralTermoPar node)
+    public void inAFinalTermoPar(AFinalTermoPar node)
     {
         defaultIn(node);
     }
 
-    public void outALiteralTermoPar(ALiteralTermoPar node)
+    public void outAFinalTermoPar(AFinalTermoPar node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseALiteralTermoPar(ALiteralTermoPar node)
+    public void caseAFinalTermoPar(AFinalTermoPar node)
     {
-        inALiteralTermoPar(node);
-        if(node.getLiteral() != null)
+        inAFinalTermoPar(node);
+        if(node.getFinal() != null)
         {
-            node.getLiteral().apply(this);
+            node.getFinal().apply(this);
         }
-        outALiteralTermoPar(node);
+        outAFinalTermoPar(node);
     }
 
     public void inAParentesesTermoPar(AParentesesTermoPar node)
@@ -950,108 +950,150 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outAParentesesTermoPar(node);
     }
 
-    public void inAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    public void inAVerdadeiroFinal(AVerdadeiroFinal node)
     {
         defaultIn(node);
     }
 
-    public void outAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    public void outAVerdadeiroFinal(AVerdadeiroFinal node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    public void caseAVerdadeiroFinal(AVerdadeiroFinal node)
     {
-        inAVerdadeiroLiteral(node);
+        inAVerdadeiroFinal(node);
         if(node.getVerdadeiro() != null)
         {
             node.getVerdadeiro().apply(this);
         }
-        outAVerdadeiroLiteral(node);
+        outAVerdadeiroFinal(node);
     }
 
-    public void inAFalsoLiteral(AFalsoLiteral node)
+    public void inAFalsoFinal(AFalsoFinal node)
     {
         defaultIn(node);
     }
 
-    public void outAFalsoLiteral(AFalsoLiteral node)
+    public void outAFalsoFinal(AFalsoFinal node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAFalsoLiteral(AFalsoLiteral node)
+    public void caseAFalsoFinal(AFalsoFinal node)
     {
-        inAFalsoLiteral(node);
+        inAFalsoFinal(node);
         if(node.getFalso() != null)
         {
             node.getFalso().apply(this);
         }
-        outAFalsoLiteral(node);
+        outAFalsoFinal(node);
     }
 
-    public void inARealLiteral(ARealLiteral node)
+    public void inARealFinal(ARealFinal node)
     {
         defaultIn(node);
     }
 
-    public void outARealLiteral(ARealLiteral node)
+    public void outARealFinal(ARealFinal node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseARealLiteral(ARealLiteral node)
+    public void caseARealFinal(ARealFinal node)
     {
-        inARealLiteral(node);
+        inARealFinal(node);
         if(node.getNumeroReal() != null)
         {
             node.getNumeroReal().apply(this);
         }
-        outARealLiteral(node);
+        outARealFinal(node);
     }
 
-    public void inABinLiteral(ABinLiteral node)
+    public void inABinFinal(ABinFinal node)
     {
         defaultIn(node);
     }
 
-    public void outABinLiteral(ABinLiteral node)
+    public void outABinFinal(ABinFinal node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseABinLiteral(ABinLiteral node)
+    public void caseABinFinal(ABinFinal node)
     {
-        inABinLiteral(node);
+        inABinFinal(node);
         if(node.getNumeroBinario() != null)
         {
             node.getNumeroBinario().apply(this);
         }
-        outABinLiteral(node);
+        outABinFinal(node);
     }
 
-    public void inADecimalLiteral(ADecimalLiteral node)
+    public void inADecimalFinal(ADecimalFinal node)
     {
         defaultIn(node);
     }
 
-    public void outADecimalLiteral(ADecimalLiteral node)
+    public void outADecimalFinal(ADecimalFinal node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseADecimalLiteral(ADecimalLiteral node)
+    public void caseADecimalFinal(ADecimalFinal node)
     {
-        inADecimalLiteral(node);
+        inADecimalFinal(node);
         if(node.getNumeroDecimal() != null)
         {
             node.getNumeroDecimal().apply(this);
         }
-        outADecimalLiteral(node);
+        outADecimalFinal(node);
+    }
+
+    public void inAIdConstFinal(AIdConstFinal node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAIdConstFinal(AIdConstFinal node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAIdConstFinal(AIdConstFinal node)
+    {
+        inAIdConstFinal(node);
+        if(node.getIdConstante() != null)
+        {
+            node.getIdConstante().apply(this);
+        }
+        outAIdConstFinal(node);
+    }
+
+    public void inAIdParamFinal(AIdParamFinal node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAIdParamFinal(AIdParamFinal node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAIdParamFinal(AIdParamFinal node)
+    {
+        inAIdParamFinal(node);
+        if(node.getIdParametro() != null)
+        {
+            node.getIdParametro().apply(this);
+        }
+        outAIdParamFinal(node);
     }
 }
