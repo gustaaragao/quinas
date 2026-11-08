@@ -5,19 +5,19 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AIf extends PIf
+public final class AIfIf extends PIf
 {
     private TBarraDupla _barraDupla_;
     private PExp _primeiraExp_;
     private TIgual _igual_;
     private PExp _segundaExp_;
 
-    public AIf()
+    public AIfIf()
     {
         // Constructor
     }
 
-    public AIf(
+    public AIfIf(
         @SuppressWarnings("hiding") TBarraDupla _barraDupla_,
         @SuppressWarnings("hiding") PExp _primeiraExp_,
         @SuppressWarnings("hiding") TIgual _igual_,
@@ -37,7 +37,7 @@ public final class AIf extends PIf
     @Override
     public Object clone()
     {
-        return new AIf(
+        return new AIfIf(
             cloneNode(this._barraDupla_),
             cloneNode(this._primeiraExp_),
             cloneNode(this._igual_),
@@ -47,7 +47,7 @@ public final class AIf extends PIf
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAIf(this);
+        ((Analysis) sw).caseAIfIf(this);
     }
 
     public TBarraDupla getBarraDupla()

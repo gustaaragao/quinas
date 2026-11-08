@@ -21,10 +21,7 @@ public interface Analysis extends Switch
     void caseAOutroParam(AOutroParam node);
     void caseAParamComumParam(AParamComumParam node);
     void caseAExpOrExp(AExpOrExp node);
-    void caseAGuardaExp(AGuardaExp node);
     void caseAExpConstExp(AExpConstExp node);
-    void caseAIfElseGuarda(AIfElseGuarda node);
-    void caseAIf(AIf node);
     void caseAAtribuicaoDecConst(AAtribuicaoDecConst node);
     void caseATermoAndTermoOr(ATermoAndTermoOr node);
     void caseAAndTermoOr(AAndTermoOr node);
@@ -46,9 +43,12 @@ public interface Analysis extends Switch
     void caseAExpoentePot(AExpoentePot node);
     void caseAPot(APot node);
     void caseATermoParExpoente(ATermoParExpoente node);
-    void caseAExpoente(AExpoente node);
+    void caseANotExpoente(ANotExpoente node);
     void caseAFinalTermoPar(AFinalTermoPar node);
+    void caseAGuardaTermoPar(AGuardaTermoPar node);
     void caseAParentesesTermoPar(AParentesesTermoPar node);
+    void caseAIfElseGuarda(AIfElseGuarda node);
+    void caseAIfIf(AIfIf node);
     void caseAVerdadeiroFinal(AVerdadeiroFinal node);
     void caseAFalsoFinal(AFalsoFinal node);
     void caseARealFinal(ARealFinal node);

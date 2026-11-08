@@ -129,25 +129,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAGuardaExp(AGuardaExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
     public void caseAExpConstExp(AExpConstExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIfElseGuarda(AIfElseGuarda node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIf(AIf node)
     {
         defaultCase(node);
     }
@@ -279,7 +261,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAExpoente(AExpoente node)
+    public void caseANotExpoente(ANotExpoente node)
     {
         defaultCase(node);
     }
@@ -291,7 +273,25 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAGuardaTermoPar(AGuardaTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseAParentesesTermoPar(AParentesesTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIfElseGuarda(AIfElseGuarda node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIfIf(AIfIf node)
     {
         defaultCase(node);
     }

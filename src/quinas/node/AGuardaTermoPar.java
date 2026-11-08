@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AGuardaExp extends PExp
+public final class AGuardaTermoPar extends PTermoPar
 {
     private PGuarda _guarda_;
 
-    public AGuardaExp()
+    public AGuardaTermoPar()
     {
         // Constructor
     }
 
-    public AGuardaExp(
+    public AGuardaTermoPar(
         @SuppressWarnings("hiding") PGuarda _guarda_)
     {
         // Constructor
@@ -25,14 +25,14 @@ public final class AGuardaExp extends PExp
     @Override
     public Object clone()
     {
-        return new AGuardaExp(
+        return new AGuardaTermoPar(
             cloneNode(this._guarda_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAGuardaExp(this);
+        ((Analysis) sw).caseAGuardaTermoPar(this);
     }
 
     public PGuarda getGuarda()

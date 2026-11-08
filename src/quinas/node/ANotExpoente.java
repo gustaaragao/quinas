@@ -5,17 +5,17 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AExpoente extends PExpoente
+public final class ANotExpoente extends PExpoente
 {
     private TBoolNot _boolNot_;
     private PTermoPar _termoPar_;
 
-    public AExpoente()
+    public ANotExpoente()
     {
         // Constructor
     }
 
-    public AExpoente(
+    public ANotExpoente(
         @SuppressWarnings("hiding") TBoolNot _boolNot_,
         @SuppressWarnings("hiding") PTermoPar _termoPar_)
     {
@@ -29,7 +29,7 @@ public final class AExpoente extends PExpoente
     @Override
     public Object clone()
     {
-        return new AExpoente(
+        return new ANotExpoente(
             cloneNode(this._boolNot_),
             cloneNode(this._termoPar_));
     }
@@ -37,7 +37,7 @@ public final class AExpoente extends PExpoente
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAExpoente(this);
+        ((Analysis) sw).caseANotExpoente(this);
     }
 
     public TBoolNot getBoolNot()
