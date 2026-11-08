@@ -108,7 +108,13 @@ Productions
 	// Nível mais baixo da expressão (atribuição e OU lógico)
 	exp =
 	{exp_or} termo_or
+	| {guarda} guarda
 	| {exp_const} dec_const exp;
+	
+	// Guarda (if-else)
+	guarda = {if_else} colch_esq if+ barra_dupla cerquilha igual exp colch_dir;
+	
+	if = barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
 	
 	// Declaração de uma constante
 	dec_const = {atribuicao} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
@@ -131,6 +137,7 @@ Productions
 		| {maior_que} termo_ineq maior_que parcela
 		| {menor_que} termo_ineq menor_que parcela;
 		
+	// Operadores aritméticos
 	parcela =
 		{fator} fator
 		| {soma} parcela soma fator

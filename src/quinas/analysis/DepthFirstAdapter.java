@@ -287,6 +287,27 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAExpOrExp(node);
     }
 
+    public void inAGuardaExp(AGuardaExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAGuardaExp(AGuardaExp node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAGuardaExp(AGuardaExp node)
+    {
+        inAGuardaExp(node);
+        if(node.getGuarda() != null)
+        {
+            node.getGuarda().apply(this);
+        }
+        outAGuardaExp(node);
+    }
+
     public void inAExpConstExp(AExpConstExp node)
     {
         defaultIn(node);
@@ -310,6 +331,87 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getExp().apply(this);
         }
         outAExpConstExp(node);
+    }
+
+    public void inAIfElseGuarda(AIfElseGuarda node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAIfElseGuarda(AIfElseGuarda node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAIfElseGuarda(AIfElseGuarda node)
+    {
+        inAIfElseGuarda(node);
+        if(node.getColchEsq() != null)
+        {
+            node.getColchEsq().apply(this);
+        }
+        {
+            List<PIf> copy = new ArrayList<PIf>(node.getIf());
+            for(PIf e : copy)
+            {
+                e.apply(this);
+            }
+        }
+        if(node.getBarraDupla() != null)
+        {
+            node.getBarraDupla().apply(this);
+        }
+        if(node.getCerquilha() != null)
+        {
+            node.getCerquilha().apply(this);
+        }
+        if(node.getIgual() != null)
+        {
+            node.getIgual().apply(this);
+        }
+        if(node.getExp() != null)
+        {
+            node.getExp().apply(this);
+        }
+        if(node.getColchDir() != null)
+        {
+            node.getColchDir().apply(this);
+        }
+        outAIfElseGuarda(node);
+    }
+
+    public void inAIf(AIf node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAIf(AIf node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAIf(AIf node)
+    {
+        inAIf(node);
+        if(node.getBarraDupla() != null)
+        {
+            node.getBarraDupla().apply(this);
+        }
+        if(node.getPrimeiraExp() != null)
+        {
+            node.getPrimeiraExp().apply(this);
+        }
+        if(node.getIgual() != null)
+        {
+            node.getIgual().apply(this);
+        }
+        if(node.getSegundaExp() != null)
+        {
+            node.getSegundaExp().apply(this);
+        }
+        outAIf(node);
     }
 
     public void inAAtribuicaoDecConst(AAtribuicaoDecConst node)
