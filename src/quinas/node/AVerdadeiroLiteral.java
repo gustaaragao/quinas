@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AFalsoExp extends PExp
+public final class AVerdadeiroLiteral extends PLiteral
 {
-    private TFalso _falso_;
+    private TVerdadeiro _verdadeiro_;
 
-    public AFalsoExp()
+    public AVerdadeiroLiteral()
     {
         // Constructor
     }
 
-    public AFalsoExp(
-        @SuppressWarnings("hiding") TFalso _falso_)
+    public AVerdadeiroLiteral(
+        @SuppressWarnings("hiding") TVerdadeiro _verdadeiro_)
     {
         // Constructor
-        setFalso(_falso_);
+        setVerdadeiro(_verdadeiro_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AFalsoExp(
-            cloneNode(this._falso_));
+        return new AVerdadeiroLiteral(
+            cloneNode(this._verdadeiro_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAFalsoExp(this);
+        ((Analysis) sw).caseAVerdadeiroLiteral(this);
     }
 
-    public TFalso getFalso()
+    public TVerdadeiro getVerdadeiro()
     {
-        return this._falso_;
+        return this._verdadeiro_;
     }
 
-    public void setFalso(TFalso node)
+    public void setVerdadeiro(TVerdadeiro node)
     {
-        if(this._falso_ != null)
+        if(this._verdadeiro_ != null)
         {
-            this._falso_.parent(null);
+            this._verdadeiro_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AFalsoExp extends PExp
             node.parent(this);
         }
 
-        this._falso_ = node;
+        this._verdadeiro_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._falso_);
+            + toString(this._verdadeiro_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._falso_ == child)
+        if(this._verdadeiro_ == child)
         {
-            this._falso_ = null;
+            this._verdadeiro_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AFalsoExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._falso_ == oldChild)
+        if(this._verdadeiro_ == oldChild)
         {
-            setFalso((TFalso) newChild);
+            setVerdadeiro((TVerdadeiro) newChild);
             return;
         }
 

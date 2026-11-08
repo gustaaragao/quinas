@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AVerdadeiroExp extends PExp
+public final class ARealLiteral extends PLiteral
 {
-    private TVerdadeiro _verdadeiro_;
+    private TNumeroReal _numeroReal_;
 
-    public AVerdadeiroExp()
+    public ARealLiteral()
     {
         // Constructor
     }
 
-    public AVerdadeiroExp(
-        @SuppressWarnings("hiding") TVerdadeiro _verdadeiro_)
+    public ARealLiteral(
+        @SuppressWarnings("hiding") TNumeroReal _numeroReal_)
     {
         // Constructor
-        setVerdadeiro(_verdadeiro_);
+        setNumeroReal(_numeroReal_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AVerdadeiroExp(
-            cloneNode(this._verdadeiro_));
+        return new ARealLiteral(
+            cloneNode(this._numeroReal_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAVerdadeiroExp(this);
+        ((Analysis) sw).caseARealLiteral(this);
     }
 
-    public TVerdadeiro getVerdadeiro()
+    public TNumeroReal getNumeroReal()
     {
-        return this._verdadeiro_;
+        return this._numeroReal_;
     }
 
-    public void setVerdadeiro(TVerdadeiro node)
+    public void setNumeroReal(TNumeroReal node)
     {
-        if(this._verdadeiro_ != null)
+        if(this._numeroReal_ != null)
         {
-            this._verdadeiro_.parent(null);
+            this._numeroReal_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AVerdadeiroExp extends PExp
             node.parent(this);
         }
 
-        this._verdadeiro_ = node;
+        this._numeroReal_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._verdadeiro_);
+            + toString(this._numeroReal_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._verdadeiro_ == child)
+        if(this._numeroReal_ == child)
         {
-            this._verdadeiro_ = null;
+            this._numeroReal_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AVerdadeiroExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._verdadeiro_ == oldChild)
+        if(this._numeroReal_ == oldChild)
         {
-            setVerdadeiro((TVerdadeiro) newChild);
+            setNumeroReal((TNumeroReal) newChild);
             return;
         }
 

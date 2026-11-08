@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ARealExp extends PExp
+public final class AExpOrExp extends PExp
 {
-    private TNumeroReal _numeroReal_;
+    private PTermoOr _termoOr_;
 
-    public ARealExp()
+    public AExpOrExp()
     {
         // Constructor
     }
 
-    public ARealExp(
-        @SuppressWarnings("hiding") TNumeroReal _numeroReal_)
+    public AExpOrExp(
+        @SuppressWarnings("hiding") PTermoOr _termoOr_)
     {
         // Constructor
-        setNumeroReal(_numeroReal_);
+        setTermoOr(_termoOr_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ARealExp(
-            cloneNode(this._numeroReal_));
+        return new AExpOrExp(
+            cloneNode(this._termoOr_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseARealExp(this);
+        ((Analysis) sw).caseAExpOrExp(this);
     }
 
-    public TNumeroReal getNumeroReal()
+    public PTermoOr getTermoOr()
     {
-        return this._numeroReal_;
+        return this._termoOr_;
     }
 
-    public void setNumeroReal(TNumeroReal node)
+    public void setTermoOr(PTermoOr node)
     {
-        if(this._numeroReal_ != null)
+        if(this._termoOr_ != null)
         {
-            this._numeroReal_.parent(null);
+            this._termoOr_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ARealExp extends PExp
             node.parent(this);
         }
 
-        this._numeroReal_ = node;
+        this._termoOr_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._numeroReal_);
+            + toString(this._termoOr_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._numeroReal_ == child)
+        if(this._termoOr_ == child)
         {
-            this._numeroReal_ = null;
+            this._termoOr_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ARealExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._numeroReal_ == oldChild)
+        if(this._termoOr_ == oldChild)
         {
-            setNumeroReal((TNumeroReal) newChild);
+            setTermoOr((PTermoOr) newChild);
             return;
         }
 

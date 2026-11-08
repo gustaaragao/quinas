@@ -123,31 +123,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAVerdadeiroExp(AVerdadeiroExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAFalsoExp(AFalsoExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseARealExp(ARealExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseABinExp(ABinExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADecimalExp(ADecimalExp node)
+    public void caseAExpOrExp(AExpOrExp node)
     {
         defaultCase(node);
     }
@@ -159,7 +135,61 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseADecConst(ADecConst node)
+    public void caseAAtribuicaoDecConst(AAtribuicaoDecConst node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoAndTermoOr(ATermoAndTermoOr node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAndTermoOr(AAndTermoOr node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseALiteralTermoAnd(ALiteralTermoAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOrTermoAnd(AOrTermoAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFalsoLiteral(AFalsoLiteral node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseARealLiteral(ARealLiteral node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseABinLiteral(ABinLiteral node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecimalLiteral(ADecimalLiteral node)
     {
         defaultCase(node);
     }

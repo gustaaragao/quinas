@@ -100,12 +100,23 @@ Productions
 	
 	param = {param_comum} tipo id_parametro;
 		
-	exp = 
+	exp =
+	{exp_or} termo_or
+	| {bloco_exp} colch_esq dec_const+ exp colch_dir;
+	
+	dec_const = {atribuicao} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+	
+	termo_or =
+		{termo_and} termo_and
+		| {and} termo_or bool_or termo_and;
+	
+	termo_and =
+		{literal} literal
+		| {or} termo_and bool_and literal;
+		
+	literal =
 		{verdadeiro} verdadeiro
 		| {falso} falso 
 		| {real} numero_real 
 		| {bin} numero_binario 
-		| {decimal} numero_decimal
-		| {bloco_exp} colch_esq dec_const+ exp colch_dir;
-	
-	dec_const = [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq exp [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+		| {decimal} numero_decimal;

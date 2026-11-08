@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ADecimalExp extends PExp
+public final class AFalsoLiteral extends PLiteral
 {
-    private TNumeroDecimal _numeroDecimal_;
+    private TFalso _falso_;
 
-    public ADecimalExp()
+    public AFalsoLiteral()
     {
         // Constructor
     }
 
-    public ADecimalExp(
-        @SuppressWarnings("hiding") TNumeroDecimal _numeroDecimal_)
+    public AFalsoLiteral(
+        @SuppressWarnings("hiding") TFalso _falso_)
     {
         // Constructor
-        setNumeroDecimal(_numeroDecimal_);
+        setFalso(_falso_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new ADecimalExp(
-            cloneNode(this._numeroDecimal_));
+        return new AFalsoLiteral(
+            cloneNode(this._falso_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseADecimalExp(this);
+        ((Analysis) sw).caseAFalsoLiteral(this);
     }
 
-    public TNumeroDecimal getNumeroDecimal()
+    public TFalso getFalso()
     {
-        return this._numeroDecimal_;
+        return this._falso_;
     }
 
-    public void setNumeroDecimal(TNumeroDecimal node)
+    public void setFalso(TFalso node)
     {
-        if(this._numeroDecimal_ != null)
+        if(this._falso_ != null)
         {
-            this._numeroDecimal_.parent(null);
+            this._falso_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class ADecimalExp extends PExp
             node.parent(this);
         }
 
-        this._numeroDecimal_ = node;
+        this._falso_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._numeroDecimal_);
+            + toString(this._falso_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._numeroDecimal_ == child)
+        if(this._falso_ == child)
         {
-            this._numeroDecimal_ = null;
+            this._falso_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class ADecimalExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._numeroDecimal_ == oldChild)
+        if(this._falso_ == oldChild)
         {
-            setNumeroDecimal((TNumeroDecimal) newChild);
+            setFalso((TFalso) newChild);
             return;
         }
 

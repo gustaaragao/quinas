@@ -266,109 +266,25 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAParamComumParam(node);
     }
 
-    public void inAVerdadeiroExp(AVerdadeiroExp node)
+    public void inAExpOrExp(AExpOrExp node)
     {
         defaultIn(node);
     }
 
-    public void outAVerdadeiroExp(AVerdadeiroExp node)
+    public void outAExpOrExp(AExpOrExp node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAVerdadeiroExp(AVerdadeiroExp node)
+    public void caseAExpOrExp(AExpOrExp node)
     {
-        inAVerdadeiroExp(node);
-        if(node.getVerdadeiro() != null)
+        inAExpOrExp(node);
+        if(node.getTermoOr() != null)
         {
-            node.getVerdadeiro().apply(this);
+            node.getTermoOr().apply(this);
         }
-        outAVerdadeiroExp(node);
-    }
-
-    public void inAFalsoExp(AFalsoExp node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAFalsoExp(AFalsoExp node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAFalsoExp(AFalsoExp node)
-    {
-        inAFalsoExp(node);
-        if(node.getFalso() != null)
-        {
-            node.getFalso().apply(this);
-        }
-        outAFalsoExp(node);
-    }
-
-    public void inARealExp(ARealExp node)
-    {
-        defaultIn(node);
-    }
-
-    public void outARealExp(ARealExp node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseARealExp(ARealExp node)
-    {
-        inARealExp(node);
-        if(node.getNumeroReal() != null)
-        {
-            node.getNumeroReal().apply(this);
-        }
-        outARealExp(node);
-    }
-
-    public void inABinExp(ABinExp node)
-    {
-        defaultIn(node);
-    }
-
-    public void outABinExp(ABinExp node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseABinExp(ABinExp node)
-    {
-        inABinExp(node);
-        if(node.getNumeroBinario() != null)
-        {
-            node.getNumeroBinario().apply(this);
-        }
-        outABinExp(node);
-    }
-
-    public void inADecimalExp(ADecimalExp node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADecimalExp(ADecimalExp node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADecimalExp(ADecimalExp node)
-    {
-        inADecimalExp(node);
-        if(node.getNumeroDecimal() != null)
-        {
-            node.getNumeroDecimal().apply(this);
-        }
-        outADecimalExp(node);
+        outAExpOrExp(node);
     }
 
     public void inABlocoExpExp(ABlocoExpExp node)
@@ -407,20 +323,20 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outABlocoExpExp(node);
     }
 
-    public void inADecConst(ADecConst node)
+    public void inAAtribuicaoDecConst(AAtribuicaoDecConst node)
     {
         defaultIn(node);
     }
 
-    public void outADecConst(ADecConst node)
+    public void outAAtribuicaoDecConst(AAtribuicaoDecConst node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseADecConst(ADecConst node)
+    public void caseAAtribuicaoDecConst(AAtribuicaoDecConst node)
     {
-        inADecConst(node);
+        inAAtribuicaoDecConst(node);
         if(node.getPrimeiroEsq() != null)
         {
             node.getPrimeiroEsq().apply(this);
@@ -437,9 +353,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getSegundoEsq().apply(this);
         }
-        if(node.getExp() != null)
+        if(node.getTermoOr() != null)
         {
-            node.getExp().apply(this);
+            node.getTermoOr().apply(this);
         }
         if(node.getPrimeiroDir() != null)
         {
@@ -449,6 +365,211 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getSegundoDir().apply(this);
         }
-        outADecConst(node);
+        outAAtribuicaoDecConst(node);
+    }
+
+    public void inATermoAndTermoOr(ATermoAndTermoOr node)
+    {
+        defaultIn(node);
+    }
+
+    public void outATermoAndTermoOr(ATermoAndTermoOr node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseATermoAndTermoOr(ATermoAndTermoOr node)
+    {
+        inATermoAndTermoOr(node);
+        if(node.getTermoAnd() != null)
+        {
+            node.getTermoAnd().apply(this);
+        }
+        outATermoAndTermoOr(node);
+    }
+
+    public void inAAndTermoOr(AAndTermoOr node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAAndTermoOr(AAndTermoOr node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAAndTermoOr(AAndTermoOr node)
+    {
+        inAAndTermoOr(node);
+        if(node.getTermoOr() != null)
+        {
+            node.getTermoOr().apply(this);
+        }
+        if(node.getBoolOr() != null)
+        {
+            node.getBoolOr().apply(this);
+        }
+        if(node.getTermoAnd() != null)
+        {
+            node.getTermoAnd().apply(this);
+        }
+        outAAndTermoOr(node);
+    }
+
+    public void inALiteralTermoAnd(ALiteralTermoAnd node)
+    {
+        defaultIn(node);
+    }
+
+    public void outALiteralTermoAnd(ALiteralTermoAnd node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseALiteralTermoAnd(ALiteralTermoAnd node)
+    {
+        inALiteralTermoAnd(node);
+        if(node.getLiteral() != null)
+        {
+            node.getLiteral().apply(this);
+        }
+        outALiteralTermoAnd(node);
+    }
+
+    public void inAOrTermoAnd(AOrTermoAnd node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAOrTermoAnd(AOrTermoAnd node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAOrTermoAnd(AOrTermoAnd node)
+    {
+        inAOrTermoAnd(node);
+        if(node.getTermoAnd() != null)
+        {
+            node.getTermoAnd().apply(this);
+        }
+        if(node.getBoolAnd() != null)
+        {
+            node.getBoolAnd().apply(this);
+        }
+        if(node.getLiteral() != null)
+        {
+            node.getLiteral().apply(this);
+        }
+        outAOrTermoAnd(node);
+    }
+
+    public void inAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAVerdadeiroLiteral(AVerdadeiroLiteral node)
+    {
+        inAVerdadeiroLiteral(node);
+        if(node.getVerdadeiro() != null)
+        {
+            node.getVerdadeiro().apply(this);
+        }
+        outAVerdadeiroLiteral(node);
+    }
+
+    public void inAFalsoLiteral(AFalsoLiteral node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAFalsoLiteral(AFalsoLiteral node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAFalsoLiteral(AFalsoLiteral node)
+    {
+        inAFalsoLiteral(node);
+        if(node.getFalso() != null)
+        {
+            node.getFalso().apply(this);
+        }
+        outAFalsoLiteral(node);
+    }
+
+    public void inARealLiteral(ARealLiteral node)
+    {
+        defaultIn(node);
+    }
+
+    public void outARealLiteral(ARealLiteral node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseARealLiteral(ARealLiteral node)
+    {
+        inARealLiteral(node);
+        if(node.getNumeroReal() != null)
+        {
+            node.getNumeroReal().apply(this);
+        }
+        outARealLiteral(node);
+    }
+
+    public void inABinLiteral(ABinLiteral node)
+    {
+        defaultIn(node);
+    }
+
+    public void outABinLiteral(ABinLiteral node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseABinLiteral(ABinLiteral node)
+    {
+        inABinLiteral(node);
+        if(node.getNumeroBinario() != null)
+        {
+            node.getNumeroBinario().apply(this);
+        }
+        outABinLiteral(node);
+    }
+
+    public void inADecimalLiteral(ADecimalLiteral node)
+    {
+        defaultIn(node);
+    }
+
+    public void outADecimalLiteral(ADecimalLiteral node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseADecimalLiteral(ADecimalLiteral node)
+    {
+        inADecimalLiteral(node);
+        if(node.getNumeroDecimal() != null)
+        {
+            node.getNumeroDecimal().apply(this);
+        }
+        outADecimalLiteral(node);
     }
 }

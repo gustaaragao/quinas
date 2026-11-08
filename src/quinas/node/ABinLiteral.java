@@ -5,16 +5,16 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class ABinExp extends PExp
+public final class ABinLiteral extends PLiteral
 {
     private TNumeroBinario _numeroBinario_;
 
-    public ABinExp()
+    public ABinLiteral()
     {
         // Constructor
     }
 
-    public ABinExp(
+    public ABinLiteral(
         @SuppressWarnings("hiding") TNumeroBinario _numeroBinario_)
     {
         // Constructor
@@ -25,14 +25,14 @@ public final class ABinExp extends PExp
     @Override
     public Object clone()
     {
-        return new ABinExp(
+        return new ABinLiteral(
             cloneNode(this._numeroBinario_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseABinExp(this);
+        ((Analysis) sw).caseABinLiteral(this);
     }
 
     public TNumeroBinario getNumeroBinario()
