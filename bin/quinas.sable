@@ -96,7 +96,9 @@ Productions
 		| {tipo_bool} tipo_booleano;
 		
 	// lista de parametros de uma função (incompleto, falta a opção de lista vazia)
-	lista_params = {lista_mult} param outros_params;
+	lista_params =
+		{lista_mult} param outros_params
+		| {lista_vazia};
 		
 	outros_params = outro_param*;
 	
@@ -163,6 +165,7 @@ Productions
 	
 	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
 	
+	// Bloco de expressão (Escopo)
 	bloco_exp = {escopo} colch_esq dec_const exp colch_dir;
 	
 	// Valores finais

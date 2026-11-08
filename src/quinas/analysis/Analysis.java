@@ -17,6 +17,7 @@ public interface Analysis extends Switch
     void caseATipoNumTipo(ATipoNumTipo node);
     void caseATipoBoolTipo(ATipoBoolTipo node);
     void caseAListaMultListaParams(AListaMultListaParams node);
+    void caseAListaVaziaListaParams(AListaVaziaListaParams node);
     void caseAOutrosParams(AOutrosParams node);
     void caseAOutroParam(AOutroParam node);
     void caseAParamComumParam(AParamComumParam node);

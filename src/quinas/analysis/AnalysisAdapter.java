@@ -105,6 +105,12 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAListaVaziaListaParams(AListaVaziaListaParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseAOutrosParams(AOutrosParams node)
     {
         defaultCase(node);

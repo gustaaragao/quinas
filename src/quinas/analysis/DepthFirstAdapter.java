@@ -192,6 +192,23 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAListaMultListaParams(node);
     }
 
+    public void inAListaVaziaListaParams(AListaVaziaListaParams node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAListaVaziaListaParams(AListaVaziaListaParams node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAListaVaziaListaParams(AListaVaziaListaParams node)
+    {
+        inAListaVaziaListaParams(node);
+        outAListaVaziaListaParams(node);
+    }
+
     public void inAOutrosParams(AOutrosParams node)
     {
         defaultIn(node);

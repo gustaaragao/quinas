@@ -234,291 +234,297 @@ public class Parser
                 push(goTo(3), list, false);
             }
             break;
-            case 6: /* reduce AAoutrosparams1OutrosParams */
+            case 6: /* reduce AListaVaziaListaParams */
             {
                 ArrayList<Object> list = new6();
-                push(goTo(4), list, false);
+                push(goTo(3), list, false);
             }
             break;
-            case 7: /* reduce AAoutrosparams2OutrosParams */
+            case 7: /* reduce AAoutrosparams1OutrosParams */
             {
                 ArrayList<Object> list = new7();
                 push(goTo(4), list, false);
             }
             break;
-            case 8: /* reduce AOutroParam */
+            case 8: /* reduce AAoutrosparams2OutrosParams */
             {
                 ArrayList<Object> list = new8();
+                push(goTo(4), list, false);
+            }
+            break;
+            case 9: /* reduce AOutroParam */
+            {
+                ArrayList<Object> list = new9();
                 push(goTo(5), list, false);
             }
             break;
-            case 9: /* reduce AParamComumParam */
+            case 10: /* reduce AParamComumParam */
             {
-                ArrayList<Object> list = new9();
+                ArrayList<Object> list = new10();
                 push(goTo(6), list, false);
             }
             break;
-            case 10: /* reduce AExpOrExp */
-            {
-                ArrayList<Object> list = new10();
-                push(goTo(7), list, false);
-            }
-            break;
-            case 11: /* reduce AExpConstExp */
+            case 11: /* reduce AExpOrExp */
             {
                 ArrayList<Object> list = new11();
                 push(goTo(7), list, false);
             }
             break;
-            case 12: /* reduce AAtribuicaoDecConst */
+            case 12: /* reduce AExpConstExp */
             {
                 ArrayList<Object> list = new12();
+                push(goTo(7), list, false);
+            }
+            break;
+            case 13: /* reduce AAtribuicaoDecConst */
+            {
+                ArrayList<Object> list = new13();
                 push(goTo(8), list, false);
             }
             break;
-            case 13: /* reduce ATermoAndTermoOr */
-            {
-                ArrayList<Object> list = new13();
-                push(goTo(9), list, false);
-            }
-            break;
-            case 14: /* reduce AAndTermoOr */
+            case 14: /* reduce ATermoAndTermoOr */
             {
                 ArrayList<Object> list = new14();
                 push(goTo(9), list, false);
             }
             break;
-            case 15: /* reduce ATermoEqTermoAnd */
+            case 15: /* reduce AAndTermoOr */
             {
                 ArrayList<Object> list = new15();
-                push(goTo(10), list, false);
+                push(goTo(9), list, false);
             }
             break;
-            case 16: /* reduce AOrTermoAnd */
+            case 16: /* reduce ATermoEqTermoAnd */
             {
                 ArrayList<Object> list = new16();
                 push(goTo(10), list, false);
             }
             break;
-            case 17: /* reduce ATermoIneqTermoEq */
+            case 17: /* reduce AOrTermoAnd */
             {
                 ArrayList<Object> list = new17();
-                push(goTo(11), list, false);
+                push(goTo(10), list, false);
             }
             break;
-            case 18: /* reduce AIgualdadeTermoEq */
+            case 18: /* reduce ATermoIneqTermoEq */
             {
                 ArrayList<Object> list = new18();
                 push(goTo(11), list, false);
             }
             break;
-            case 19: /* reduce AFinalTermoIneq */
+            case 19: /* reduce AIgualdadeTermoEq */
             {
                 ArrayList<Object> list = new19();
-                push(goTo(12), list, false);
+                push(goTo(11), list, false);
             }
             break;
-            case 20: /* reduce AMaiorQueTermoIneq */
+            case 20: /* reduce AFinalTermoIneq */
             {
                 ArrayList<Object> list = new20();
                 push(goTo(12), list, false);
             }
             break;
-            case 21: /* reduce AMenorQueTermoIneq */
+            case 21: /* reduce AMaiorQueTermoIneq */
             {
                 ArrayList<Object> list = new21();
                 push(goTo(12), list, false);
             }
             break;
-            case 22: /* reduce AFatorParcela */
+            case 22: /* reduce AMenorQueTermoIneq */
             {
                 ArrayList<Object> list = new22();
-                push(goTo(13), list, false);
+                push(goTo(12), list, false);
             }
             break;
-            case 23: /* reduce ASomaParcela */
+            case 23: /* reduce AFatorParcela */
             {
                 ArrayList<Object> list = new23();
                 push(goTo(13), list, false);
             }
             break;
-            case 24: /* reduce ASubParcela */
+            case 24: /* reduce ASomaParcela */
             {
                 ArrayList<Object> list = new24();
                 push(goTo(13), list, false);
             }
             break;
-            case 25: /* reduce APotFator */
+            case 25: /* reduce ASubParcela */
             {
                 ArrayList<Object> list = new25();
-                push(goTo(14), list, false);
+                push(goTo(13), list, false);
             }
             break;
-            case 26: /* reduce AMultFator */
+            case 26: /* reduce APotFator */
             {
                 ArrayList<Object> list = new26();
                 push(goTo(14), list, false);
             }
             break;
-            case 27: /* reduce ADivisaoRealFator */
+            case 27: /* reduce AMultFator */
             {
                 ArrayList<Object> list = new27();
                 push(goTo(14), list, false);
             }
             break;
-            case 28: /* reduce ADivisaoInteiraFator */
+            case 28: /* reduce ADivisaoRealFator */
             {
                 ArrayList<Object> list = new28();
                 push(goTo(14), list, false);
             }
             break;
-            case 29: /* reduce ARestoFator */
+            case 29: /* reduce ADivisaoInteiraFator */
             {
                 ArrayList<Object> list = new29();
                 push(goTo(14), list, false);
             }
             break;
-            case 30: /* reduce AExpoentePot */
+            case 30: /* reduce ARestoFator */
             {
                 ArrayList<Object> list = new30();
-                push(goTo(15), list, false);
+                push(goTo(14), list, false);
             }
             break;
-            case 31: /* reduce APot */
+            case 31: /* reduce AExpoentePot */
             {
                 ArrayList<Object> list = new31();
                 push(goTo(15), list, false);
             }
             break;
-            case 32: /* reduce ATermoParExpoente */
+            case 32: /* reduce APot */
             {
                 ArrayList<Object> list = new32();
-                push(goTo(16), list, false);
+                push(goTo(15), list, false);
             }
             break;
-            case 33: /* reduce ANotExpoente */
+            case 33: /* reduce ATermoParExpoente */
             {
                 ArrayList<Object> list = new33();
                 push(goTo(16), list, false);
             }
             break;
-            case 34: /* reduce AFinalTermoPar */
+            case 34: /* reduce ANotExpoente */
             {
                 ArrayList<Object> list = new34();
-                push(goTo(17), list, false);
+                push(goTo(16), list, false);
             }
             break;
-            case 35: /* reduce AGuardaTermoPar */
+            case 35: /* reduce AFinalTermoPar */
             {
                 ArrayList<Object> list = new35();
                 push(goTo(17), list, false);
             }
             break;
-            case 36: /* reduce ABlocoExpTermoPar */
+            case 36: /* reduce AGuardaTermoPar */
             {
                 ArrayList<Object> list = new36();
                 push(goTo(17), list, false);
             }
             break;
-            case 37: /* reduce AParentesesTermoPar */
+            case 37: /* reduce ABlocoExpTermoPar */
             {
                 ArrayList<Object> list = new37();
                 push(goTo(17), list, false);
             }
             break;
-            case 38: /* reduce AIfElseGuarda */
+            case 38: /* reduce AParentesesTermoPar */
             {
                 ArrayList<Object> list = new38();
+                push(goTo(17), list, false);
+            }
+            break;
+            case 39: /* reduce AIfElseGuarda */
+            {
+                ArrayList<Object> list = new39();
                 push(goTo(18), list, false);
             }
             break;
-            case 39: /* reduce AIfIf */
+            case 40: /* reduce AIfIf */
             {
-                ArrayList<Object> list = new39();
+                ArrayList<Object> list = new40();
                 push(goTo(19), list, false);
             }
             break;
-            case 40: /* reduce AEscopoBlocoExp */
+            case 41: /* reduce AEscopoBlocoExp */
             {
-                ArrayList<Object> list = new40();
+                ArrayList<Object> list = new41();
                 push(goTo(20), list, false);
             }
             break;
-            case 41: /* reduce AVerdadeiroFinal */
-            {
-                ArrayList<Object> list = new41();
-                push(goTo(21), list, false);
-            }
-            break;
-            case 42: /* reduce AFalsoFinal */
+            case 42: /* reduce AVerdadeiroFinal */
             {
                 ArrayList<Object> list = new42();
                 push(goTo(21), list, false);
             }
             break;
-            case 43: /* reduce ARealFinal */
+            case 43: /* reduce AFalsoFinal */
             {
                 ArrayList<Object> list = new43();
                 push(goTo(21), list, false);
             }
             break;
-            case 44: /* reduce ABinFinal */
+            case 44: /* reduce ARealFinal */
             {
                 ArrayList<Object> list = new44();
                 push(goTo(21), list, false);
             }
             break;
-            case 45: /* reduce ADecimalFinal */
+            case 45: /* reduce ABinFinal */
             {
                 ArrayList<Object> list = new45();
                 push(goTo(21), list, false);
             }
             break;
-            case 46: /* reduce AIdConstFinal */
+            case 46: /* reduce ADecimalFinal */
             {
                 ArrayList<Object> list = new46();
                 push(goTo(21), list, false);
             }
             break;
-            case 47: /* reduce AIdParamFinal */
+            case 47: /* reduce AIdConstFinal */
             {
                 ArrayList<Object> list = new47();
                 push(goTo(21), list, false);
             }
             break;
-            case 48: /* reduce ATerminal$DecFuncao */
+            case 48: /* reduce AIdParamFinal */
             {
                 ArrayList<Object> list = new48();
-                push(goTo(22), list, true);
+                push(goTo(21), list, false);
             }
             break;
-            case 49: /* reduce ANonTerminal$DecFuncao */
+            case 49: /* reduce ATerminal$DecFuncao */
             {
                 ArrayList<Object> list = new49();
                 push(goTo(22), list, true);
             }
             break;
-            case 50: /* reduce ATerminal$OutroParam */
+            case 50: /* reduce ANonTerminal$DecFuncao */
             {
                 ArrayList<Object> list = new50();
-                push(goTo(23), list, true);
+                push(goTo(22), list, true);
             }
             break;
-            case 51: /* reduce ANonTerminal$OutroParam */
+            case 51: /* reduce ATerminal$OutroParam */
             {
                 ArrayList<Object> list = new51();
                 push(goTo(23), list, true);
             }
             break;
-            case 52: /* reduce ATerminal$If */
+            case 52: /* reduce ANonTerminal$OutroParam */
             {
                 ArrayList<Object> list = new52();
+                push(goTo(23), list, true);
+            }
+            break;
+            case 53: /* reduce ATerminal$If */
+            {
+                ArrayList<Object> list = new53();
                 push(goTo(24), list, true);
             }
             break;
-            case 53: /* reduce ANonTerminal$If */
+            case 54: /* reduce ANonTerminal$If */
             {
-                ArrayList<Object> list = new53();
+                ArrayList<Object> list = new54();
                 push(goTo(24), list, true);
             }
             break;
@@ -723,7 +729,24 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new6() /* reduce AAoutrosparams1OutrosParams */
+    ArrayList<Object> new6() /* reduce AListaVaziaListaParams */
+    {
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
+
+        PListaParams plistaparamsNode1;
+        {
+            // Block
+
+        plistaparamsNode1 = new AListaVaziaListaParams();
+        }
+	nodeList.add(plistaparamsNode1);
+        return nodeList;
+    }
+
+
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new7() /* reduce AAoutrosparams1OutrosParams */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -744,7 +767,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new7() /* reduce AAoutrosparams2OutrosParams */
+    ArrayList<Object> new8() /* reduce AAoutrosparams2OutrosParams */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -772,7 +795,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new8() /* reduce AOutroParam */
+    ArrayList<Object> new9() /* reduce AOutroParam */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -795,7 +818,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new9() /* reduce AParamComumParam */
+    ArrayList<Object> new10() /* reduce AParamComumParam */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -818,7 +841,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new10() /* reduce AExpOrExp */
+    ArrayList<Object> new11() /* reduce AExpOrExp */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -838,7 +861,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new11() /* reduce AExpConstExp */
+    ArrayList<Object> new12() /* reduce AExpConstExp */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -861,7 +884,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new12() /* reduce AAtribuicaoDecConst */
+    ArrayList<Object> new13() /* reduce AAtribuicaoDecConst */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -899,7 +922,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new13() /* reduce ATermoAndTermoOr */
+    ArrayList<Object> new14() /* reduce ATermoAndTermoOr */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -919,7 +942,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new14() /* reduce AAndTermoOr */
+    ArrayList<Object> new15() /* reduce AAndTermoOr */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -945,7 +968,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new15() /* reduce ATermoEqTermoAnd */
+    ArrayList<Object> new16() /* reduce ATermoEqTermoAnd */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -965,7 +988,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new16() /* reduce AOrTermoAnd */
+    ArrayList<Object> new17() /* reduce AOrTermoAnd */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -991,7 +1014,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new17() /* reduce ATermoIneqTermoEq */
+    ArrayList<Object> new18() /* reduce ATermoIneqTermoEq */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1011,7 +1034,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new18() /* reduce AIgualdadeTermoEq */
+    ArrayList<Object> new19() /* reduce AIgualdadeTermoEq */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1037,7 +1060,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new19() /* reduce AFinalTermoIneq */
+    ArrayList<Object> new20() /* reduce AFinalTermoIneq */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1057,7 +1080,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new20() /* reduce AMaiorQueTermoIneq */
+    ArrayList<Object> new21() /* reduce AMaiorQueTermoIneq */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1083,7 +1106,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new21() /* reduce AMenorQueTermoIneq */
+    ArrayList<Object> new22() /* reduce AMenorQueTermoIneq */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1109,7 +1132,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new22() /* reduce AFatorParcela */
+    ArrayList<Object> new23() /* reduce AFatorParcela */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1129,7 +1152,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new23() /* reduce ASomaParcela */
+    ArrayList<Object> new24() /* reduce ASomaParcela */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1155,7 +1178,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new24() /* reduce ASubParcela */
+    ArrayList<Object> new25() /* reduce ASubParcela */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1181,7 +1204,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new25() /* reduce APotFator */
+    ArrayList<Object> new26() /* reduce APotFator */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1201,7 +1224,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new26() /* reduce AMultFator */
+    ArrayList<Object> new27() /* reduce AMultFator */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1227,7 +1250,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new27() /* reduce ADivisaoRealFator */
+    ArrayList<Object> new28() /* reduce ADivisaoRealFator */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1253,7 +1276,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new28() /* reduce ADivisaoInteiraFator */
+    ArrayList<Object> new29() /* reduce ADivisaoInteiraFator */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1279,7 +1302,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new29() /* reduce ARestoFator */
+    ArrayList<Object> new30() /* reduce ARestoFator */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1305,7 +1328,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new30() /* reduce AExpoentePot */
+    ArrayList<Object> new31() /* reduce AExpoentePot */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1325,7 +1348,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new31() /* reduce APot */
+    ArrayList<Object> new32() /* reduce APot */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1351,7 +1374,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new32() /* reduce ATermoParExpoente */
+    ArrayList<Object> new33() /* reduce ATermoParExpoente */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1371,7 +1394,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new33() /* reduce ANotExpoente */
+    ArrayList<Object> new34() /* reduce ANotExpoente */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1394,7 +1417,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new34() /* reduce AFinalTermoPar */
+    ArrayList<Object> new35() /* reduce AFinalTermoPar */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1414,7 +1437,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new35() /* reduce AGuardaTermoPar */
+    ArrayList<Object> new36() /* reduce AGuardaTermoPar */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1434,7 +1457,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new36() /* reduce ABlocoExpTermoPar */
+    ArrayList<Object> new37() /* reduce ABlocoExpTermoPar */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1454,7 +1477,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new37() /* reduce AParentesesTermoPar */
+    ArrayList<Object> new38() /* reduce AParentesesTermoPar */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1480,7 +1503,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new38() /* reduce AIfElseGuarda */
+    ArrayList<Object> new39() /* reduce AIfElseGuarda */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1526,7 +1549,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new39() /* reduce AIfIf */
+    ArrayList<Object> new40() /* reduce AIfIf */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1555,7 +1578,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new40() /* reduce AEscopoBlocoExp */
+    ArrayList<Object> new41() /* reduce AEscopoBlocoExp */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1584,7 +1607,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new41() /* reduce AVerdadeiroFinal */
+    ArrayList<Object> new42() /* reduce AVerdadeiroFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1604,7 +1627,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new42() /* reduce AFalsoFinal */
+    ArrayList<Object> new43() /* reduce AFalsoFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1624,7 +1647,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new43() /* reduce ARealFinal */
+    ArrayList<Object> new44() /* reduce ARealFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1644,7 +1667,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new44() /* reduce ABinFinal */
+    ArrayList<Object> new45() /* reduce ABinFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1664,7 +1687,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new45() /* reduce ADecimalFinal */
+    ArrayList<Object> new46() /* reduce ADecimalFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1684,7 +1707,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new46() /* reduce AIdConstFinal */
+    ArrayList<Object> new47() /* reduce AIdConstFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1704,7 +1727,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new47() /* reduce AIdParamFinal */
+    ArrayList<Object> new48() /* reduce AIdParamFinal */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1724,7 +1747,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new48() /* reduce ATerminal$DecFuncao */
+    ArrayList<Object> new49() /* reduce ATerminal$DecFuncao */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1746,7 +1769,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new49() /* reduce ANonTerminal$DecFuncao */
+    ArrayList<Object> new50() /* reduce ANonTerminal$DecFuncao */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1775,7 +1798,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new50() /* reduce ATerminal$OutroParam */
+    ArrayList<Object> new51() /* reduce ATerminal$OutroParam */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1797,7 +1820,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new51() /* reduce ANonTerminal$OutroParam */
+    ArrayList<Object> new52() /* reduce ANonTerminal$OutroParam */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1826,7 +1849,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new52() /* reduce ATerminal$If */
+    ArrayList<Object> new53() /* reduce ATerminal$If */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1848,7 +1871,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new53() /* reduce ANonTerminal$If */
+    ArrayList<Object> new54() /* reduce ANonTerminal$If */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1882,71 +1905,71 @@ public class Parser
 			{{-1, ERROR, 1}, {26, SHIFT, 6}, },
 			{{-1, ERROR, 2}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, ERROR, 3}, {33, ACCEPT, -1}, },
-			{{-1, REDUCE, 48}, },
+			{{-1, REDUCE, 49}, },
 			{{-1, REDUCE, 0}, {25, SHIFT, 1}, {26, SHIFT, 2}, },
 			{{-1, ERROR, 6}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, REDUCE, 3}, },
 			{{-1, REDUCE, 4}, },
 			{{-1, ERROR, 9}, {5, SHIFT, 12}, },
-			{{-1, REDUCE, 49}, },
+			{{-1, REDUCE, 50}, },
 			{{-1, ERROR, 11}, {5, SHIFT, 13}, },
 			{{-1, ERROR, 12}, {26, SHIFT, 14}, },
 			{{-1, ERROR, 13}, {26, SHIFT, 15}, },
-			{{-1, ERROR, 14}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
-			{{-1, ERROR, 15}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
+			{{-1, REDUCE, 6}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
+			{{-1, REDUCE, 6}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, ERROR, 16}, {6, SHIFT, 20}, },
 			{{-1, ERROR, 17}, {27, SHIFT, 21}, },
-			{{-1, REDUCE, 6}, {31, SHIFT, 22}, },
+			{{-1, REDUCE, 7}, {31, SHIFT, 22}, },
 			{{-1, ERROR, 19}, {27, SHIFT, 26}, },
-			{{-1, REDUCE, 9}, },
+			{{-1, REDUCE, 10}, },
 			{{-1, ERROR, 21}, {32, SHIFT, 27}, },
 			{{-1, ERROR, 22}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, REDUCE, 5}, },
-			{{-1, REDUCE, 50}, },
-			{{-1, REDUCE, 7}, {31, SHIFT, 22}, },
+			{{-1, REDUCE, 51}, },
+			{{-1, REDUCE, 8}, {31, SHIFT, 22}, },
 			{{-1, ERROR, 26}, {32, SHIFT, 30}, },
 			{{-1, ERROR, 27}, {26, SHIFT, 31}, },
-			{{-1, REDUCE, 8}, },
-			{{-1, REDUCE, 51}, },
+			{{-1, REDUCE, 9}, },
+			{{-1, REDUCE, 52}, },
 			{{-1, ERROR, 30}, {26, SHIFT, 32}, },
 			{{-1, ERROR, 31}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
 			{{-1, ERROR, 32}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
-			{{-1, REDUCE, 41}, },
 			{{-1, REDUCE, 42}, },
-			{{-1, REDUCE, 46}, },
-			{{-1, REDUCE, 47}, },
 			{{-1, REDUCE, 43}, },
+			{{-1, REDUCE, 47}, },
+			{{-1, REDUCE, 48}, },
 			{{-1, REDUCE, 44}, },
 			{{-1, REDUCE, 45}, },
+			{{-1, REDUCE, 46}, },
 			{{-1, ERROR, 40}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
 			{{-1, ERROR, 41}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
 			{{-1, ERROR, 42}, {0, SHIFT, 7}, {1, SHIFT, 8}, {26, SHIFT, 61}, {28, SHIFT, 62}, },
 			{{-1, ERROR, 43}, {27, SHIFT, 67}, },
 			{{-1, ERROR, 44}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
-			{{-1, REDUCE, 10}, {22, SHIFT, 69}, },
-			{{-1, REDUCE, 13}, {20, SHIFT, 70}, },
-			{{-1, REDUCE, 15}, {19, SHIFT, 71}, },
-			{{-1, REDUCE, 17}, {17, SHIFT, 72}, {18, SHIFT, 73}, },
-			{{-1, REDUCE, 19}, {10, SHIFT, 74}, {11, SHIFT, 75}, },
-			{{-1, REDUCE, 22}, {12, SHIFT, 76}, {13, SHIFT, 77}, {14, SHIFT, 78}, {15, SHIFT, 79}, },
-			{{-1, REDUCE, 25}, {16, SHIFT, 80}, },
-			{{-1, REDUCE, 30}, },
-			{{-1, REDUCE, 32}, },
-			{{-1, REDUCE, 35}, },
+			{{-1, REDUCE, 11}, {22, SHIFT, 69}, },
+			{{-1, REDUCE, 14}, {20, SHIFT, 70}, },
+			{{-1, REDUCE, 16}, {19, SHIFT, 71}, },
+			{{-1, REDUCE, 18}, {17, SHIFT, 72}, {18, SHIFT, 73}, },
+			{{-1, REDUCE, 20}, {10, SHIFT, 74}, {11, SHIFT, 75}, },
+			{{-1, REDUCE, 23}, {12, SHIFT, 76}, {13, SHIFT, 77}, {14, SHIFT, 78}, {15, SHIFT, 79}, },
+			{{-1, REDUCE, 26}, {16, SHIFT, 80}, },
+			{{-1, REDUCE, 31}, },
+			{{-1, REDUCE, 33}, },
 			{{-1, REDUCE, 36}, },
-			{{-1, REDUCE, 34}, },
+			{{-1, REDUCE, 37}, },
+			{{-1, REDUCE, 35}, },
 			{{-1, ERROR, 57}, {27, SHIFT, 81}, },
 			{{-1, ERROR, 58}, {26, SHIFT, 61}, {28, SHIFT, 62}, },
-			{{-1, REDUCE, 33}, },
+			{{-1, REDUCE, 34}, },
 			{{-1, ERROR, 60}, {24, SHIFT, 82}, },
 			{{-1, ERROR, 61}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, ERROR, 62}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
 			{{-1, ERROR, 63}, {4, SHIFT, 84}, },
 			{{-1, ERROR, 64}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
-			{{-1, REDUCE, 52}, },
+			{{-1, REDUCE, 53}, },
 			{{-1, ERROR, 66}, {28, SHIFT, 86}, },
 			{{-1, ERROR, 67}, {27, SHIFT, 88}, },
-			{{-1, REDUCE, 11}, },
+			{{-1, REDUCE, 12}, },
 			{{-1, ERROR, 69}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
 			{{-1, ERROR, 70}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
 			{{-1, ERROR, 71}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
@@ -1960,37 +1983,37 @@ public class Parser
 			{{-1, ERROR, 79}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
 			{{-1, ERROR, 80}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
 			{{-1, ERROR, 81}, {27, SHIFT, 101}, },
-			{{-1, REDUCE, 37}, },
+			{{-1, REDUCE, 38}, },
 			{{-1, ERROR, 83}, {29, SHIFT, 102}, },
 			{{-1, ERROR, 84}, {26, SHIFT, 103}, },
 			{{-1, ERROR, 85}, {27, SHIFT, 104}, },
 			{{-1, ERROR, 86}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, {30, SHIFT, 105}, },
-			{{-1, REDUCE, 53}, },
+			{{-1, REDUCE, 54}, },
 			{{-1, REDUCE, 1}, },
-			{{-1, REDUCE, 14}, {20, SHIFT, 70}, },
-			{{-1, REDUCE, 16}, {19, SHIFT, 71}, },
-			{{-1, REDUCE, 18}, {17, SHIFT, 72}, {18, SHIFT, 73}, },
-			{{-1, REDUCE, 20}, {10, SHIFT, 74}, {11, SHIFT, 75}, },
+			{{-1, REDUCE, 15}, {20, SHIFT, 70}, },
+			{{-1, REDUCE, 17}, {19, SHIFT, 71}, },
+			{{-1, REDUCE, 19}, {17, SHIFT, 72}, {18, SHIFT, 73}, },
 			{{-1, REDUCE, 21}, {10, SHIFT, 74}, {11, SHIFT, 75}, },
-			{{-1, REDUCE, 23}, {12, SHIFT, 76}, {13, SHIFT, 77}, {14, SHIFT, 78}, {15, SHIFT, 79}, },
+			{{-1, REDUCE, 22}, {10, SHIFT, 74}, {11, SHIFT, 75}, },
 			{{-1, REDUCE, 24}, {12, SHIFT, 76}, {13, SHIFT, 77}, {14, SHIFT, 78}, {15, SHIFT, 79}, },
-			{{-1, REDUCE, 26}, {16, SHIFT, 80}, },
+			{{-1, REDUCE, 25}, {12, SHIFT, 76}, {13, SHIFT, 77}, {14, SHIFT, 78}, {15, SHIFT, 79}, },
 			{{-1, REDUCE, 27}, {16, SHIFT, 80}, },
-			{{-1, REDUCE, 29}, {16, SHIFT, 80}, },
 			{{-1, REDUCE, 28}, {16, SHIFT, 80}, },
-			{{-1, REDUCE, 31}, },
+			{{-1, REDUCE, 30}, {16, SHIFT, 80}, },
+			{{-1, REDUCE, 29}, {16, SHIFT, 80}, },
+			{{-1, REDUCE, 32}, },
 			{{-1, REDUCE, 2}, },
 			{{-1, ERROR, 102}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
 			{{-1, ERROR, 103}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 58}, },
-			{{-1, REDUCE, 40}, },
+			{{-1, REDUCE, 41}, },
 			{{-1, ERROR, 105}, {29, SHIFT, 108}, },
-			{{-1, REDUCE, 39}, },
+			{{-1, REDUCE, 40}, },
 			{{-1, ERROR, 107}, {22, SHIFT, 69}, {27, SHIFT, 109}, },
 			{{-1, ERROR, 108}, {2, SHIFT, 33}, {3, SHIFT, 34}, {4, SHIFT, 35}, {6, SHIFT, 36}, {7, SHIFT, 37}, {8, SHIFT, 38}, {9, SHIFT, 39}, {21, SHIFT, 40}, {23, SHIFT, 41}, {26, SHIFT, 42}, },
 			{{-1, ERROR, 109}, {27, SHIFT, 111}, },
 			{{-1, ERROR, 110}, {27, SHIFT, 112}, },
-			{{-1, REDUCE, 12}, },
-			{{-1, REDUCE, 38}, },
+			{{-1, REDUCE, 13}, },
+			{{-1, REDUCE, 39}, },
         };*/
     private static int[][][] gotoTable;
 /*      {
@@ -2029,6 +2052,7 @@ public class Parser
 			"expecting: '++', '[', EOF",
 			"expecting: id constante, id funcao, id parametro",
 			"expecting: id funcao",
+			"expecting: 'numero', 'booleano', ']'",
 			"expecting: id parametro",
 			"expecting: ']'",
 			"expecting: ']', '|'",
@@ -2054,7 +2078,7 @@ public class Parser
         };*/
     private static int[] errors;
 /*      {
-			0, 1, 2, 3, 4, 4, 2, 5, 5, 6, 4, 6, 1, 1, 2, 2, 7, 8, 9, 8, 9, 10, 2, 8, 9, 9, 10, 1, 9, 9, 1, 11, 11, 12, 12, 12, 12, 12, 12, 12, 13, 11, 14, 8, 11, 15, 16, 17, 18, 19, 20, 12, 12, 12, 12, 12, 12, 8, 21, 12, 22, 2, 11, 23, 11, 24, 24, 8, 25, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 8, 12, 26, 1, 8, 27, 24, 4, 16, 17, 18, 19, 19, 20, 20, 12, 12, 12, 12, 12, 4, 11, 11, 12, 26, 24, 28, 11, 8, 8, 11, 12, 
+			0, 1, 2, 3, 4, 4, 2, 5, 5, 6, 4, 6, 1, 1, 7, 7, 8, 9, 10, 9, 10, 11, 2, 9, 10, 10, 11, 1, 10, 10, 1, 12, 12, 13, 13, 13, 13, 13, 13, 13, 14, 12, 15, 9, 12, 16, 17, 18, 19, 20, 21, 13, 13, 13, 13, 13, 13, 9, 22, 13, 23, 2, 12, 24, 12, 25, 25, 9, 26, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 9, 13, 27, 1, 9, 28, 25, 4, 17, 18, 19, 20, 20, 21, 21, 13, 13, 13, 13, 13, 4, 12, 12, 13, 27, 25, 29, 12, 9, 9, 12, 13, 
         };*/
 
     static 
