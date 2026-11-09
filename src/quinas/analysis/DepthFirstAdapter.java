@@ -86,9 +86,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getTipo().apply(this);
         }
-        if(node.getIdFuncao() != null)
+        if(node.getNomeFuncao() != null)
         {
-            node.getIdFuncao().apply(this);
+            node.getNomeFuncao().apply(this);
         }
         if(node.getSegundoEsq() != null)
         {
@@ -123,6 +123,48 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getTerceiroDir().apply(this);
         }
         outADecFuncao(node);
+    }
+
+    public void inAMistoNomeFuncao(AMistoNomeFuncao node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAMistoNomeFuncao(AMistoNomeFuncao node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAMistoNomeFuncao(AMistoNomeFuncao node)
+    {
+        inAMistoNomeFuncao(node);
+        if(node.getIdFuncao() != null)
+        {
+            node.getIdFuncao().apply(this);
+        }
+        outAMistoNomeFuncao(node);
+    }
+
+    public void inAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    {
+        inAMaiusculoNomeFuncao(node);
+        if(node.getIdConstante() != null)
+        {
+            node.getIdConstante().apply(this);
+        }
+        outAMaiusculoNomeFuncao(node);
     }
 
     public void inATipoNumTipo(ATipoNumTipo node)
@@ -322,9 +364,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getTipo().apply(this);
         }
-        if(node.getIdFuncao() != null)
+        if(node.getNomeFuncao() != null)
         {
-            node.getIdFuncao().apply(this);
+            node.getNomeFuncao().apply(this);
         }
         if(node.getColchEsq() != null)
         {
@@ -495,20 +537,20 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outATermoAndTermoOr(node);
     }
 
-    public void inAAndTermoOr(AAndTermoOr node)
+    public void inAOrTermoOr(AOrTermoOr node)
     {
         defaultIn(node);
     }
 
-    public void outAAndTermoOr(AAndTermoOr node)
+    public void outAOrTermoOr(AOrTermoOr node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAAndTermoOr(AAndTermoOr node)
+    public void caseAOrTermoOr(AOrTermoOr node)
     {
-        inAAndTermoOr(node);
+        inAOrTermoOr(node);
         if(node.getTermoOr() != null)
         {
             node.getTermoOr().apply(this);
@@ -521,7 +563,7 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getTermoAnd().apply(this);
         }
-        outAAndTermoOr(node);
+        outAOrTermoOr(node);
     }
 
     public void inATermoEqTermoAnd(ATermoEqTermoAnd node)
@@ -545,20 +587,20 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outATermoEqTermoAnd(node);
     }
 
-    public void inAOrTermoAnd(AOrTermoAnd node)
+    public void inAAndTermoAnd(AAndTermoAnd node)
     {
         defaultIn(node);
     }
 
-    public void outAOrTermoAnd(AOrTermoAnd node)
+    public void outAAndTermoAnd(AAndTermoAnd node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAOrTermoAnd(AOrTermoAnd node)
+    public void caseAAndTermoAnd(AAndTermoAnd node)
     {
-        inAOrTermoAnd(node);
+        inAAndTermoAnd(node);
         if(node.getTermoAnd() != null)
         {
             node.getTermoAnd().apply(this);
@@ -571,7 +613,7 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getTermoEq().apply(this);
         }
-        outAOrTermoAnd(node);
+        outAAndTermoAnd(node);
     }
 
     public void inATermoIneqTermoEq(ATermoIneqTermoEq node)
@@ -1008,9 +1050,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getSub().apply(this);
         }
-        if(node.getTermoPar() != null)
+        if(node.getExpoente() != null)
         {
-            node.getTermoPar().apply(this);
+            node.getExpoente().apply(this);
         }
         outAMenosExpoente(node);
     }
@@ -1033,9 +1075,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getBoolNot().apply(this);
         }
-        if(node.getTermoPar() != null)
+        if(node.getExpoente() != null)
         {
-            node.getTermoPar().apply(this);
+            node.getExpoente().apply(this);
         }
         outANotExpoente(node);
     }
@@ -1248,9 +1290,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
     public void caseAChamadaFuncChamada(AChamadaFuncChamada node)
     {
         inAChamadaFuncChamada(node);
-        if(node.getIdFuncao() != null)
+        if(node.getNomeFuncao() != null)
         {
-            node.getIdFuncao().apply(this);
+            node.getNomeFuncao().apply(this);
         }
         if(node.getColchEsq() != null)
         {
@@ -1445,9 +1487,9 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getSegundoEsq().apply(this);
         }
-        if(node.getTermoOr() != null)
+        if(node.getExp() != null)
         {
-            node.getTermoOr().apply(this);
+            node.getExp().apply(this);
         }
         if(node.getPrimeiroDir() != null)
         {

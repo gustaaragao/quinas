@@ -11,7 +11,7 @@ public final class ADecConstDecConst extends PDecConst
     private PTipo _tipo_;
     private TIdConstante _idConstante_;
     private TColchEsq _segundoEsq_;
-    private PTermoOr _termoOr_;
+    private PExp _exp_;
     private TColchDir _primeiroDir_;
     private TColchDir _segundoDir_;
 
@@ -25,7 +25,7 @@ public final class ADecConstDecConst extends PDecConst
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") TIdConstante _idConstante_,
         @SuppressWarnings("hiding") TColchEsq _segundoEsq_,
-        @SuppressWarnings("hiding") PTermoOr _termoOr_,
+        @SuppressWarnings("hiding") PExp _exp_,
         @SuppressWarnings("hiding") TColchDir _primeiroDir_,
         @SuppressWarnings("hiding") TColchDir _segundoDir_)
     {
@@ -38,7 +38,7 @@ public final class ADecConstDecConst extends PDecConst
 
         setSegundoEsq(_segundoEsq_);
 
-        setTermoOr(_termoOr_);
+        setExp(_exp_);
 
         setPrimeiroDir(_primeiroDir_);
 
@@ -54,7 +54,7 @@ public final class ADecConstDecConst extends PDecConst
             cloneNode(this._tipo_),
             cloneNode(this._idConstante_),
             cloneNode(this._segundoEsq_),
-            cloneNode(this._termoOr_),
+            cloneNode(this._exp_),
             cloneNode(this._primeiroDir_),
             cloneNode(this._segundoDir_));
     }
@@ -165,16 +165,16 @@ public final class ADecConstDecConst extends PDecConst
         this._segundoEsq_ = node;
     }
 
-    public PTermoOr getTermoOr()
+    public PExp getExp()
     {
-        return this._termoOr_;
+        return this._exp_;
     }
 
-    public void setTermoOr(PTermoOr node)
+    public void setExp(PExp node)
     {
-        if(this._termoOr_ != null)
+        if(this._exp_ != null)
         {
-            this._termoOr_.parent(null);
+            this._exp_.parent(null);
         }
 
         if(node != null)
@@ -187,7 +187,7 @@ public final class ADecConstDecConst extends PDecConst
             node.parent(this);
         }
 
-        this._termoOr_ = node;
+        this._exp_ = node;
     }
 
     public TColchDir getPrimeiroDir()
@@ -248,7 +248,7 @@ public final class ADecConstDecConst extends PDecConst
             + toString(this._tipo_)
             + toString(this._idConstante_)
             + toString(this._segundoEsq_)
-            + toString(this._termoOr_)
+            + toString(this._exp_)
             + toString(this._primeiroDir_)
             + toString(this._segundoDir_);
     }
@@ -281,9 +281,9 @@ public final class ADecConstDecConst extends PDecConst
             return;
         }
 
-        if(this._termoOr_ == child)
+        if(this._exp_ == child)
         {
-            this._termoOr_ = null;
+            this._exp_ = null;
             return;
         }
 
@@ -330,9 +330,9 @@ public final class ADecConstDecConst extends PDecConst
             return;
         }
 
-        if(this._termoOr_ == oldChild)
+        if(this._exp_ == oldChild)
         {
-            setTermoOr((PTermoOr) newChild);
+            setExp((PExp) newChild);
             return;
         }
 

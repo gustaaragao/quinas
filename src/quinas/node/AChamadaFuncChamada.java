@@ -7,7 +7,7 @@ import quinas.analysis.*;
 @SuppressWarnings("nls")
 public final class AChamadaFuncChamada extends PChamada
 {
-    private TIdFuncao _idFuncao_;
+    private PNomeFuncao _nomeFuncao_;
     private TColchEsq _colchEsq_;
     private PListaArgs _listaArgs_;
     private TColchDir _colchDir_;
@@ -18,13 +18,13 @@ public final class AChamadaFuncChamada extends PChamada
     }
 
     public AChamadaFuncChamada(
-        @SuppressWarnings("hiding") TIdFuncao _idFuncao_,
+        @SuppressWarnings("hiding") PNomeFuncao _nomeFuncao_,
         @SuppressWarnings("hiding") TColchEsq _colchEsq_,
         @SuppressWarnings("hiding") PListaArgs _listaArgs_,
         @SuppressWarnings("hiding") TColchDir _colchDir_)
     {
         // Constructor
-        setIdFuncao(_idFuncao_);
+        setNomeFuncao(_nomeFuncao_);
 
         setColchEsq(_colchEsq_);
 
@@ -38,7 +38,7 @@ public final class AChamadaFuncChamada extends PChamada
     public Object clone()
     {
         return new AChamadaFuncChamada(
-            cloneNode(this._idFuncao_),
+            cloneNode(this._nomeFuncao_),
             cloneNode(this._colchEsq_),
             cloneNode(this._listaArgs_),
             cloneNode(this._colchDir_));
@@ -50,16 +50,16 @@ public final class AChamadaFuncChamada extends PChamada
         ((Analysis) sw).caseAChamadaFuncChamada(this);
     }
 
-    public TIdFuncao getIdFuncao()
+    public PNomeFuncao getNomeFuncao()
     {
-        return this._idFuncao_;
+        return this._nomeFuncao_;
     }
 
-    public void setIdFuncao(TIdFuncao node)
+    public void setNomeFuncao(PNomeFuncao node)
     {
-        if(this._idFuncao_ != null)
+        if(this._nomeFuncao_ != null)
         {
-            this._idFuncao_.parent(null);
+            this._nomeFuncao_.parent(null);
         }
 
         if(node != null)
@@ -72,7 +72,7 @@ public final class AChamadaFuncChamada extends PChamada
             node.parent(this);
         }
 
-        this._idFuncao_ = node;
+        this._nomeFuncao_ = node;
     }
 
     public TColchEsq getColchEsq()
@@ -154,7 +154,7 @@ public final class AChamadaFuncChamada extends PChamada
     public String toString()
     {
         return ""
-            + toString(this._idFuncao_)
+            + toString(this._nomeFuncao_)
             + toString(this._colchEsq_)
             + toString(this._listaArgs_)
             + toString(this._colchDir_);
@@ -164,9 +164,9 @@ public final class AChamadaFuncChamada extends PChamada
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._idFuncao_ == child)
+        if(this._nomeFuncao_ == child)
         {
-            this._idFuncao_ = null;
+            this._nomeFuncao_ = null;
             return;
         }
 
@@ -195,9 +195,9 @@ public final class AChamadaFuncChamada extends PChamada
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._idFuncao_ == oldChild)
+        if(this._nomeFuncao_ == oldChild)
         {
-            setIdFuncao((TIdFuncao) newChild);
+            setNomeFuncao((PNomeFuncao) newChild);
             return;
         }
 

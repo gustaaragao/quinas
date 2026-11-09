@@ -87,6 +87,18 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseAMistoNomeFuncao(AMistoNomeFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseATipoNumTipo(ATipoNumTipo node)
     {
         defaultCase(node);
@@ -183,7 +195,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAAndTermoOr(AAndTermoOr node)
+    public void caseAOrTermoOr(AOrTermoOr node)
     {
         defaultCase(node);
     }
@@ -195,7 +207,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAOrTermoAnd(AOrTermoAnd node)
+    public void caseAAndTermoAnd(AAndTermoAnd node)
     {
         defaultCase(node);
     }

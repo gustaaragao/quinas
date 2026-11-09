@@ -14,6 +14,8 @@ public interface Analysis extends Switch
     void caseStart(Start node);
     void caseAPrograma(APrograma node);
     void caseADecFuncao(ADecFuncao node);
+    void caseAMistoNomeFuncao(AMistoNomeFuncao node);
+    void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node);
     void caseATipoNumTipo(ATipoNumTipo node);
     void caseATipoBoolTipo(ATipoBoolTipo node);
     void caseAListaMultListaParams(AListaMultListaParams node);
@@ -30,9 +32,9 @@ public interface Analysis extends Switch
     void caseAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node);
     void caseATermoOrExp(ATermoOrExp node);
     void caseATermoAndTermoOr(ATermoAndTermoOr node);
-    void caseAAndTermoOr(AAndTermoOr node);
+    void caseAOrTermoOr(AOrTermoOr node);
     void caseATermoEqTermoAnd(ATermoEqTermoAnd node);
-    void caseAOrTermoAnd(AOrTermoAnd node);
+    void caseAAndTermoAnd(AAndTermoAnd node);
     void caseATermoIneqTermoEq(ATermoIneqTermoEq node);
     void caseAIgualdadeTermoEq(AIgualdadeTermoEq node);
     void caseAFinalTermoIneq(AFinalTermoIneq node);

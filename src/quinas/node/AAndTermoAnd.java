@@ -5,18 +5,18 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AOrTermoAnd extends PTermoAnd
+public final class AAndTermoAnd extends PTermoAnd
 {
     private PTermoAnd _termoAnd_;
     private TBoolAnd _boolAnd_;
     private PTermoEq _termoEq_;
 
-    public AOrTermoAnd()
+    public AAndTermoAnd()
     {
         // Constructor
     }
 
-    public AOrTermoAnd(
+    public AAndTermoAnd(
         @SuppressWarnings("hiding") PTermoAnd _termoAnd_,
         @SuppressWarnings("hiding") TBoolAnd _boolAnd_,
         @SuppressWarnings("hiding") PTermoEq _termoEq_)
@@ -33,7 +33,7 @@ public final class AOrTermoAnd extends PTermoAnd
     @Override
     public Object clone()
     {
-        return new AOrTermoAnd(
+        return new AAndTermoAnd(
             cloneNode(this._termoAnd_),
             cloneNode(this._boolAnd_),
             cloneNode(this._termoEq_));
@@ -42,7 +42,7 @@ public final class AOrTermoAnd extends PTermoAnd
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAOrTermoAnd(this);
+        ((Analysis) sw).caseAAndTermoAnd(this);
     }
 
     public PTermoAnd getTermoAnd()

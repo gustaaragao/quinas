@@ -40,7 +40,8 @@ Tokens
 
 	// Comentários
 	comentario_linha = '--' tudo_exceto_quebra*;
-	comentario_bloco = '/--' (tudo_exceto_traco | '-'+ tudo_exceto_traco_barra)* '-'+ '/';
+	// Gustavo: Corrigi o fechamento para exigir --/; -/ sozinho continua dentro do comentário.
+	comentario_bloco = '/--' (tudo_exceto_traco | '-' tudo_exceto_traco | '--' '-'* tudo_exceto_traco_barra)* '--' '-'* '/';
 
 	// Operadores
 	soma = '+';
@@ -88,14 +89,21 @@ Productions
 	programa = dec_funcao+;
 	
 	// Declaração de uma função
-	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo id_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
+	// Gustavo: Troquei id_funcao por nome_funcao para aceitar nomes como MAIN.
+	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo nome_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
+
+	// Gustavo: Criei esta regra porque o lexer classifica nomes como MAIN como id_constante,
+	// mas eles também podem nomear funções em declarações, assinaturas e chamadas.
+	nome_funcao =
+		{misto} id_funcao
+		| {maiusculo} id_constante;
 	
 	// tipos primitivos
 	tipo =
 		{tipo_num} tipo_numero
 		| {tipo_bool} tipo_booleano;
 		
-	// lista de parametros de uma função (incompleto, falta a opção de lista vazia)
+	// Lista de parâmetros, inclusive vazia.
 	lista_params =
 		{lista_mult} param outros_params
 		| {lista_vazia};
@@ -109,8 +117,9 @@ Productions
 		{param_comum} tipo id_parametro
 		| {param_func} assinatura;
 		
+	// Gustavo: Usei nome_funcao também nas assinaturas para aceitar parâmetros como OP.
 	assinatura =
-		{ass_func} tipo id_funcao colch_esq ass_params colch_dir;
+		{ass_func} tipo nome_funcao colch_esq ass_params colch_dir;
 		
 	ass_params =
 		{ass_params} ass_param outros_ass_params*
@@ -122,17 +131,19 @@ Productions
 		
 	outros_ass_params = {ass_params_separados} separador_param ass_param;
 	
-	// Nível mais baixo da expressão
+	// Gustavo: Removi atribuicao daqui para impedir constantes declaradas fora de bloco_exp.
 	exp = {termo_or} termo_or;
-		
+
 	// Operadores lógicos 
+	// Gustavo: Corrigi o rótulo para {or}.
 	termo_or =
 		{termo_and} termo_and
-		| {and} termo_or bool_or termo_and;
+		| {or} termo_or bool_or termo_and;
 	
+	// Gustavo: Corrigi o rótulo para {and}.
 	termo_and =
 		{termo_eq} termo_eq
-		| {or} termo_and bool_and termo_eq;
+		| {and} termo_and bool_and termo_eq;
 		
 	termo_eq =
 		{termo_ineq} termo_ineq
@@ -160,10 +171,11 @@ Productions
 		{expoente} expoente
 		| pot potencia expoente;
 		
+	// Gustavo: Fiz o operando voltar a expoente para permitir unários encadeados, como - - 1 e ¬ ¬ V.
 	expoente =
 		{termo_par} termo_par
-		| {menos} sub termo_par
-		| {not} bool_not termo_par;
+		| {menos} sub expoente
+		| {not} bool_not expoente;
 		
 	termo_par =
 		{final} final
@@ -178,7 +190,8 @@ Productions
 	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
 	
 	// Chamada de função
-	chamada = {chamada_func} id_funcao colch_esq lista_args colch_dir;
+	// Gustavo: Usei nome_funcao nas chamadas para aceitar nomes como SOMA[1 | 2].
+	chamada = {chamada_func} nome_funcao colch_esq lista_args colch_dir;
 	
 	lista_args =
 		{args_mult} arg outros_args*
@@ -187,14 +200,18 @@ Productions
 	arg =
 		{arg_exp} exp
 		| {arg_func} id_funcao;
+	// Gustavo: Mantive nomes maiúsculos isolados como id_const em exp para evitar ambiguidade
+	// entre constante e função como argumento;
 		
 	outros_args = {arg_separado} separador_param arg;
 	
 	// Bloco de expressão (Escopo)
+	// Gustavo: Troquei dec_const por dec_const+ para aceitar várias constantes antes da expressão final.
 	bloco_exp = {escopo} colch_esq dec_const+ exp colch_dir;
 	
 	// Declaração de uma constante
-	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+	// Gustavo: Troquei termo_or por exp no inicializador para seguir a produção do PDF.
+	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq exp [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
 	
 	// Valores finais
 	final =

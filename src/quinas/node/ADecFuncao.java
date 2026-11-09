@@ -10,7 +10,7 @@ public final class ADecFuncao extends PDecFuncao
     private TModificadorFuncMain _modificadorFuncMain_;
     private TColchEsq _primeiroEsq_;
     private PTipo _tipo_;
-    private TIdFuncao _idFuncao_;
+    private PNomeFuncao _nomeFuncao_;
     private TColchEsq _segundoEsq_;
     private PListaParams _listaParams_;
     private TColchDir _primeiroDir_;
@@ -29,7 +29,7 @@ public final class ADecFuncao extends PDecFuncao
         @SuppressWarnings("hiding") TModificadorFuncMain _modificadorFuncMain_,
         @SuppressWarnings("hiding") TColchEsq _primeiroEsq_,
         @SuppressWarnings("hiding") PTipo _tipo_,
-        @SuppressWarnings("hiding") TIdFuncao _idFuncao_,
+        @SuppressWarnings("hiding") PNomeFuncao _nomeFuncao_,
         @SuppressWarnings("hiding") TColchEsq _segundoEsq_,
         @SuppressWarnings("hiding") PListaParams _listaParams_,
         @SuppressWarnings("hiding") TColchDir _primeiroDir_,
@@ -46,7 +46,7 @@ public final class ADecFuncao extends PDecFuncao
 
         setTipo(_tipo_);
 
-        setIdFuncao(_idFuncao_);
+        setNomeFuncao(_nomeFuncao_);
 
         setSegundoEsq(_segundoEsq_);
 
@@ -73,7 +73,7 @@ public final class ADecFuncao extends PDecFuncao
             cloneNode(this._modificadorFuncMain_),
             cloneNode(this._primeiroEsq_),
             cloneNode(this._tipo_),
-            cloneNode(this._idFuncao_),
+            cloneNode(this._nomeFuncao_),
             cloneNode(this._segundoEsq_),
             cloneNode(this._listaParams_),
             cloneNode(this._primeiroDir_),
@@ -165,16 +165,16 @@ public final class ADecFuncao extends PDecFuncao
         this._tipo_ = node;
     }
 
-    public TIdFuncao getIdFuncao()
+    public PNomeFuncao getNomeFuncao()
     {
-        return this._idFuncao_;
+        return this._nomeFuncao_;
     }
 
-    public void setIdFuncao(TIdFuncao node)
+    public void setNomeFuncao(PNomeFuncao node)
     {
-        if(this._idFuncao_ != null)
+        if(this._nomeFuncao_ != null)
         {
-            this._idFuncao_.parent(null);
+            this._nomeFuncao_.parent(null);
         }
 
         if(node != null)
@@ -187,7 +187,7 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        this._idFuncao_ = node;
+        this._nomeFuncao_ = node;
     }
 
     public TColchEsq getSegundoEsq()
@@ -397,7 +397,7 @@ public final class ADecFuncao extends PDecFuncao
             + toString(this._modificadorFuncMain_)
             + toString(this._primeiroEsq_)
             + toString(this._tipo_)
-            + toString(this._idFuncao_)
+            + toString(this._nomeFuncao_)
             + toString(this._segundoEsq_)
             + toString(this._listaParams_)
             + toString(this._primeiroDir_)
@@ -430,9 +430,9 @@ public final class ADecFuncao extends PDecFuncao
             return;
         }
 
-        if(this._idFuncao_ == child)
+        if(this._nomeFuncao_ == child)
         {
-            this._idFuncao_ = null;
+            this._nomeFuncao_ = null;
             return;
         }
 
@@ -509,9 +509,9 @@ public final class ADecFuncao extends PDecFuncao
             return;
         }
 
-        if(this._idFuncao_ == oldChild)
+        if(this._nomeFuncao_ == oldChild)
         {
-            setIdFuncao((TIdFuncao) newChild);
+            setNomeFuncao((PNomeFuncao) newChild);
             return;
         }
 
