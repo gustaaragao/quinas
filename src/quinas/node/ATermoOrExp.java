@@ -5,46 +5,46 @@ package quinas.node;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AAtribuicaoExp extends PExp
+public final class ATermoOrExp extends PExp
 {
-    private PAtribuicao _atribuicao_;
+    private PTermoOr _termoOr_;
 
-    public AAtribuicaoExp()
+    public ATermoOrExp()
     {
         // Constructor
     }
 
-    public AAtribuicaoExp(
-        @SuppressWarnings("hiding") PAtribuicao _atribuicao_)
+    public ATermoOrExp(
+        @SuppressWarnings("hiding") PTermoOr _termoOr_)
     {
         // Constructor
-        setAtribuicao(_atribuicao_);
+        setTermoOr(_termoOr_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AAtribuicaoExp(
-            cloneNode(this._atribuicao_));
+        return new ATermoOrExp(
+            cloneNode(this._termoOr_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAAtribuicaoExp(this);
+        ((Analysis) sw).caseATermoOrExp(this);
     }
 
-    public PAtribuicao getAtribuicao()
+    public PTermoOr getTermoOr()
     {
-        return this._atribuicao_;
+        return this._termoOr_;
     }
 
-    public void setAtribuicao(PAtribuicao node)
+    public void setTermoOr(PTermoOr node)
     {
-        if(this._atribuicao_ != null)
+        if(this._termoOr_ != null)
         {
-            this._atribuicao_.parent(null);
+            this._termoOr_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AAtribuicaoExp extends PExp
             node.parent(this);
         }
 
-        this._atribuicao_ = node;
+        this._termoOr_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._atribuicao_);
+            + toString(this._termoOr_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._atribuicao_ == child)
+        if(this._termoOr_ == child)
         {
-            this._atribuicao_ = null;
+            this._termoOr_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AAtribuicaoExp extends PExp
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._atribuicao_ == oldChild)
+        if(this._termoOr_ == oldChild)
         {
-            setAtribuicao((PAtribuicao) newChild);
+            setTermoOr((PTermoOr) newChild);
             return;
         }
 

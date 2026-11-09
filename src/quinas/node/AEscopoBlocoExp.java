@@ -2,13 +2,14 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
 public final class AEscopoBlocoExp extends PBlocoExp
 {
     private TColchEsq _colchEsq_;
-    private PDecConst _decConst_;
+    private final LinkedList<PDecConst> _decConst_ = new LinkedList<PDecConst>();
     private PExp _exp_;
     private TColchDir _colchDir_;
 
@@ -19,7 +20,7 @@ public final class AEscopoBlocoExp extends PBlocoExp
 
     public AEscopoBlocoExp(
         @SuppressWarnings("hiding") TColchEsq _colchEsq_,
-        @SuppressWarnings("hiding") PDecConst _decConst_,
+        @SuppressWarnings("hiding") List<?> _decConst_,
         @SuppressWarnings("hiding") PExp _exp_,
         @SuppressWarnings("hiding") TColchDir _colchDir_)
     {
@@ -39,7 +40,7 @@ public final class AEscopoBlocoExp extends PBlocoExp
     {
         return new AEscopoBlocoExp(
             cloneNode(this._colchEsq_),
-            cloneNode(this._decConst_),
+            cloneList(this._decConst_),
             cloneNode(this._exp_),
             cloneNode(this._colchDir_));
     }
@@ -75,29 +76,30 @@ public final class AEscopoBlocoExp extends PBlocoExp
         this._colchEsq_ = node;
     }
 
-    public PDecConst getDecConst()
+    public LinkedList<PDecConst> getDecConst()
     {
         return this._decConst_;
     }
 
-    public void setDecConst(PDecConst node)
+    public void setDecConst(List<?> list)
     {
-        if(this._decConst_ != null)
+        for(PDecConst e : this._decConst_)
         {
-            this._decConst_.parent(null);
+            e.parent(null);
         }
+        this._decConst_.clear();
 
-        if(node != null)
+        for(Object obj_e : list)
         {
-            if(node.parent() != null)
+            PDecConst e = (PDecConst) obj_e;
+            if(e.parent() != null)
             {
-                node.parent().removeChild(node);
+                e.parent().removeChild(e);
             }
 
-            node.parent(this);
+            e.parent(this);
+            this._decConst_.add(e);
         }
-
-        this._decConst_ = node;
     }
 
     public PExp getExp()
@@ -170,9 +172,8 @@ public final class AEscopoBlocoExp extends PBlocoExp
             return;
         }
 
-        if(this._decConst_ == child)
+        if(this._decConst_.remove(child))
         {
-            this._decConst_ = null;
             return;
         }
 
@@ -201,10 +202,22 @@ public final class AEscopoBlocoExp extends PBlocoExp
             return;
         }
 
-        if(this._decConst_ == oldChild)
+        for(ListIterator<PDecConst> i = this._decConst_.listIterator(); i.hasNext();)
         {
-            setDecConst((PDecConst) newChild);
-            return;
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PDecConst) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
+
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
         }
 
         if(this._exp_ == oldChild)

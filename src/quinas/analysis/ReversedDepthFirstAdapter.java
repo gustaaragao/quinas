@@ -456,116 +456,25 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outAAssParamsSeparadosOutrosAssParams(node);
     }
 
-    public void inAAtribuicaoExp(AAtribuicaoExp node)
+    public void inATermoOrExp(ATermoOrExp node)
     {
         defaultIn(node);
     }
 
-    public void outAAtribuicaoExp(AAtribuicaoExp node)
+    public void outATermoOrExp(ATermoOrExp node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAAtribuicaoExp(AAtribuicaoExp node)
+    public void caseATermoOrExp(ATermoOrExp node)
     {
-        inAAtribuicaoExp(node);
-        if(node.getAtribuicao() != null)
-        {
-            node.getAtribuicao().apply(this);
-        }
-        outAAtribuicaoExp(node);
-    }
-
-    public void inATermoOrAtribuicao(ATermoOrAtribuicao node)
-    {
-        defaultIn(node);
-    }
-
-    public void outATermoOrAtribuicao(ATermoOrAtribuicao node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseATermoOrAtribuicao(ATermoOrAtribuicao node)
-    {
-        inATermoOrAtribuicao(node);
+        inATermoOrExp(node);
         if(node.getTermoOr() != null)
         {
             node.getTermoOr().apply(this);
         }
-        outATermoOrAtribuicao(node);
-    }
-
-    public void inAExpConstAtribuicao(AExpConstAtribuicao node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAExpConstAtribuicao(AExpConstAtribuicao node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAExpConstAtribuicao(AExpConstAtribuicao node)
-    {
-        inAExpConstAtribuicao(node);
-        if(node.getExp() != null)
-        {
-            node.getExp().apply(this);
-        }
-        if(node.getDecConst() != null)
-        {
-            node.getDecConst().apply(this);
-        }
-        outAExpConstAtribuicao(node);
-    }
-
-    public void inADecConstDecConst(ADecConstDecConst node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADecConstDecConst(ADecConstDecConst node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADecConstDecConst(ADecConstDecConst node)
-    {
-        inADecConstDecConst(node);
-        if(node.getSegundoDir() != null)
-        {
-            node.getSegundoDir().apply(this);
-        }
-        if(node.getPrimeiroDir() != null)
-        {
-            node.getPrimeiroDir().apply(this);
-        }
-        if(node.getTermoOr() != null)
-        {
-            node.getTermoOr().apply(this);
-        }
-        if(node.getSegundoEsq() != null)
-        {
-            node.getSegundoEsq().apply(this);
-        }
-        if(node.getIdConstante() != null)
-        {
-            node.getIdConstante().apply(this);
-        }
-        if(node.getTipo() != null)
-        {
-            node.getTipo().apply(this);
-        }
-        if(node.getPrimeiroEsq() != null)
-        {
-            node.getPrimeiroEsq().apply(this);
-        }
-        outADecConstDecConst(node);
+        outATermoOrExp(node);
     }
 
     public void inATermoAndTermoOr(ATermoAndTermoOr node)
@@ -1497,15 +1406,64 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         {
             node.getExp().apply(this);
         }
-        if(node.getDecConst() != null)
         {
-            node.getDecConst().apply(this);
+            List<PDecConst> copy = new ArrayList<PDecConst>(node.getDecConst());
+            Collections.reverse(copy);
+            for(PDecConst e : copy)
+            {
+                e.apply(this);
+            }
         }
         if(node.getColchEsq() != null)
         {
             node.getColchEsq().apply(this);
         }
         outAEscopoBlocoExp(node);
+    }
+
+    public void inADecConstDecConst(ADecConstDecConst node)
+    {
+        defaultIn(node);
+    }
+
+    public void outADecConstDecConst(ADecConstDecConst node)
+    {
+        defaultOut(node);
+    }
+
+    @Override
+    public void caseADecConstDecConst(ADecConstDecConst node)
+    {
+        inADecConstDecConst(node);
+        if(node.getSegundoDir() != null)
+        {
+            node.getSegundoDir().apply(this);
+        }
+        if(node.getPrimeiroDir() != null)
+        {
+            node.getPrimeiroDir().apply(this);
+        }
+        if(node.getTermoOr() != null)
+        {
+            node.getTermoOr().apply(this);
+        }
+        if(node.getSegundoEsq() != null)
+        {
+            node.getSegundoEsq().apply(this);
+        }
+        if(node.getIdConstante() != null)
+        {
+            node.getIdConstante().apply(this);
+        }
+        if(node.getTipo() != null)
+        {
+            node.getTipo().apply(this);
+        }
+        if(node.getPrimeiroEsq() != null)
+        {
+            node.getPrimeiroEsq().apply(this);
+        }
+        outADecConstDecConst(node);
     }
 
     public void inAVerdadeiroFinal(AVerdadeiroFinal node)

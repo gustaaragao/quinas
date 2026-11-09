@@ -123,15 +123,8 @@ Productions
 	outros_ass_params = {ass_params_separados} separador_param ass_param;
 	
 	// Nível mais baixo da expressão
-	exp = {atribuicao} atribuicao;
-	
-	// Declaração de uma constante
-	atribuicao =
-		{termo_or} termo_or
-		| {exp_const} dec_const exp;
-	
-	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
-	
+	exp = {termo_or} termo_or;
+		
 	// Operadores lógicos 
 	termo_or =
 		{termo_and} termo_and
@@ -198,7 +191,10 @@ Productions
 	outros_args = {arg_separado} separador_param arg;
 	
 	// Bloco de expressão (Escopo)
-	bloco_exp = {escopo} colch_esq dec_const exp colch_dir;
+	bloco_exp = {escopo} colch_esq dec_const+ exp colch_dir;
+	
+	// Declaração de uma constante
+	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
 	
 	// Valores finais
 	final =

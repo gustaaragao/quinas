@@ -171,25 +171,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAAtribuicaoExp(AAtribuicaoExp node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseATermoOrAtribuicao(ATermoOrAtribuicao node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAExpConstAtribuicao(AExpConstAtribuicao node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADecConstDecConst(ADecConstDecConst node)
+    public void caseATermoOrExp(ATermoOrExp node)
     {
         defaultCase(node);
     }
@@ -406,6 +388,12 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseAEscopoBlocoExp(AEscopoBlocoExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecConstDecConst(ADecConstDecConst node)
     {
         defaultCase(node);
     }
