@@ -8,7 +8,7 @@ import quinas.analysis.*;
 public final class AMenosExpoente extends PExpoente
 {
     private TSub _sub_;
-    private PTermoPar _termoPar_;
+    private PExpoente _expoente_;
 
     public AMenosExpoente()
     {
@@ -17,12 +17,12 @@ public final class AMenosExpoente extends PExpoente
 
     public AMenosExpoente(
         @SuppressWarnings("hiding") TSub _sub_,
-        @SuppressWarnings("hiding") PTermoPar _termoPar_)
+        @SuppressWarnings("hiding") PExpoente _expoente_)
     {
         // Constructor
         setSub(_sub_);
 
-        setTermoPar(_termoPar_);
+        setExpoente(_expoente_);
 
     }
 
@@ -31,7 +31,7 @@ public final class AMenosExpoente extends PExpoente
     {
         return new AMenosExpoente(
             cloneNode(this._sub_),
-            cloneNode(this._termoPar_));
+            cloneNode(this._expoente_));
     }
 
     @Override
@@ -65,16 +65,16 @@ public final class AMenosExpoente extends PExpoente
         this._sub_ = node;
     }
 
-    public PTermoPar getTermoPar()
+    public PExpoente getExpoente()
     {
-        return this._termoPar_;
+        return this._expoente_;
     }
 
-    public void setTermoPar(PTermoPar node)
+    public void setExpoente(PExpoente node)
     {
-        if(this._termoPar_ != null)
+        if(this._expoente_ != null)
         {
-            this._termoPar_.parent(null);
+            this._expoente_.parent(null);
         }
 
         if(node != null)
@@ -87,7 +87,7 @@ public final class AMenosExpoente extends PExpoente
             node.parent(this);
         }
 
-        this._termoPar_ = node;
+        this._expoente_ = node;
     }
 
     @Override
@@ -95,7 +95,7 @@ public final class AMenosExpoente extends PExpoente
     {
         return ""
             + toString(this._sub_)
-            + toString(this._termoPar_);
+            + toString(this._expoente_);
     }
 
     @Override
@@ -108,9 +108,9 @@ public final class AMenosExpoente extends PExpoente
             return;
         }
 
-        if(this._termoPar_ == child)
+        if(this._expoente_ == child)
         {
-            this._termoPar_ = null;
+            this._expoente_ = null;
             return;
         }
 
@@ -127,9 +127,9 @@ public final class AMenosExpoente extends PExpoente
             return;
         }
 
-        if(this._termoPar_ == oldChild)
+        if(this._expoente_ == oldChild)
         {
-            setTermoPar((PTermoPar) newChild);
+            setExpoente((PExpoente) newChild);
             return;
         }
 

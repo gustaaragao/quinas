@@ -2,18 +2,22 @@
 Programa 1:
 Funções para verificar se existe divisores de um número em um determinado intervalo e para verificar se um número é primo
 --/
-[ booleano TemDivisor [numero dividendo | numero limiteSuperior | numero limiteInferior] :
+[ booleano TemDivisor [numero dividendo | numero limitesuperior | numero limiteinferior] :
     [
-        || <limiteInferior >> limiteSuperior> = F
-        || <dividendo \ limiteSuperior == 0 v dividendo \ limiteInferior == 0> = V
-        || # = TemDivisor [dividendo | limiteSuperior - 1 | limiteInferior + 1]
+        [
+            || <limiteinferior >> limitesuperior> = F
+            || <dividendo \ limitesuperior == 0 v dividendo \ limiteinferior == 0> = V
+            || # = TemDivisor [dividendo | limitesuperior - 1 | limiteinferior + 1]
+        ]
     ]
 ]
 
 [ booleano Primo [numero nu] :
     [
-        || <nu == 1 v nu == 0> = F
-        || # = ¬TemDivisor [nu | nu - 1 | 2]
+        [
+            || <nu == 1 v nu == 0> = F
+            || # = ¬TemDivisor [nu | nu - 1 | 2]
+        ]
     ]
 ]
 
