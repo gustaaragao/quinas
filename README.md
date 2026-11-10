@@ -1,5 +1,5 @@
 # Quinas
-Compilador da Linguagem Quina
+Compilador da linguagem Quinas
 
 ## Pré-requisitos
 
@@ -11,7 +11,7 @@ Para compilar e executar o projeto, é necessário ter instalado:
 
 ## Build
 
-O script `build.sh` dbuilda o projeto (SableCC e o Main.java):
+O script `build.sh` gera os analisadores a partir de `src/quinas.sable` e compila o Java:
 
 ```bash
 ./build.sh

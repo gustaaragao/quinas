@@ -1,33 +1,8 @@
-CONSTANTE
-parametroFuncao
-Funcao
-FuncaoComposto
-numero
-booleano
-V
-F
-123
-/--
-////////
-Esse é um comentário de bloco
-/--
-asdasdasdas
---------/
-0b100
--- -comentario de linha legal --
-1,23
-/-- /-- --/
-++
-1+2
-1-2
-1.2
-1/2
-1\2
-1//2
-1´2
-1>>2
-1<<2
-1==2
-1^2
-1v2
-¬V
+[numero Funcao [booleano Minhafuncao [numero | booleano Outrafuncao[numero]] | numero um | booleano Novafuncao[numero]] : 
+	[
+		[
+			[booleano VALOR [Minhafuncao[1 | Novafuncao]]]
+			VALOR >> um
+		]
+	]
+]

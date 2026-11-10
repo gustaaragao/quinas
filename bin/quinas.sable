@@ -83,3 +83,125 @@ Tokens
 Ignored Tokens
 	vazio, comentario_linha, comentario_bloco;
 
+Productions
+	// Estrutura do programa, sequencia de declarações de função
+	programa = dec_funcao+;
+	
+	// Declaração de uma função
+	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo id_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
+	
+	// tipos primitivos
+	tipo =
+		{tipo_num} tipo_numero
+		| {tipo_bool} tipo_booleano;
+		
+	// lista de parametros de uma função (incompleto, falta a opção de lista vazia)
+	lista_params =
+		{lista_mult} param outros_params
+		| {lista_vazia};
+		
+	outros_params = outro_param*;
+	
+	outro_param = separador_param param;
+	
+	// Parametro de uma função (Declaração)
+	param =
+		{param_comum} tipo id_parametro
+		| {param_func} assinatura;
+		
+	assinatura =
+		{ass_func} tipo id_funcao colch_esq ass_params colch_dir;
+		
+	ass_params =
+		{ass_params} ass_param outros_ass_params*
+		| {ass_vazia};
+	
+	ass_param =
+		{ass_param_comum} tipo
+		| {ass_param_func} assinatura;
+		
+	outros_ass_params = {ass_params_separados} separador_param ass_param;
+	
+	// Nível mais baixo da expressão
+	exp = {termo_or} termo_or;
+		
+	// Operadores lógicos 
+	termo_or =
+		{termo_and} termo_and
+		| {and} termo_or bool_or termo_and;
+	
+	termo_and =
+		{termo_eq} termo_eq
+		| {or} termo_and bool_and termo_eq;
+		
+	termo_eq =
+		{termo_ineq} termo_ineq
+		| {igualdade} termo_eq igualdade termo_ineq;
+	
+	termo_ineq =
+		{final} parcela
+		| {maior_que} termo_ineq maior_que parcela
+		| {menor_que} termo_ineq menor_que parcela;
+		
+	// Operadores aritméticos
+	parcela =
+		{fator} fator
+		| {soma} parcela soma fator
+		| {sub} parcela sub fator;
+	
+	fator =
+		{pot} pot
+		| {mult} fator mult pot
+		| {divisao_real} fator divisao_real pot
+		| {divisao_inteira} fator divisao_inteira pot
+		| {resto} fator resto pot;
+		
+	pot =
+		{expoente} expoente
+		| pot potencia expoente;
+		
+	expoente =
+		{termo_par} termo_par
+		| {menos} sub termo_par
+		| {not} bool_not termo_par;
+		
+	termo_par =
+		{final} final
+		| {guarda} guarda
+		| {chamada} chamada
+		| {bloco_exp} bloco_exp
+		| {parenteses} par_esq exp par_dir;
+	
+	// Guarda (if-else)
+	guarda = {if_else} colch_esq if+ barra_dupla cerquilha igual exp colch_dir;
+	
+	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
+	
+	// Chamada de função
+	chamada = {chamada_func} id_funcao colch_esq lista_args colch_dir;
+	
+	lista_args =
+		{args_mult} arg outros_args*
+		| {args_vazio};
+		
+	arg =
+		{arg_exp} exp
+		| {arg_func} id_funcao;
+		
+	outros_args = {arg_separado} separador_param arg;
+	
+	// Bloco de expressão (Escopo)
+	bloco_exp = {escopo} colch_esq dec_const+ exp colch_dir;
+	
+	// Declaração de uma constante
+	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq termo_or [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+	
+	// Valores finais
+	final =
+		{verdadeiro} verdadeiro
+		| {falso} falso 
+		| {real} numero_real 
+		| {bin} numero_binario 
+		| {decimal} numero_decimal
+		| {id_const} id_constante
+		| {id_param} id_parametro;

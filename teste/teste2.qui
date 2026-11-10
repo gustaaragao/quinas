@@ -1,8 +1,17 @@
-numero Funcao [ numero valor ]
-[
-	booleano PAR [valor \ 2 == 0]
+-- minha função
+/--
+	Essa é a minha função
+--/
+/--/----/
+/----/--/
+[ numero Funcao [ numero valor ] :
 	[
-		|| PAR = valor / 2
-		|| # = <valor + 1> / 2
+		[
+			[ booleano PAR [valor \ 2 == 0] ]
+			[
+				|| PAR = valor / 2
+				|| # = <valor + 1> / 2
+			]
+		]
 	]
 ]

@@ -1,13 +1,13 @@
 /--
 Programa 2:
-O código a seguir implementa o Método da Bisseção que consiste em uma técnica numérica iterativa 
+O código a seguir implementa o Método da Bisseção que consiste em uma técnica numérica iterativa
 usada para encontrar a raiz de uma função contínua dividindo repetidamente um intervalo ao meio.
 
 Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bissecao.html
 --/
 
 -- Função para calcular o valor absoluto de um número x
-[ numero ValorAbsoluto [numero xx] : 
+[ numero ValorAbsoluto [numero xx] :
     [
         [
             || <xx << 0> = <-1> . xx
@@ -16,7 +16,7 @@ Fonte: https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/sdeduv-metodo_da_bis
     ]
 ]
 
-/-- 
+/--
 Função maluca: f(x) = (sen(x) * cos(x) * tan(x)) - log10(x)^2
 
 Veja que o domínio contínuo de f(x) é (0, INFINITO).
@@ -28,36 +28,40 @@ Essa função é uma trapaça para usar todos os operadores, seguinda
 a Lei de Goodhart: "Quando uma medida se torna um alvo, ela deixa de ser uma boa medida."
 --/
 [ numero MinhaFuncao [numero xx] :
-    [ 
-        [ numero VALORSENO [ Seno [xx] ] ]
-        [ numero VALORCOSSENO [ Cosseno [xx] ] ]
-        [ numero VALORTANGENTE [ Tangente [xx] ] ]
-        [ numero VALORLOG [ Logaritmo [xx] ] ]
+    [
+        [
+            [ numero VALORSENO [ Seno [xx] ] ]
+            [ numero VALORCOSSENO [ Cosseno [xx] ] ]
+            [ numero VALORTANGENTE [ Tangente [xx] ] ]
+            [ numero VALORLOG [ Logaritmo [xx] ] ]
 
-        < <VALORSENO . VALORCOSSENO . VALORTANGENTE> - < <VALORLOG> ´ 2 > >
+            < <VALORSENO . VALORCOSSENO . VALORTANGENTE> - < <VALORLOG> ´ 2 > >
+        ]
     ]
 ]
 
 -- Implementação do Método da Bisseção
 [ numero Bissecao [
-    numero Funcao [numero] | numero aa | numero bb | 
-    numero tol | numero maxIter
-] : 
+    numero Funcao [numero] | numero aa | numero bb |
+    numero tol | numero maxiter
+] :
     [
-        [ numero OFFSET [ ValorAbsoluto [ bb - aa ] / 2 ] ]
-        [ numero PP [ aa + OFFSET ] ]
-        [ numero FA [ Funcao [aa] ] ]
-        [ numero FP [ Funcao [PP] ] ]
-
         [
-            -- Caso eu encontre a resposta, retorne a resposta
-            || <FP == 0> = PP
-            || <OFFSET << tol> = PP
-            -- Caso eu ultrapasse a quantidade máxima de iterações 
-            || <maxIter == 0> = PP
-            -- Passo recursivo:
-            || < <FA . FP> >> 0 > = Bissecao[ Funcao | PP | bb | tol | maxIter - 1 ]
-            || # = Bissecao[ Funcao | aa | PP | tol | maxIter - 1 ]
+            [ numero OFFSET [ ValorAbsoluto [ bb - aa ] / 2 ] ]
+            [ numero PP [ aa + OFFSET ] ]
+            [ numero FA [ Funcao [aa] ] ]
+            [ numero FP [ Funcao [PP] ] ]
+
+            [
+                -- Caso eu encontre a resposta, retorne a resposta
+                || <FP == 0> = PP
+                || <OFFSET << tol> = PP
+                -- Caso eu ultrapasse a quantidade máxima de iterações
+                || <maxiter == 0> = PP
+                -- Passo recursivo:
+                || < <FA . FP> >> 0 > = Bissecao[ Funcao | PP | bb | tol | maxiter - 1 ]
+                || # = Bissecao[ Funcao | aa | PP | tol | maxiter - 1 ]
+            ]
         ]
     ]
 ]

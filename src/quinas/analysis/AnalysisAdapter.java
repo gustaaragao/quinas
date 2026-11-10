@@ -69,6 +69,390 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
+    public void caseStart(Start node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPrograma(APrograma node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecFuncao(ADecFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMistoNomeFuncao(AMistoNomeFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATipoNumTipo(ATipoNumTipo node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATipoBoolTipo(ATipoBoolTipo node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAListaMultListaParams(AListaMultListaParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAListaVaziaListaParams(AListaVaziaListaParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOutrosParams(AOutrosParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOutroParam(AOutroParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAParamComumParam(AParamComumParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAParamFuncParam(AParamFuncParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssFuncAssinatura(AAssFuncAssinatura node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamsAssParams(AAssParamsAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssVaziaAssParams(AAssVaziaAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamComumAssParam(AAssParamComumAssParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamFuncAssParam(AAssParamFuncAssParam node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoOrExp(ATermoOrExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoAndTermoOr(ATermoAndTermoOr node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAOrTermoOr(AOrTermoOr node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoEqTermoAnd(ATermoEqTermoAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAAndTermoAnd(AAndTermoAnd node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoIneqTermoEq(ATermoIneqTermoEq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFinalTermoIneq(AFinalTermoIneq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMenorQueTermoIneq(AMenorQueTermoIneq node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFatorParcela(AFatorParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseASomaParcela(ASomaParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseASubParcela(ASubParcela node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPotFator(APotFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMultFator(AMultFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADivisaoRealFator(ADivisaoRealFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADivisaoInteiraFator(ADivisaoInteiraFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseARestoFator(ARestoFator node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAExpoentePot(AExpoentePot node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAPot(APot node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseATermoParExpoente(ATermoParExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAMenosExpoente(AMenosExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseANotExpoente(ANotExpoente node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFinalTermoPar(AFinalTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAGuardaTermoPar(AGuardaTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAChamadaTermoPar(AChamadaTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseABlocoExpTermoPar(ABlocoExpTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAParentesesTermoPar(AParentesesTermoPar node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIfElseGuarda(AIfElseGuarda node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIfIf(AIfIf node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAChamadaFuncChamada(AChamadaFuncChamada node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgsMultListaArgs(AArgsMultListaArgs node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgsVazioListaArgs(AArgsVazioListaArgs node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgExpArg(AArgExpArg node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgFuncArg(AArgFuncArg node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAEscopoBlocoExp(AEscopoBlocoExp node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecConstDecConst(ADecConstDecConst node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAVerdadeiroFinal(AVerdadeiroFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAFalsoFinal(AFalsoFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseARealFinal(ARealFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseABinFinal(ABinFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseADecimalFinal(ADecimalFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIdConstFinal(AIdConstFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseAIdParamFinal(AIdParamFinal node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
     public void caseTTipoNumero(TTipoNumero node)
     {
         defaultCase(node);

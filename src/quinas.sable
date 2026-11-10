@@ -40,7 +40,8 @@ Tokens
 
 	// Comentários
 	comentario_linha = '--' tudo_exceto_quebra*;
-	comentario_bloco = '/--' (tudo_exceto_traco | '-'+ tudo_exceto_traco_barra)* '-'+ '/';
+	// Gustavo: Corrigi o fechamento para exigir --/; -/ sozinho continua dentro do comentário.
+	comentario_bloco = '/--' (tudo_exceto_traco | '-' tudo_exceto_traco | '--' '-'* tudo_exceto_traco_barra)* '--' '-'* '/';
 
 	// Operadores
 	soma = '+';
@@ -83,3 +84,141 @@ Tokens
 Ignored Tokens
 	vazio, comentario_linha, comentario_bloco;
 
+Productions
+	// Estrutura do programa, sequencia de declarações de função
+	programa = dec_funcao+;
+	
+	// Declaração de uma função
+	// Gustavo: Troquei id_funcao por nome_funcao para aceitar nomes como MAIN.
+	dec_funcao = modificador_func_main? [primeiro_esq]:colch_esq tipo nome_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir;
+
+	// Gustavo: Criei esta regra porque o lexer classifica nomes como MAIN como id_constante,
+	// mas eles também podem nomear funções em declarações, assinaturas e chamadas.
+	nome_funcao =
+		{misto} id_funcao
+		| {maiusculo} id_constante;
+	
+	// tipos primitivos
+	tipo =
+		{tipo_num} tipo_numero
+		| {tipo_bool} tipo_booleano;
+		
+	// Lista de parâmetros, inclusive vazia.
+	lista_params =
+		{lista_mult} param outros_params
+		| {lista_vazia};
+		
+	outros_params = outro_param*;
+	
+	outro_param = separador_param param;
+	
+	// Parametro de uma função (Declaração)
+	param =
+		{param_comum} tipo id_parametro
+		| {param_func} assinatura;
+		
+	// Gustavo: Usei nome_funcao também nas assinaturas para aceitar parâmetros como OP.
+	assinatura =
+		{ass_func} tipo nome_funcao colch_esq ass_params colch_dir;
+		
+	ass_params =
+		{ass_params} ass_param outros_ass_params*
+		| {ass_vazia};
+	
+	ass_param =
+		{ass_param_comum} tipo
+		| {ass_param_func} assinatura;
+		
+	outros_ass_params = {ass_params_separados} separador_param ass_param;
+	
+	// Gustavo: Removi atribuicao daqui para impedir constantes declaradas fora de bloco_exp.
+	exp = {termo_or} termo_or;
+
+	// Operadores lógicos 
+	// Gustavo: Corrigi o rótulo para {or}.
+	termo_or =
+		{termo_and} termo_and
+		| {or} termo_or bool_or termo_and;
+	
+	// Gustavo: Corrigi o rótulo para {and}.
+	termo_and =
+		{termo_eq} termo_eq
+		| {and} termo_and bool_and termo_eq;
+		
+	termo_eq =
+		{termo_ineq} termo_ineq
+		| {igualdade} termo_eq igualdade termo_ineq;
+	
+	termo_ineq =
+		{final} parcela
+		| {maior_que} termo_ineq maior_que parcela
+		| {menor_que} termo_ineq menor_que parcela;
+		
+	// Operadores aritméticos
+	parcela =
+		{fator} fator
+		| {soma} parcela soma fator
+		| {sub} parcela sub fator;
+	
+	fator =
+		{pot} pot
+		| {mult} fator mult pot
+		| {divisao_real} fator divisao_real pot
+		| {divisao_inteira} fator divisao_inteira pot
+		| {resto} fator resto pot;
+		
+	pot =
+		{expoente} expoente
+		| pot potencia expoente;
+		
+	// Gustavo: Fiz o operando voltar a expoente para permitir unários encadeados, como - - 1 e ¬ ¬ V.
+	expoente =
+		{termo_par} termo_par
+		| {menos} sub expoente
+		| {not} bool_not expoente;
+		
+	termo_par =
+		{final} final
+		| {guarda} guarda
+		| {chamada} chamada
+		| {bloco_exp} bloco_exp
+		| {parenteses} par_esq exp par_dir;
+	
+	// Guarda (if-else)
+	guarda = {if_else} colch_esq if+ barra_dupla cerquilha igual exp colch_dir;
+	
+	if = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp;
+	
+	// Chamada de função
+	// Gustavo: Usei nome_funcao nas chamadas para aceitar nomes como SOMA[1 | 2].
+	chamada = {chamada_func} nome_funcao colch_esq lista_args colch_dir;
+	
+	lista_args =
+		{args_mult} arg outros_args*
+		| {args_vazio};
+		
+	arg =
+		{arg_exp} exp
+		| {arg_func} id_funcao;
+	// Gustavo: Mantive nomes maiúsculos isolados como id_const em exp para evitar ambiguidade
+	// entre constante e função como argumento;
+		
+	outros_args = {arg_separado} separador_param arg;
+	
+	// Bloco de expressão (Escopo)
+	// Gustavo: Troquei dec_const por dec_const+ para aceitar várias constantes antes da expressão final.
+	bloco_exp = {escopo} colch_esq dec_const+ exp colch_dir;
+	
+	// Declaração de uma constante
+	// Gustavo: Troquei termo_or por exp no inicializador para seguir a produção do PDF.
+	dec_const = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq exp [primeiro_dir]:colch_dir [segundo_dir]:colch_dir;
+	
+	// Valores finais
+	final =
+		{verdadeiro} verdadeiro
+		| {falso} falso 
+		| {real} numero_real 
+		| {bin} numero_binario 
+		| {decimal} numero_decimal
+		| {id_const} id_constante
+		| {id_param} id_parametro;

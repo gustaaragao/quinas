@@ -8,4 +8,4 @@ cd "$(dirname "$0")"
 ./build.sh
 
 # Executa o compilador repassando quaisquer argumentos fornecidos
-java -cp target quinas.Main "$@"
+java -Dfile.encoding=UTF-8 -cp target quinas.Main "$@"
