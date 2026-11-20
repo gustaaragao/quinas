@@ -75,25 +75,13 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAPrograma(APrograma node)
+    public void caseAProgramaPrograma(AProgramaPrograma node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseADecFuncao(ADecFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAMistoNomeFuncao(AMistoNomeFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
+    public void caseADecFuncaoDecFuncao(ADecFuncaoDecFuncao node)
     {
         defaultCase(node);
     }
@@ -111,25 +99,13 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAListaMultListaParams(AListaMultListaParams node)
+    public void caseAMistoNomeFuncao(AMistoNomeFuncao node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAListaVaziaListaParams(AListaVaziaListaParams node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAOutrosParams(AOutrosParams node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAOutroParam(AOutroParam node)
+    public void caseAMaiusculoNomeFuncao(AMaiusculoNomeFuncao node)
     {
         defaultCase(node);
     }
@@ -153,18 +129,6 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAAssParamsAssParams(AAssParamsAssParams node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAAssVaziaAssParams(AAssVaziaAssParams node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
     public void caseAAssParamComumAssParam(AAssParamComumAssParam node)
     {
         defaultCase(node);
@@ -177,211 +141,145 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAAssParamsSeparadosOutrosAssParams(AAssParamsSeparadosOutrosAssParams node)
+    public void caseASomaExp(ASomaExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseATermoOrExp(ATermoOrExp node)
+    public void caseASubExp(ASubExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseATermoAndTermoOr(ATermoAndTermoOr node)
+    public void caseAMultExp(AMultExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAOrTermoOr(AOrTermoOr node)
+    public void caseADivisaoRealExp(ADivisaoRealExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseATermoEqTermoAnd(ATermoEqTermoAnd node)
+    public void caseADivisaoInteiraExp(ADivisaoInteiraExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAAndTermoAnd(AAndTermoAnd node)
+    public void caseARestoExp(ARestoExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseATermoIneqTermoEq(ATermoIneqTermoEq node)
+    public void caseAMaiorQueExp(AMaiorQueExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAIgualdadeTermoEq(AIgualdadeTermoEq node)
+    public void caseAMenorQueExp(AMenorQueExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAFinalTermoIneq(AFinalTermoIneq node)
+    public void caseAIgualdadeExp(AIgualdadeExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAMaiorQueTermoIneq(AMaiorQueTermoIneq node)
+    public void caseAOrExp(AOrExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAMenorQueTermoIneq(AMenorQueTermoIneq node)
+    public void caseAAndExp(AAndExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAFatorParcela(AFatorParcela node)
+    public void caseAPotenciacaoExp(APotenciacaoExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseASomaParcela(ASomaParcela node)
+    public void caseAMenosExp(AMenosExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseASubParcela(ASubParcela node)
+    public void caseANotExp(ANotExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAPotFator(APotFator node)
+    public void caseAIfElseExp(AIfElseExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAMultFator(AMultFator node)
+    public void caseAChamadaFuncExp(AChamadaFuncExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseADivisaoRealFator(ADivisaoRealFator node)
+    public void caseAEscopoExp(AEscopoExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseADivisaoInteiraFator(ADivisaoInteiraFator node)
+    public void caseABoolExp(ABoolExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseARestoFator(ARestoFator node)
+    public void caseARealExp(ARealExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAExpoentePot(AExpoentePot node)
+    public void caseABinExp(ABinExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAPot(APot node)
+    public void caseADecimalExp(ADecimalExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseATermoParExpoente(ATermoParExpoente node)
+    public void caseAIdConstExp(AIdConstExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseAMenosExpoente(AMenosExpoente node)
+    public void caseAIdParamExp(AIdParamExp node)
     {
         defaultCase(node);
     }
 
     @Override
-    public void caseANotExpoente(ANotExpoente node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAFinalTermoPar(AFinalTermoPar node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAGuardaTermoPar(AGuardaTermoPar node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAChamadaTermoPar(AChamadaTermoPar node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseABlocoExpTermoPar(ABlocoExpTermoPar node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAParentesesTermoPar(AParentesesTermoPar node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIfElseGuarda(AIfElseGuarda node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIfIf(AIfIf node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAChamadaFuncChamada(AChamadaFuncChamada node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAArgsMultListaArgs(AArgsMultListaArgs node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAArgsVazioListaArgs(AArgsVazioListaArgs node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAArgExpArg(AArgExpArg node)
+    public void caseAExpArg(AExpArg node)
     {
         defaultCase(node);
     }
@@ -393,61 +291,13 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAArgSeparadoOutrosArgs(AArgSeparadoOutrosArgs node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAEscopoBlocoExp(AEscopoBlocoExp node)
+    public void caseAIfIf(AIfIf node)
     {
         defaultCase(node);
     }
 
     @Override
     public void caseADecConstDecConst(ADecConstDecConst node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAVerdadeiroFinal(AVerdadeiroFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAFalsoFinal(AFalsoFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseARealFinal(ARealFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseABinFinal(ABinFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADecimalFinal(ADecimalFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIdConstFinal(AIdConstFinal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAIdParamFinal(AIdParamFinal node)
     {
         defaultCase(node);
     }
@@ -465,13 +315,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseTVerdadeiro(TVerdadeiro node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseTFalso(TFalso node)
+    public void caseTBool(TBool node)
     {
         defaultCase(node);
     }

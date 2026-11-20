@@ -2,6 +2,7 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
@@ -9,9 +10,7 @@ public final class AAssFuncAssinatura extends PAssinatura
 {
     private PTipo _tipo_;
     private PNomeFuncao _nomeFuncao_;
-    private TColchEsq _colchEsq_;
-    private PAssParams _assParams_;
-    private TColchDir _colchDir_;
+    private final LinkedList<PAssParam> _assParam_ = new LinkedList<PAssParam>();
 
     public AAssFuncAssinatura()
     {
@@ -21,20 +20,14 @@ public final class AAssFuncAssinatura extends PAssinatura
     public AAssFuncAssinatura(
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") PNomeFuncao _nomeFuncao_,
-        @SuppressWarnings("hiding") TColchEsq _colchEsq_,
-        @SuppressWarnings("hiding") PAssParams _assParams_,
-        @SuppressWarnings("hiding") TColchDir _colchDir_)
+        @SuppressWarnings("hiding") List<?> _assParam_)
     {
         // Constructor
         setTipo(_tipo_);
 
         setNomeFuncao(_nomeFuncao_);
 
-        setColchEsq(_colchEsq_);
-
-        setAssParams(_assParams_);
-
-        setColchDir(_colchDir_);
+        setAssParam(_assParam_);
 
     }
 
@@ -44,9 +37,7 @@ public final class AAssFuncAssinatura extends PAssinatura
         return new AAssFuncAssinatura(
             cloneNode(this._tipo_),
             cloneNode(this._nomeFuncao_),
-            cloneNode(this._colchEsq_),
-            cloneNode(this._assParams_),
-            cloneNode(this._colchDir_));
+            cloneList(this._assParam_));
     }
 
     @Override
@@ -105,79 +96,30 @@ public final class AAssFuncAssinatura extends PAssinatura
         this._nomeFuncao_ = node;
     }
 
-    public TColchEsq getColchEsq()
+    public LinkedList<PAssParam> getAssParam()
     {
-        return this._colchEsq_;
+        return this._assParam_;
     }
 
-    public void setColchEsq(TColchEsq node)
+    public void setAssParam(List<?> list)
     {
-        if(this._colchEsq_ != null)
+        for(PAssParam e : this._assParam_)
         {
-            this._colchEsq_.parent(null);
+            e.parent(null);
         }
+        this._assParam_.clear();
 
-        if(node != null)
+        for(Object obj_e : list)
         {
-            if(node.parent() != null)
+            PAssParam e = (PAssParam) obj_e;
+            if(e.parent() != null)
             {
-                node.parent().removeChild(node);
+                e.parent().removeChild(e);
             }
 
-            node.parent(this);
+            e.parent(this);
+            this._assParam_.add(e);
         }
-
-        this._colchEsq_ = node;
-    }
-
-    public PAssParams getAssParams()
-    {
-        return this._assParams_;
-    }
-
-    public void setAssParams(PAssParams node)
-    {
-        if(this._assParams_ != null)
-        {
-            this._assParams_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._assParams_ = node;
-    }
-
-    public TColchDir getColchDir()
-    {
-        return this._colchDir_;
-    }
-
-    public void setColchDir(TColchDir node)
-    {
-        if(this._colchDir_ != null)
-        {
-            this._colchDir_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._colchDir_ = node;
     }
 
     @Override
@@ -186,9 +128,7 @@ public final class AAssFuncAssinatura extends PAssinatura
         return ""
             + toString(this._tipo_)
             + toString(this._nomeFuncao_)
-            + toString(this._colchEsq_)
-            + toString(this._assParams_)
-            + toString(this._colchDir_);
+            + toString(this._assParam_);
     }
 
     @Override
@@ -207,21 +147,8 @@ public final class AAssFuncAssinatura extends PAssinatura
             return;
         }
 
-        if(this._colchEsq_ == child)
+        if(this._assParam_.remove(child))
         {
-            this._colchEsq_ = null;
-            return;
-        }
-
-        if(this._assParams_ == child)
-        {
-            this._assParams_ = null;
-            return;
-        }
-
-        if(this._colchDir_ == child)
-        {
-            this._colchDir_ = null;
             return;
         }
 
@@ -244,22 +171,22 @@ public final class AAssFuncAssinatura extends PAssinatura
             return;
         }
 
-        if(this._colchEsq_ == oldChild)
+        for(ListIterator<PAssParam> i = this._assParam_.listIterator(); i.hasNext();)
         {
-            setColchEsq((TColchEsq) newChild);
-            return;
-        }
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PAssParam) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
 
-        if(this._assParams_ == oldChild)
-        {
-            setAssParams((PAssParams) newChild);
-            return;
-        }
-
-        if(this._colchDir_ == oldChild)
-        {
-            setColchDir((TColchDir) newChild);
-            return;
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
         }
 
         throw new RuntimeException("Not a child.");

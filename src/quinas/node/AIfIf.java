@@ -7,10 +7,8 @@ import quinas.analysis.*;
 @SuppressWarnings("nls")
 public final class AIfIf extends PIf
 {
-    private TBarraDupla _barraDupla_;
-    private PExp _primeiraExp_;
-    private TIgual _igual_;
-    private PExp _segundaExp_;
+    private PExp _left_;
+    private PExp _right_;
 
     public AIfIf()
     {
@@ -18,19 +16,13 @@ public final class AIfIf extends PIf
     }
 
     public AIfIf(
-        @SuppressWarnings("hiding") TBarraDupla _barraDupla_,
-        @SuppressWarnings("hiding") PExp _primeiraExp_,
-        @SuppressWarnings("hiding") TIgual _igual_,
-        @SuppressWarnings("hiding") PExp _segundaExp_)
+        @SuppressWarnings("hiding") PExp _left_,
+        @SuppressWarnings("hiding") PExp _right_)
     {
         // Constructor
-        setBarraDupla(_barraDupla_);
+        setLeft(_left_);
 
-        setPrimeiraExp(_primeiraExp_);
-
-        setIgual(_igual_);
-
-        setSegundaExp(_segundaExp_);
+        setRight(_right_);
 
     }
 
@@ -38,10 +30,8 @@ public final class AIfIf extends PIf
     public Object clone()
     {
         return new AIfIf(
-            cloneNode(this._barraDupla_),
-            cloneNode(this._primeiraExp_),
-            cloneNode(this._igual_),
-            cloneNode(this._segundaExp_));
+            cloneNode(this._left_),
+            cloneNode(this._right_));
     }
 
     @Override
@@ -50,16 +40,16 @@ public final class AIfIf extends PIf
         ((Analysis) sw).caseAIfIf(this);
     }
 
-    public TBarraDupla getBarraDupla()
+    public PExp getLeft()
     {
-        return this._barraDupla_;
+        return this._left_;
     }
 
-    public void setBarraDupla(TBarraDupla node)
+    public void setLeft(PExp node)
     {
-        if(this._barraDupla_ != null)
+        if(this._left_ != null)
         {
-            this._barraDupla_.parent(null);
+            this._left_.parent(null);
         }
 
         if(node != null)
@@ -72,19 +62,19 @@ public final class AIfIf extends PIf
             node.parent(this);
         }
 
-        this._barraDupla_ = node;
+        this._left_ = node;
     }
 
-    public PExp getPrimeiraExp()
+    public PExp getRight()
     {
-        return this._primeiraExp_;
+        return this._right_;
     }
 
-    public void setPrimeiraExp(PExp node)
+    public void setRight(PExp node)
     {
-        if(this._primeiraExp_ != null)
+        if(this._right_ != null)
         {
-            this._primeiraExp_.parent(null);
+            this._right_.parent(null);
         }
 
         if(node != null)
@@ -97,94 +87,30 @@ public final class AIfIf extends PIf
             node.parent(this);
         }
 
-        this._primeiraExp_ = node;
-    }
-
-    public TIgual getIgual()
-    {
-        return this._igual_;
-    }
-
-    public void setIgual(TIgual node)
-    {
-        if(this._igual_ != null)
-        {
-            this._igual_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._igual_ = node;
-    }
-
-    public PExp getSegundaExp()
-    {
-        return this._segundaExp_;
-    }
-
-    public void setSegundaExp(PExp node)
-    {
-        if(this._segundaExp_ != null)
-        {
-            this._segundaExp_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._segundaExp_ = node;
+        this._right_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._barraDupla_)
-            + toString(this._primeiraExp_)
-            + toString(this._igual_)
-            + toString(this._segundaExp_);
+            + toString(this._left_)
+            + toString(this._right_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._barraDupla_ == child)
+        if(this._left_ == child)
         {
-            this._barraDupla_ = null;
+            this._left_ = null;
             return;
         }
 
-        if(this._primeiraExp_ == child)
+        if(this._right_ == child)
         {
-            this._primeiraExp_ = null;
-            return;
-        }
-
-        if(this._igual_ == child)
-        {
-            this._igual_ = null;
-            return;
-        }
-
-        if(this._segundaExp_ == child)
-        {
-            this._segundaExp_ = null;
+            this._right_ = null;
             return;
         }
 
@@ -195,27 +121,15 @@ public final class AIfIf extends PIf
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._barraDupla_ == oldChild)
+        if(this._left_ == oldChild)
         {
-            setBarraDupla((TBarraDupla) newChild);
+            setLeft((PExp) newChild);
             return;
         }
 
-        if(this._primeiraExp_ == oldChild)
+        if(this._right_ == oldChild)
         {
-            setPrimeiraExp((PExp) newChild);
-            return;
-        }
-
-        if(this._igual_ == oldChild)
-        {
-            setIgual((TIgual) newChild);
-            return;
-        }
-
-        if(this._segundaExp_ == oldChild)
-        {
-            setSegundaExp((PExp) newChild);
+            setRight((PExp) newChild);
             return;
         }
 
