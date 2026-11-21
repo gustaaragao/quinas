@@ -22,194 +22,188 @@ class TokenIndex extends AnalysisAdapter
     }
 
     @Override
-    public void caseTVerdadeiro(@SuppressWarnings("unused") TVerdadeiro node)
+    public void caseTBool(@SuppressWarnings("unused") TBool node)
     {
         this.index = 2;
     }
 
     @Override
-    public void caseTFalso(@SuppressWarnings("unused") TFalso node)
+    public void caseTIdConstante(@SuppressWarnings("unused") TIdConstante node)
     {
         this.index = 3;
     }
 
     @Override
-    public void caseTIdConstante(@SuppressWarnings("unused") TIdConstante node)
+    public void caseTIdFuncao(@SuppressWarnings("unused") TIdFuncao node)
     {
         this.index = 4;
     }
 
     @Override
-    public void caseTIdFuncao(@SuppressWarnings("unused") TIdFuncao node)
+    public void caseTIdParametro(@SuppressWarnings("unused") TIdParametro node)
     {
         this.index = 5;
     }
 
     @Override
-    public void caseTIdParametro(@SuppressWarnings("unused") TIdParametro node)
+    public void caseTNumeroReal(@SuppressWarnings("unused") TNumeroReal node)
     {
         this.index = 6;
     }
 
     @Override
-    public void caseTNumeroReal(@SuppressWarnings("unused") TNumeroReal node)
+    public void caseTNumeroBinario(@SuppressWarnings("unused") TNumeroBinario node)
     {
         this.index = 7;
     }
 
     @Override
-    public void caseTNumeroBinario(@SuppressWarnings("unused") TNumeroBinario node)
+    public void caseTNumeroDecimal(@SuppressWarnings("unused") TNumeroDecimal node)
     {
         this.index = 8;
     }
 
     @Override
-    public void caseTNumeroDecimal(@SuppressWarnings("unused") TNumeroDecimal node)
+    public void caseTSoma(@SuppressWarnings("unused") TSoma node)
     {
         this.index = 9;
     }
 
     @Override
-    public void caseTSoma(@SuppressWarnings("unused") TSoma node)
+    public void caseTSub(@SuppressWarnings("unused") TSub node)
     {
         this.index = 10;
     }
 
     @Override
-    public void caseTSub(@SuppressWarnings("unused") TSub node)
+    public void caseTMult(@SuppressWarnings("unused") TMult node)
     {
         this.index = 11;
     }
 
     @Override
-    public void caseTMult(@SuppressWarnings("unused") TMult node)
+    public void caseTDivisaoReal(@SuppressWarnings("unused") TDivisaoReal node)
     {
         this.index = 12;
     }
 
     @Override
-    public void caseTDivisaoReal(@SuppressWarnings("unused") TDivisaoReal node)
+    public void caseTResto(@SuppressWarnings("unused") TResto node)
     {
         this.index = 13;
     }
 
     @Override
-    public void caseTResto(@SuppressWarnings("unused") TResto node)
+    public void caseTDivisaoInteira(@SuppressWarnings("unused") TDivisaoInteira node)
     {
         this.index = 14;
     }
 
     @Override
-    public void caseTDivisaoInteira(@SuppressWarnings("unused") TDivisaoInteira node)
+    public void caseTPotencia(@SuppressWarnings("unused") TPotencia node)
     {
         this.index = 15;
     }
 
     @Override
-    public void caseTPotencia(@SuppressWarnings("unused") TPotencia node)
+    public void caseTMaiorQue(@SuppressWarnings("unused") TMaiorQue node)
     {
         this.index = 16;
     }
 
     @Override
-    public void caseTMaiorQue(@SuppressWarnings("unused") TMaiorQue node)
+    public void caseTMenorQue(@SuppressWarnings("unused") TMenorQue node)
     {
         this.index = 17;
     }
 
     @Override
-    public void caseTMenorQue(@SuppressWarnings("unused") TMenorQue node)
+    public void caseTIgualdade(@SuppressWarnings("unused") TIgualdade node)
     {
         this.index = 18;
     }
 
     @Override
-    public void caseTIgualdade(@SuppressWarnings("unused") TIgualdade node)
+    public void caseTBoolAnd(@SuppressWarnings("unused") TBoolAnd node)
     {
         this.index = 19;
     }
 
     @Override
-    public void caseTBoolAnd(@SuppressWarnings("unused") TBoolAnd node)
+    public void caseTBoolNot(@SuppressWarnings("unused") TBoolNot node)
     {
         this.index = 20;
     }
 
     @Override
-    public void caseTBoolNot(@SuppressWarnings("unused") TBoolNot node)
+    public void caseTBoolOr(@SuppressWarnings("unused") TBoolOr node)
     {
         this.index = 21;
     }
 
     @Override
-    public void caseTBoolOr(@SuppressWarnings("unused") TBoolOr node)
+    public void caseTParEsq(@SuppressWarnings("unused") TParEsq node)
     {
         this.index = 22;
     }
 
     @Override
-    public void caseTParEsq(@SuppressWarnings("unused") TParEsq node)
+    public void caseTParDir(@SuppressWarnings("unused") TParDir node)
     {
         this.index = 23;
     }
 
     @Override
-    public void caseTParDir(@SuppressWarnings("unused") TParDir node)
+    public void caseTModificadorFuncMain(@SuppressWarnings("unused") TModificadorFuncMain node)
     {
         this.index = 24;
     }
 
     @Override
-    public void caseTModificadorFuncMain(@SuppressWarnings("unused") TModificadorFuncMain node)
+    public void caseTColchEsq(@SuppressWarnings("unused") TColchEsq node)
     {
         this.index = 25;
     }
 
     @Override
-    public void caseTColchEsq(@SuppressWarnings("unused") TColchEsq node)
+    public void caseTColchDir(@SuppressWarnings("unused") TColchDir node)
     {
         this.index = 26;
     }
 
     @Override
-    public void caseTColchDir(@SuppressWarnings("unused") TColchDir node)
+    public void caseTBarraDupla(@SuppressWarnings("unused") TBarraDupla node)
     {
         this.index = 27;
     }
 
     @Override
-    public void caseTBarraDupla(@SuppressWarnings("unused") TBarraDupla node)
+    public void caseTIgual(@SuppressWarnings("unused") TIgual node)
     {
         this.index = 28;
     }
 
     @Override
-    public void caseTIgual(@SuppressWarnings("unused") TIgual node)
+    public void caseTCerquilha(@SuppressWarnings("unused") TCerquilha node)
     {
         this.index = 29;
     }
 
     @Override
-    public void caseTCerquilha(@SuppressWarnings("unused") TCerquilha node)
+    public void caseTSeparadorParam(@SuppressWarnings("unused") TSeparadorParam node)
     {
         this.index = 30;
     }
 
     @Override
-    public void caseTSeparadorParam(@SuppressWarnings("unused") TSeparadorParam node)
+    public void caseTDoisPontos(@SuppressWarnings("unused") TDoisPontos node)
     {
         this.index = 31;
     }
 
     @Override
-    public void caseTDoisPontos(@SuppressWarnings("unused") TDoisPontos node)
-    {
-        this.index = 32;
-    }
-
-    @Override
     public void caseEOF(@SuppressWarnings("unused") EOF node)
     {
-        this.index = 33;
+        this.index = 32;
     }
 }

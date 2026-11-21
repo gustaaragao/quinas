@@ -7,13 +7,9 @@ import quinas.analysis.*;
 @SuppressWarnings("nls")
 public final class ADecConstDecConst extends PDecConst
 {
-    private TColchEsq _primeiroEsq_;
     private PTipo _tipo_;
     private TIdConstante _idConstante_;
-    private TColchEsq _segundoEsq_;
     private PExp _exp_;
-    private TColchDir _primeiroDir_;
-    private TColchDir _segundoDir_;
 
     public ADecConstDecConst()
     {
@@ -21,28 +17,16 @@ public final class ADecConstDecConst extends PDecConst
     }
 
     public ADecConstDecConst(
-        @SuppressWarnings("hiding") TColchEsq _primeiroEsq_,
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") TIdConstante _idConstante_,
-        @SuppressWarnings("hiding") TColchEsq _segundoEsq_,
-        @SuppressWarnings("hiding") PExp _exp_,
-        @SuppressWarnings("hiding") TColchDir _primeiroDir_,
-        @SuppressWarnings("hiding") TColchDir _segundoDir_)
+        @SuppressWarnings("hiding") PExp _exp_)
     {
         // Constructor
-        setPrimeiroEsq(_primeiroEsq_);
-
         setTipo(_tipo_);
 
         setIdConstante(_idConstante_);
 
-        setSegundoEsq(_segundoEsq_);
-
         setExp(_exp_);
-
-        setPrimeiroDir(_primeiroDir_);
-
-        setSegundoDir(_segundoDir_);
 
     }
 
@@ -50,44 +34,15 @@ public final class ADecConstDecConst extends PDecConst
     public Object clone()
     {
         return new ADecConstDecConst(
-            cloneNode(this._primeiroEsq_),
             cloneNode(this._tipo_),
             cloneNode(this._idConstante_),
-            cloneNode(this._segundoEsq_),
-            cloneNode(this._exp_),
-            cloneNode(this._primeiroDir_),
-            cloneNode(this._segundoDir_));
+            cloneNode(this._exp_));
     }
 
     @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseADecConstDecConst(this);
-    }
-
-    public TColchEsq getPrimeiroEsq()
-    {
-        return this._primeiroEsq_;
-    }
-
-    public void setPrimeiroEsq(TColchEsq node)
-    {
-        if(this._primeiroEsq_ != null)
-        {
-            this._primeiroEsq_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._primeiroEsq_ = node;
     }
 
     public PTipo getTipo()
@@ -140,31 +95,6 @@ public final class ADecConstDecConst extends PDecConst
         this._idConstante_ = node;
     }
 
-    public TColchEsq getSegundoEsq()
-    {
-        return this._segundoEsq_;
-    }
-
-    public void setSegundoEsq(TColchEsq node)
-    {
-        if(this._segundoEsq_ != null)
-        {
-            this._segundoEsq_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._segundoEsq_ = node;
-    }
-
     public PExp getExp()
     {
         return this._exp_;
@@ -190,79 +120,19 @@ public final class ADecConstDecConst extends PDecConst
         this._exp_ = node;
     }
 
-    public TColchDir getPrimeiroDir()
-    {
-        return this._primeiroDir_;
-    }
-
-    public void setPrimeiroDir(TColchDir node)
-    {
-        if(this._primeiroDir_ != null)
-        {
-            this._primeiroDir_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._primeiroDir_ = node;
-    }
-
-    public TColchDir getSegundoDir()
-    {
-        return this._segundoDir_;
-    }
-
-    public void setSegundoDir(TColchDir node)
-    {
-        if(this._segundoDir_ != null)
-        {
-            this._segundoDir_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._segundoDir_ = node;
-    }
-
     @Override
     public String toString()
     {
         return ""
-            + toString(this._primeiroEsq_)
             + toString(this._tipo_)
             + toString(this._idConstante_)
-            + toString(this._segundoEsq_)
-            + toString(this._exp_)
-            + toString(this._primeiroDir_)
-            + toString(this._segundoDir_);
+            + toString(this._exp_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._primeiroEsq_ == child)
-        {
-            this._primeiroEsq_ = null;
-            return;
-        }
-
         if(this._tipo_ == child)
         {
             this._tipo_ = null;
@@ -275,27 +145,9 @@ public final class ADecConstDecConst extends PDecConst
             return;
         }
 
-        if(this._segundoEsq_ == child)
-        {
-            this._segundoEsq_ = null;
-            return;
-        }
-
         if(this._exp_ == child)
         {
             this._exp_ = null;
-            return;
-        }
-
-        if(this._primeiroDir_ == child)
-        {
-            this._primeiroDir_ = null;
-            return;
-        }
-
-        if(this._segundoDir_ == child)
-        {
-            this._segundoDir_ = null;
             return;
         }
 
@@ -306,12 +158,6 @@ public final class ADecConstDecConst extends PDecConst
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._primeiroEsq_ == oldChild)
-        {
-            setPrimeiroEsq((TColchEsq) newChild);
-            return;
-        }
-
         if(this._tipo_ == oldChild)
         {
             setTipo((PTipo) newChild);
@@ -324,27 +170,9 @@ public final class ADecConstDecConst extends PDecConst
             return;
         }
 
-        if(this._segundoEsq_ == oldChild)
-        {
-            setSegundoEsq((TColchEsq) newChild);
-            return;
-        }
-
         if(this._exp_ == oldChild)
         {
             setExp((PExp) newChild);
-            return;
-        }
-
-        if(this._primeiroDir_ == oldChild)
-        {
-            setPrimeiroDir((TColchDir) newChild);
-            return;
-        }
-
-        if(this._segundoDir_ == oldChild)
-        {
-            setSegundoDir((TColchDir) newChild);
             return;
         }
 
