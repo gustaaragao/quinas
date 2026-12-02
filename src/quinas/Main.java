@@ -1,28 +1,82 @@
 package quinas;
-import quinas.lexer.*;
-import quinas.parser.*;
-import quinas.node.*;
-import java.io.*;
 
-public class Main
-{
-	public static void main(String[] args)
-	{
-		try
-		{
-			String arquivo = args.length > 0 ? args[0] : "teste/teste.qui";
+import java.awt.GraphicsEnvironment;
+import java.io.FileReader;
+import java.io.PushbackReader;
+import quinas.lexer.Lexer;
+import quinas.node.Start;
+import quinas.parser.Parser;
+import quinas.semantico.Semantico;
 
-			Lexer lexer =
-					new Lexer(
-							new PushbackReader(  
-									new FileReader(arquivo), 1024));			
-			Parser p = new Parser(lexer);
-			Start tree = p.parse();
-			tree.apply(new ASTPrinter());
-		}
-		catch(Exception e)
-		{
-			System.out.println(e.getMessage());
-		}
-	}
+public class Main {
+
+    private static final String VERDE = "\u001B[32m";
+    private static final String VERMELHO = "\u001B[31m";
+    private static final String VERMELHO_NEGRITO = "\u001B[1;31m";
+    private static final String RESET = "\u001B[0m";
+
+    public static void main(String[] args) {
+        String arquivo = "teste/teste.qui";
+        boolean mostrarDisplay = false;
+        boolean mostrarAst = false;
+        boolean mostrarTabela = false;
+
+        for (String arg : args) {
+            if ("--display".equals(arg)) {
+                mostrarDisplay = true;
+            } else if ("--ast".equals(arg)) {
+                mostrarAst = true;
+            } else if ("--tabela".equals(arg)) {
+                mostrarTabela = true;
+            } else {
+                arquivo = arg;
+            }
+        }
+
+        boolean guiAtiva = mostrarDisplay && !GraphicsEnvironment.isHeadless();
+
+        try {
+            Lexer lexer = new Lexer(new PushbackReader(new FileReader(arquivo), 1024));
+            Parser parser = new Parser(lexer);
+            Start tree = parser.parse();
+
+            if (mostrarAst) {
+                tree.apply(new ASTPrinter());
+            }
+
+            if (guiAtiva) {
+                tree.apply(new ASTDisplay(arquivo));
+            }
+
+            Semantico semantico = new Semantico();
+            tree.apply(semantico);
+
+            if (mostrarTabela) {
+                System.out.println("Arquivo analisado: " + arquivo);
+                System.out.println("=== Tabela de Símbolos ===");
+                System.out.println(semantico.formatarTabela());
+                if (!semantico.getCoercoes().isEmpty()) {
+                    System.out.println("=== Coerções implícitas (inteiro -> real) ===");
+                    for (String coercao : semantico.getCoercoes()) {
+                        System.out.println("  - " + coercao);
+                    }
+                }
+            }
+
+            if (semantico.possuiErros()) {
+                System.err.println(VERMELHO_NEGRITO + "Erros semânticos encontrados (" + semantico.getErros().size() + "):" + RESET);
+                for (String erro : semantico.getErros()) {
+                    System.err.println(VERMELHO + "  * " + erro + RESET);
+                }
+                if (!guiAtiva) {
+                    System.exit(1);
+                }
+            } else {
+                System.out.println(VERDE + "Análise semântica concluída com sucesso! Nenhum erro encontrado." + RESET);
+            }
+        } catch (Exception e) {
+            System.err.println(VERMELHO_NEGRITO + "Erro: " + RESET + VERMELHO + e.getMessage() + RESET);
+            System.exit(1);
+        }
+    }
 }

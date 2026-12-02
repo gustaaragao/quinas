@@ -1,0 +1,11 @@
+/--
+Caso 03 (ERRO SEMÂNTICO): Múltiplas funções marcadas com ponto de entrada (++)
+--/
+
+++ [ numero PrimeiraMain [] :
+    [ 10 ]
+]
+
+++ [ numero SegundaMain [] :
+    [ 20 ]
+]

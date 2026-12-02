@@ -1,0 +1,11 @@
+/--
+Caso 02 (ERRO SEMÂNTICO): Ausência de função com marcador de ponto de entrada (++)
+--/
+
+[ numero Soma [numero aa | numero bb] :
+    [ aa + bb ]
+]
+
+[ numero Dobro [numero xx] :
+    [ Soma [xx | xx] ]
+]

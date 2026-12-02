@@ -1,0 +1,16 @@
+/--
+Caso 06 (ERRO SEMÂNTICO): Definição e inicialização de constantes
+- Auto-referência de constante durante sua própria inicialização (AA)
+- Uso de constante declarada posteriormente no mesmo bloco (BB usa CC)
+--/
+
+++ [ numero Principal [] :
+    [
+        [
+            [ numero AA [ AA + 1 ] ]
+            [ numero BB [ CC . 2 ] ]
+            [ numero CC [ 10 ] ]
+            AA + BB + CC
+        ]
+    ]
+]

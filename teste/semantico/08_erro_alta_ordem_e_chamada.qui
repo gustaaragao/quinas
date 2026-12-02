@@ -1,0 +1,35 @@
+/--
+Caso 08 (ERRO SEMÂNTICO): Chamadas de função e funções de alta ordem
+- Número incorreto de argumentos (aridade)
+- Tipo de argumento incompatível (booleano onde espera numero)
+- Assinatura incompatível em função de alta ordem
+- Tentativa de invocar constante como se fosse função
+- Uso de função sem invocação dentro de expressão aritmética
+--/
+
+[ numero Soma [numero aa | numero bb] :
+    [ aa + bb ]
+]
+
+[ booleano EhPositivo [numero xx] :
+    [ xx >> 0 ]
+]
+
+[ numero Aplicar [numero xx | numero Op [numero]] :
+    [ Op [xx] ]
+]
+
+[ numero DOBRO [numero xx] :
+    [ xx . 2 ]
+]
+
+++ [ numero Principal [] :
+    [
+        [
+            [ numero CONSTNUM [ 10 ] ]
+            -- Aridade incorreta, tipo incorreto, assinatura alta ordem incompatível,
+            -- invocação de constante e função usada como valor sem chamada
+            Soma [1] + Soma [1 | V] + Aplicar [5 | EhPositivo] + CONSTNUM [1] + DOBRO
+        ]
+    ]
+]
