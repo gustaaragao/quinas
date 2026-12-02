@@ -3,6 +3,8 @@ package quinas;
 import java.awt.GraphicsEnvironment;
 import java.io.FileReader;
 import java.io.PushbackReader;
+import java.nio.file.Path;
+import quinas.gerador.GeradorCodigo;
 import quinas.lexer.Lexer;
 import quinas.node.Start;
 import quinas.parser.Parser;
@@ -17,17 +19,25 @@ public class Main {
 
     public static void main(String[] args) {
         String arquivo = "teste/teste.qui";
+        String arquivoSaida = null;
         boolean mostrarDisplay = false;
         boolean mostrarAst = false;
         boolean mostrarTabela = false;
 
-        for (String arg : args) {
+        for (int i = 0; i < args.length; i++) {
+            String arg = args[i];
             if ("--display".equals(arg)) {
                 mostrarDisplay = true;
             } else if ("--ast".equals(arg)) {
                 mostrarAst = true;
             } else if ("--tabela".equals(arg)) {
                 mostrarTabela = true;
+            } else if ("-o".equals(arg)) {
+                if (i + 1 >= args.length) {
+                    System.err.println(VERMELHO + "Erro: informe o caminho do arquivo após '-o'." + RESET);
+                    System.exit(1);
+                }
+                arquivoSaida = args[++i];
             } else {
                 arquivo = arg;
             }
@@ -73,10 +83,26 @@ public class Main {
                 }
             } else {
                 System.out.println(VERDE + "Análise semântica concluída com sucesso! Nenhum erro encontrado." + RESET);
+
+                String caminhoSaida = (arquivoSaida != null)
+                        ? arquivoSaida
+                        : derivarArquivoSaida(arquivo);
+
+                GeradorCodigo gerador = new GeradorCodigo();
+                tree.apply(gerador);
+                Path destino = gerador.salvarArquivo(Path.of(caminhoSaida));
+                System.out.println(VERDE + "Código C gerado em: " + destino + RESET);
             }
         } catch (Exception e) {
             System.err.println(VERMELHO_NEGRITO + "Erro: " + RESET + VERMELHO + e.getMessage() + RESET);
             System.exit(1);
         }
+    }
+
+    private static String derivarArquivoSaida(String arquivoEntrada) {
+        if (arquivoEntrada.endsWith(".qui")) {
+            return arquivoEntrada.substring(0, arquivoEntrada.length() - 4) + ".c";
+        }
+        return arquivoEntrada + ".c";
     }
 }
