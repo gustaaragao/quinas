@@ -15,6 +15,7 @@ public class GeradorCodigo extends DepthFirstAdapter {
     private final StringBuilder codigo = new StringBuilder();
     private ADecFuncaoDecFuncao funcaoMain;
     private int nivelIndent = 1;
+    private int contadorTemp = 0;
 
     private String indentacao() {
         return "    ".repeat(nivelIndent);
@@ -38,6 +39,7 @@ public class GeradorCodigo extends DepthFirstAdapter {
     public void caseAProgramaPrograma(AProgramaPrograma node) {
         // Cabeçalho do programa C
         codigo.append("#include <stdio.h>\n");
+        codigo.append("#include <stdlib.h>\n");
         codigo.append("#include <stdbool.h>\n");
         codigo.append("#include <math.h>\n\n");
 
@@ -47,10 +49,62 @@ public class GeradorCodigo extends DepthFirstAdapter {
 
         // Funções Predefinidas de Seno, Cosseno, Tangente e Log
         codigo.append("// Funções matemáticas predefinidas de Quinas\n");
-        codigo.append("static inline ld q_Seno(ld x) { return (ld) sin(x); }\n");
-        codigo.append("static inline ld q_Cosseno(ld x) { return (ld) cos(x); }\n");
-        codigo.append("static inline ld q_Tangente(ld x) { return (ld) tan(x); }\n");
-        codigo.append("static inline ld q_Logaritmo(ld x) { return (ld) log10(x); }\n\n");
+        codigo.append("static inline ld q_Seno(ld x) { return sinl(x); }\n");
+        codigo.append("static inline ld q_Cosseno(ld x) { return cosl(x); }\n");
+        codigo.append("static inline ld q_Tangente(ld x) { return tanl(x); }\n");
+        codigo.append("static inline ld q_Logaritmo(ld x) { return log10l(x); }\n\n");
+
+        // Auxiliares de divisão inteira, resto e leitura em console
+        codigo.append("// Funções auxiliares internas de runtime\n");
+        codigo.append("static inline ld q__div_int(ld a, ld b) {\n");
+        codigo.append("    ld ta = truncl(a);\n");
+        codigo.append("    ld tb = truncl(b);\n");
+        codigo.append("    if (tb == 0.0L) {\n");
+        codigo.append("        volatile ll num = 1, zero = 0;\n");
+        codigo.append("        return (ld)(num / zero);\n");
+        codigo.append("    }\n");
+        codigo.append("    if (ta > -9223372036854775808.0L && ta < 9223372036854775808.0L\n");
+        codigo.append("            && tb > -9223372036854775808.0L && tb < 9223372036854775808.0L) {\n");
+        codigo.append("        return (ld)((ll)ta / (ll)tb);\n");
+        codigo.append("    }\n");
+        codigo.append("    return truncl(ta / tb);\n");
+        codigo.append("}\n");
+        codigo.append("static inline ld q__resto(ld a, ld b) {\n");
+        codigo.append("    ld ta = truncl(a);\n");
+        codigo.append("    ld tb = truncl(b);\n");
+        codigo.append("    if (tb == 0.0L) {\n");
+        codigo.append("        volatile ll num = 1, zero = 0;\n");
+        codigo.append("        return (ld)(num % zero);\n");
+        codigo.append("    }\n");
+        codigo.append("    if (ta > -9223372036854775808.0L && ta < 9223372036854775808.0L\n");
+        codigo.append("            && tb > -9223372036854775808.0L && tb < 9223372036854775808.0L) {\n");
+        codigo.append("        return (ld)((ll)ta % (ll)tb);\n");
+        codigo.append("    }\n");
+        codigo.append("    return fmodl(ta, tb);\n");
+        codigo.append("}\n");
+        codigo.append("static inline ld q__ler_numero(const char *nome) {\n");
+        codigo.append("    char buf[128];\n");
+        codigo.append("    printf(\"%s = \", nome);\n");
+        codigo.append("    if (scanf(\"%127s\", buf) != 1) return 0.0L;\n");
+        codigo.append("    if (buf[0] == '0' && (buf[1] == 'b' || buf[1] == 'B')) {\n");
+        codigo.append("        ld acc = 0.0L;\n");
+        codigo.append("        for (int i = 2; buf[i] == '0' || buf[i] == '1'; i++) {\n");
+        codigo.append("            acc = acc * 2.0L + (ld)(buf[i] - '0');\n");
+        codigo.append("        }\n");
+        codigo.append("        return acc;\n");
+        codigo.append("    }\n");
+        codigo.append("    for (int i = 0; buf[i] != '\\0'; i++) {\n");
+        codigo.append("        if (buf[i] == ',') buf[i] = '.';\n");
+        codigo.append("    }\n");
+        codigo.append("    return strtold(buf, NULL);\n");
+        codigo.append("}\n");
+        codigo.append("static inline bool q__ler_booleano(const char *nome) {\n");
+        codigo.append("    char buf[32];\n");
+        codigo.append("    printf(\"%s = \", nome);\n");
+        codigo.append("    if (scanf(\"%31s\", buf) != 1) return false;\n");
+        codigo.append("    return (buf[0] == 'V' || buf[0] == 'v' || buf[0] == '1'\n");
+        codigo.append("            || buf[0] == 'T' || buf[0] == 't');\n");
+        codigo.append("}\n\n");
 
         List<ADecFuncaoDecFuncao> funcoes = new ArrayList<>();
         for (PDecFuncao dec : node.getDecFuncao()) {
@@ -146,27 +200,25 @@ public class GeradorCodigo extends DepthFirstAdapter {
 
     @Override
     public void caseADivisaoInteiraExp(ADivisaoInteiraExp node) { // DIVISÃO INTEIRA
-        // x = (ld) ((ll) (a) / (ll) (b))
-        codigo.append("((ld)((ll)(");
+        codigo.append("q__div_int((");
         node.getLeft().apply(this);
-        codigo.append(") / (ll)(");
+        codigo.append("), (");
         node.getRight().apply(this);
-        codigo.append(")))");
+        codigo.append("))");
     }
 
     @Override
     public void caseARestoExp(ARestoExp node) { // RESTO
-        // x = (ld) ((ll) (a) % (ll) (b))
-        codigo.append("((ld)((ll)(");
+        codigo.append("q__resto((");
         node.getLeft().apply(this);
-        codigo.append(") % (ll)(");
+        codigo.append("), (");
         node.getRight().apply(this);
-        codigo.append(")))");
+        codigo.append("))");
     }
 
     @Override
     public void caseAPotenciacaoExp(APotenciacaoExp node) { // POTENCIAÇÃO
-        codigo.append("pow((");
+        codigo.append("powl((");
         node.getLeft().apply(this);
         codigo.append("), (");
         node.getRight().apply(this);
@@ -289,14 +341,23 @@ public class GeradorCodigo extends DepthFirstAdapter {
             ADecConstDecConst dec = (ADecConstDecConst) decNode;
             String tipo = Utils.converterTipo(dec.getTipo());
             String nome = Utils.identificador(dec.getIdConstante().getText());
+            String temp = "_init_" + (contadorTemp++);
+            codigo.append(indent)
+                  .append("const ")
+                  .append(tipo)
+                  .append(" ")
+                  .append(temp)
+                  .append(" = ");
+            dec.getExp().apply(this);
+            codigo.append(";\n");
             codigo.append(indent)
                   .append("const ")
                   .append(tipo)
                   .append(" ")
                   .append(nome)
-                  .append(" = ");
-            dec.getExp().apply(this);
-            codigo.append(";\n");
+                  .append(" = ")
+                  .append(temp)
+                  .append(";\n");
         }
 
         codigo.append(indent);
@@ -345,22 +406,12 @@ public class GeradorCodigo extends DepthFirstAdapter {
                     argsChamada.add(nomeC);
 
                     if (comum.getTipo() instanceof ATipoNumTipo) {
-                        codigo.append("    ld ").append(nomeC).append(";\n");
-                        codigo.append("    printf(\"").append(nomeOriginal).append(" = \");\n");
-                        codigo.append("    scanf(\"%Lf\", &").append(nomeC).append(");\n");
+                        codigo.append("    ld ").append(nomeC)
+                              .append(" = q__ler_numero(\"").append(nomeOriginal).append("\");\n");
                     } else if (comum.getTipo() instanceof ATipoBoolTipo) {
-                        String buf = "_buf_" + nomeOriginal;
-                        codigo.append("    char ").append(buf).append("[16];\n");
-                        codigo.append("    printf(\"").append(nomeOriginal).append(" = \");\n");
-                        codigo.append("    scanf(\"%15s\", ").append(buf).append(");\n");
-                        codigo.append("    bool ").append(nomeC).append(" = (")
-                              .append(buf).append("[0] == 'V' || ")
-                              .append(buf).append("[0] == 'v' || ")
-                              .append(buf).append("[0] == '1');\n");
+                        codigo.append("    bool ").append(nomeC)
+                              .append(" = q__ler_booleano(\"").append(nomeOriginal).append("\");\n");
                     }
-                } else {
-                    throw new UnsupportedOperationException(
-                            "A função ponto de entrada '++' não suporta parâmetro do tipo função.");
                 }
             }
 

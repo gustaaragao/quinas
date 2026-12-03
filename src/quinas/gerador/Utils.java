@@ -1,5 +1,6 @@
 package quinas.gerador;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,17 +43,17 @@ public class Utils {
         if (entrada.equals("V")) return "true";
         if (entrada.equals("F")) return "false";
 
-        // Literal Real (12,3 -> 12.3)
-        if (entrada.contains(",")) return entrada.replace(",", ".");
-        
-        // Literal Decimal em Binário (0b1010 -> 10)
-        if (entrada.contains("0b")) {
-            Long valorDecimal = Long.parseLong(entrada.substring(2), 2);
-            return valorDecimal.toString() + ".0";
+        // Literal Real (12,3 -> 12.3L)
+        if (entrada.contains(",")) return entrada.replace(",", ".") + "L";
+
+        // Literal Inteiro em Binário (0b1010 -> 10.0L)
+        if (entrada.startsWith("0b")) {
+            BigInteger valorDecimal = new BigInteger(entrada.substring(2), 2);
+            return valorDecimal.toString() + ".0L";
         }
-        
-        // Literal Decimal (10 -> 10.0)
-        else return entrada + ".0";
+
+        // Literal Decimal (10 -> 10.0L)
+        return entrada + ".0L";
     }
 
     public static String gerarAssinatura(AAssFuncAssinatura ass, boolean incluirNome) {
