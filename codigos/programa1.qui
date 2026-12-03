@@ -23,5 +23,5 @@ Funções para verificar se existe divisores de um número em um determinado int
 
 -- Função Principal Main
 ++ [ booleano Main [] :
-    [ Primo [12233445] ]
+    [ Primo [123] ]
 ]

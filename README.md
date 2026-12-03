@@ -19,7 +19,7 @@ O script `build.sh` gera os analisadores a partir de `src/quinas.sable` e compil
 
 ## Execução
 
-O script `run.sh` recompila o projeto e executa a classe principal `quinas.Main`:
+O script `run.sh` executa a classe principal `quinas.Main`:
 
 ```bash
 ./run.sh codigos/programa1.qui
@@ -34,7 +34,7 @@ Opções disponíveis:
 Exemplos:
 
 ```bash
-./run.sh --tabela teste/semantico/01_valido_completo.qui
+./run.sh --tabela codigos/programa1.qui
 ./run.sh --display codigos/programa1.qui
 ```
 

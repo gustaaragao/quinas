@@ -1,8 +1,22 @@
-[numero Funcao [booleano Minhafuncao [numero | booleano Outrafuncao[numero]] | numero um | booleano Novafuncao[numero]] : 
+-- minha função
+/--
+	Essa é a minha função
+--/
+/--/----/
+/----/--/
+[ numero Funcao [ numero valor ] :
 	[
 		[
-			[booleano VALOR [Minhafuncao[1 | Novafuncao]]]
-			VALOR >> um
+			[ booleano PAR [valor \ 2 == 0] ]
+			[
+				|| PAR = valor / 2
+				|| # = <valor + 1> / 2
+			]
 		]
 	]
+]
+
+-- Função Principal Main
+++ [ numero Main [] :
+    [ Funcao [12233445] ]
 ]
