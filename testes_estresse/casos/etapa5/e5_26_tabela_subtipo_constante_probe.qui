@@ -1,8 +1,0 @@
-++ [ numero Main [] :
-    [
-        [
-            [ numero PI [ 3,14 ] ]
-            PI
-        ]
-    ]
-]

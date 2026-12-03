@@ -1,3 +1,0 @@
-++ [ booleano Main [ booleano aa | booleano bb | booleano cc | booleano dd ] :
-    [ aa ^ bb ^ cc ^ ¬dd ]
-]

@@ -1,9 +1,0 @@
-++ [ numero Main [] :
-    [
-        [
-            [ numero AA [ V ] ]
-            [ booleano BB [ 123 ] ]
-            AA
-        ]
-    ]
-]

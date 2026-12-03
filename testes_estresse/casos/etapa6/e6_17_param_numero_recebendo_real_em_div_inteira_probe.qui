@@ -1,2 +1,0 @@
-[ numero DivInt [ numero xx | numero yy ] : [ xx // yy ] ]
-++ [ numero Main [] : [ DivInt [ 7,9 | 2,9 ] ] ]

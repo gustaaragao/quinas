@@ -1,2 +1,0 @@
-[ numero PowDiv [ numero ex ] : [ <2 ´ ex> // 2 ] ]
-++ [ numero Main [] : [ PowDiv [ 64 ] ] ]

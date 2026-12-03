@@ -1,1 +1,0 @@
-++ [ booleano Main [] : [ <Logaritmo [ 0 ] << -1000000> ^ ¬<Logaritmo [ -1 ] == Logaritmo [ -1 ]> ] ]
