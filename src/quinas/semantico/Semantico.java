@@ -1,5 +1,6 @@
 package quinas.semantico;
 
+import java.math.BigInteger;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -83,6 +84,21 @@ public class Semantico extends DepthFirstAdapter {
             }
         }
         return null;
+    }
+
+    // Durante a inicialização de uma constante (definido == false), chamadas ou
+    // referências a funções externas homônimas ainda podem resolver para a função.
+    private Simbolo buscarSimboloParaChamada(String nome) {
+        for (Map<String, Simbolo> escopo : tabelas) {
+            if (escopo.containsKey(nome)) {
+                Simbolo s = escopo.get(nome);
+                if (!s.isDefinido()) {
+                    continue;
+                }
+                return s;
+            }
+        }
+        return buscarSimbolo(nome);
     }
 
     private Simbolo buscarNoEscopoAtual(String nome) {
@@ -191,6 +207,16 @@ public class Semantico extends DepthFirstAdapter {
                             dec.getModificadorFuncMain(),
                             "múltiplas funções marcadas com '++': '" + nomeFunc
                                     + "' conflita com o ponto de entrada já definido em '" + primeiraMain + "'.");
+                }
+                for (PParam p : dec.getParam()) {
+                    if (p instanceof AParamFuncParam) {
+                        AAssFuncAssinatura ass = (AAssFuncAssinatura) ((AParamFuncParam) p).getAssinatura();
+                        Token tokParam = extrairTokenNomeFuncao(ass.getNomeFuncao());
+                        registrarErro(
+                                tokParam,
+                                "a função ponto de entrada '++' ('" + nomeFunc
+                                        + "') não pode receber parâmetro do tipo função ('" + tokParam.getText() + "').");
+                    }
                 }
             }
 
@@ -389,7 +415,7 @@ public class Semantico extends DepthFirstAdapter {
     public void caseAChamadaFuncExp(AChamadaFuncExp node) {
         Token tokNome = extrairTokenNomeFuncao(node.getName());
         String nomeFunc = tokNome.getText();
-        Simbolo simbolo = buscarSimbolo(nomeFunc);
+        Simbolo simbolo = buscarSimboloParaChamada(nomeFunc);
 
         if (simbolo == null) {
             registrarErro(tokNome, "função '" + nomeFunc + "' não foi declarada.");
@@ -431,7 +457,7 @@ public class Semantico extends DepthFirstAdapter {
             if (arg instanceof AExpArg) {
                 PExp exp = ((AExpArg) arg).getExp();
                 if (exp instanceof AIdConstExp) {
-                    Simbolo s = buscarSimbolo(((AIdConstExp) exp).getIdConstante().getText());
+                    Simbolo s = buscarSimboloParaChamada(((AIdConstExp) exp).getIdConstante().getText());
                     if (s != null && s.isFuncao()) {
                         continue;
                     }
@@ -458,7 +484,7 @@ public class Semantico extends DepthFirstAdapter {
             // Funções com nome todo em maiúsculas chegam na AST como AIdConstExp
             if (exp instanceof AIdConstExp) {
                 Token tok = ((AIdConstExp) exp).getIdConstante();
-                Simbolo s = buscarSimbolo(tok.getText());
+                Simbolo s = buscarSimboloParaChamada(tok.getText());
                 if (s != null && s.isFuncao()) {
                     verificarArgumentoFuncao(nomeFuncChamada, indice, tok, tipoEsperado);
                     return;
@@ -479,7 +505,7 @@ public class Semantico extends DepthFirstAdapter {
 
     private void verificarArgumentoFuncao(String nomeFuncChamada, int indice, Token tokFuncArg, String tipoEsperado) {
         String nomeArg = tokFuncArg.getText();
-        Simbolo simboloArg = buscarSimbolo(nomeArg);
+        Simbolo simboloArg = buscarSimboloParaChamada(nomeArg);
 
         if (simboloArg == null) {
             registrarErro(tokFuncArg, "função '" + nomeArg + "' passada no argumento " + indice
@@ -535,7 +561,57 @@ public class Semantico extends DepthFirstAdapter {
 
     @Override
     public void caseAPotenciacaoExp(APotenciacaoExp node) {
-        verificarAritmeticoBinario(node, node.getLeft(), node.getRight(), "´");
+        node.getLeft().apply(this);
+        node.getRight().apply(this);
+        String esq = getTipo(node.getLeft());
+        String dir = getTipo(node.getRight());
+
+        if (validarOperandosNumericos(node, esq, dir, "´")) {
+            BigInteger expConst = avaliarConstanteInteira(node.getRight());
+            if (expConst != null && expConst.signum() < 0) {
+                if ("inteiro".equals(esq)) {
+                    registrarCoercao(node, "operador '´' com expoente negativo");
+                }
+                tiposDosNos.put(node, "real");
+            } else {
+                if (ocorreCoercao(esq, dir)) {
+                    registrarCoercao(node, "operador '´' entre inteiro e real");
+                }
+                tiposDosNos.put(node, promoverNumerico(esq, dir));
+            }
+        } else {
+            tiposDosNos.put(node, "erro");
+        }
+    }
+
+    private BigInteger avaliarConstanteInteira(PExp exp) {
+        if (exp instanceof ADecimalExp) {
+            return new BigInteger(((ADecimalExp) exp).getNumeroDecimal().getText());
+        }
+        if (exp instanceof ABinExp) {
+            String texto = ((ABinExp) exp).getNumeroBinario().getText();
+            return new BigInteger(texto.substring(2), 2);
+        }
+        if (exp instanceof AMenosExp) {
+            BigInteger inner = avaliarConstanteInteira(((AMenosExp) exp).getExp());
+            return inner != null ? inner.negate() : null;
+        }
+        if (exp instanceof ASomaExp) {
+            BigInteger l = avaliarConstanteInteira(((ASomaExp) exp).getLeft());
+            BigInteger r = avaliarConstanteInteira(((ASomaExp) exp).getRight());
+            return (l != null && r != null) ? l.add(r) : null;
+        }
+        if (exp instanceof ASubExp) {
+            BigInteger l = avaliarConstanteInteira(((ASubExp) exp).getLeft());
+            BigInteger r = avaliarConstanteInteira(((ASubExp) exp).getRight());
+            return (l != null && r != null) ? l.subtract(r) : null;
+        }
+        if (exp instanceof AMultExp) {
+            BigInteger l = avaliarConstanteInteira(((AMultExp) exp).getLeft());
+            BigInteger r = avaliarConstanteInteira(((AMultExp) exp).getRight());
+            return (l != null && r != null) ? l.multiply(r) : null;
+        }
+        return null;
     }
 
     @Override
