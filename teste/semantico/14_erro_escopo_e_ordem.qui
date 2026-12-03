@@ -1,0 +1,20 @@
+-- Erro semantico: uso de SEGUNDA antes da declaracao e acesso a INTERNA fora do bloco
+[numero TesteEscopoInvalido [numero xx] :
+  [
+    [
+      [numero PRIMEIRA [<SEGUNDA + 1>]]
+      [numero SEGUNDA [10]]
+      <
+          [
+            [numero INTERNA [99]]
+            INTERNA
+          ]
+        + INTERNA
+      >
+    ]
+  ]
+]
+
+++ [numero Principal [] :
+  [ TesteEscopoInvalido [1] ]
+]

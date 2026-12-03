@@ -16,7 +16,7 @@ public class Main {
     private static final String RESET = "\u001B[0m";
 
     public static void main(String[] args) {
-        String arquivo = "teste/teste.qui";
+        String arquivo = args[0];
         boolean mostrarDisplay = false;
         boolean mostrarAst = false;
         boolean mostrarTabela = false;
