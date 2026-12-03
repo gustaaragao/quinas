@@ -54,9 +54,7 @@ public class Semantico extends DepthFirstAdapter {
         return String.join(System.lineSeparator(), registroTabela);
     }
 
-    // =========================================================================
     // Gerenciamento de escopos e tabela de símbolos
-    // =========================================================================
 
     private void entrarEscopo(String descricao) {
         int nivel = tabelas.size();
@@ -86,8 +84,6 @@ public class Semantico extends DepthFirstAdapter {
         return null;
     }
 
-    // Durante a inicialização de uma constante (definido == false), chamadas ou
-    // referências a funções externas homônimas ainda podem resolver para a função.
     private Simbolo buscarSimboloParaChamada(String nome) {
         for (Map<String, Simbolo> escopo : tabelas) {
             if (escopo.containsKey(nome)) {
@@ -105,9 +101,7 @@ public class Semantico extends DepthFirstAdapter {
         return tabelas.peek().get(nome);
     }
 
-    // =========================================================================
     // Sistema de tipos e registro de erros/coerções
-    // =========================================================================
 
     private String getTipo(Node node) {
         return tiposDosNos.getOrDefault(node, "erro");
@@ -540,9 +534,7 @@ public class Semantico extends DepthFirstAdapter {
         }
     }
 
-    // =========================================================================
     // Operadores aritméticos
-    // =========================================================================
 
     @Override
     public void caseASomaExp(ASomaExp node) {
