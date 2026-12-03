@@ -1,22 +1,12 @@
--- minha função
-/--
-	Essa é a minha função
---/
-/--/----/
-/----/--/
-[ numero Funcao [ numero valor ] :
-	[
-		[
-			[ booleano PAR [valor \ 2 == 0] ]
-			[
-				|| PAR = valor / 2
-				|| # = <valor + 1> / 2
-			]
-		]
-	]
+[ numero Max [numero xx | numero yy] : [
+[ 
+         || <xx >> yy> = xx
+         || # = yy 
+       ]
+    ]
 ]
-
--- Função Principal Main
-++ [ numero Main [] :
-    [ Funcao [12233445] ]
-]
+[ numero AplicaOperador [ numero xx | numero yy | numero Op[ numero | numero] ] : 
+      [ Op[xx | yy] ] -- função de alta ordem
+]     
+++ [ numero Principal [numero xx | numero yy] : 
+[ AplicaOperador[xx | yy | Max] ]]

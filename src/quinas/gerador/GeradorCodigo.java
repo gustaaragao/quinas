@@ -26,6 +26,22 @@ public class GeradorCodigo extends DepthFirstAdapter {
         codigo.append(String.format(Locale.ROOT, formato, args));
     }
 
+    private void emitirChamadaBinaria(String funcC, PExp left, PExp right) {
+        codigo.append(funcC).append("((");
+        left.apply(this);
+        codigo.append("), (");
+        right.apply(this);
+        codigo.append("))");
+    }
+
+    private void emitirBinario(PExp left, String operadorC, PExp right) {
+        codigo.append("((");
+        left.apply(this);
+        codigo.append(") ").append(operadorC).append(" (");
+        right.apply(this);
+        codigo.append("))");
+    }
+
     public String getCodigo() {
         return codigo.toString();
     }
@@ -46,69 +62,42 @@ public class GeradorCodigo extends DepthFirstAdapter {
         codigo.append("#include <stdio.h>\n");
         codigo.append("#include <stdlib.h>\n");
         codigo.append("#include <stdbool.h>\n");
-        codigo.append("#include <math.h>\n\n");
+        codigo.append("#include <math.h>\n");
 
+        // Macros
         codigo.append("// Macros para tipos primitivos do C\n");
         codigo.append("typedef long long ll;\n");
-        codigo.append("typedef long double ld;\n\n");
+        codigo.append("typedef long double ld;\n");
+
+        // Constantes
+        codigo.append("// Constantes\n");
+        codigo.append("const ld EPS = 1e-15;\n");
 
         // Funções Predefinidas de Seno, Cosseno, Tangente e Log
         codigo.append("// Funções matemáticas predefinidas de Quinas\n");
         codigo.append("static inline ld q_Seno(ld x) { return sinl(x); }\n");
         codigo.append("static inline ld q_Cosseno(ld x) { return cosl(x); }\n");
         codigo.append("static inline ld q_Tangente(ld x) { return tanl(x); }\n");
-        codigo.append("static inline ld q_Logaritmo(ld x) { return log10l(x); }\n\n");
+        codigo.append("static inline ld q_Logaritmo(ld x) { return log10l(x); }\n");
 
-        // Auxiliares de divisão inteira, resto e leitura em console
-        codigo.append("// Funções auxiliares internas de runtime\n");
-        codigo.append("static inline ld q__div_int(ld a, ld b) {\n");
-        codigo.append("    ld ta = truncl(a);\n");
-        codigo.append("    ld tb = truncl(b);\n");
-        codigo.append("    if (tb == 0.0L) {\n");
-        codigo.append("        volatile ll num = 1, zero = 0;\n");
-        codigo.append("        return (ld)(num / zero);\n");
-        codigo.append("    }\n");
-        codigo.append("    if (ta > -9223372036854775808.0L && ta < 9223372036854775808.0L\n");
-        codigo.append("            && tb > -9223372036854775808.0L && tb < 9223372036854775808.0L) {\n");
-        codigo.append("        return (ld)((ll)ta / (ll)tb);\n");
-        codigo.append("    }\n");
-        codigo.append("    return truncl(ta / tb);\n");
-        codigo.append("}\n");
-        codigo.append("static inline ld q__resto(ld a, ld b) {\n");
-        codigo.append("    ld ta = truncl(a);\n");
-        codigo.append("    ld tb = truncl(b);\n");
-        codigo.append("    if (tb == 0.0L) {\n");
-        codigo.append("        volatile ll num = 1, zero = 0;\n");
-        codigo.append("        return (ld)(num % zero);\n");
-        codigo.append("    }\n");
-        codigo.append("    if (ta > -9223372036854775808.0L && ta < 9223372036854775808.0L\n");
-        codigo.append("            && tb > -9223372036854775808.0L && tb < 9223372036854775808.0L) {\n");
-        codigo.append("        return (ld)((ll)ta % (ll)tb);\n");
-        codigo.append("    }\n");
-        codigo.append("    return fmodl(ta, tb);\n");
-        codigo.append("}\n");
-        codigo.append("static inline ld q__ler_numero(const char *nome) {\n");
-        codigo.append("    char buf[128];\n");
-        codigo.append("    printf(\"%s = \", nome);\n");
-        codigo.append("    if (scanf(\"%127s\", buf) != 1) return 0.0L;\n");
-        codigo.append("    if (buf[0] == '0' && (buf[1] == 'b' || buf[1] == 'B')) {\n");
-        codigo.append("        ld acc = 0.0L;\n");
-        codigo.append("        for (int i = 2; buf[i] == '0' || buf[i] == '1'; i++) {\n");
-        codigo.append("            acc = acc * 2.0L + (ld)(buf[i] - '0');\n");
-        codigo.append("        }\n");
-        codigo.append("        return acc;\n");
-        codigo.append("    }\n");
-        codigo.append("    for (int i = 0; buf[i] != '\\0'; i++) {\n");
-        codigo.append("        if (buf[i] == ',') buf[i] = '.';\n");
-        codigo.append("    }\n");
-        codigo.append("    return strtold(buf, NULL);\n");
-        codigo.append("}\n");
-        codigo.append("static inline bool q__ler_booleano(const char *nome) {\n");
-        codigo.append("    char c = 'F';\n");
-        codigo.append("    printf(\"%s = \", nome);\n");
-        codigo.append("    if (scanf(\" %c\", &c) != 1) return false;\n");
-        codigo.append("    return (c == 'V' || c == 'v' || c == '1');\n");
-        codigo.append("}\n\n");
+        // Funções auxiliar de Leitura
+        codigo.append("// Funções auxiliares de Leitura\n");
+        // 1. Ler um número
+        codigo.append("static inline ld q__ler_numero(const char *nome) { ");
+        codigo.append("printf(\"%s (inteiro) = \", nome); ld valor; scanf(\"%Lf\", &valor); return valor; }\n");
+        // 2. Ler um booleano
+        codigo.append("static inline bool q__ler_booleano(const char *nome) { ");
+        codigo.append("printf(\"%s (booleano) = \", nome); int valor; scanf(\"%d\", &valor); return (valor != 0); }\n");
+
+        // Funções para facilitar a operações
+        codigo.append("// Funções para facilitar a operações\n");
+        codigo.append("// 1. Divisão Inteira e Resto\n");
+        codigo.append("static inline ld q__div_int(ld a, ld b) { return truncl(truncl(a) / truncl(b)); }\n");
+        codigo.append("static inline ld q__resto(ld a, ld b) { return fmodl(truncl(a), truncl(b)); }\n");
+        codigo.append("// 2. Comparação\n");
+        codigo.append("static inline bool q__eq(ld a, ld b) { return fabsl(a - b) <= EPS; }\n");
+        codigo.append("static inline bool q__gt(ld a, ld b) { return (a - b) > EPS; }\n");
+        codigo.append("static inline bool q__lt(ld a, ld b) { return (b - a) > EPS; }\n\n");
 
         List<ADecFuncaoDecFuncao> funcoes = new ArrayList<>();
         for (PDecFuncao dec : node.getDecFuncao()) {
@@ -237,17 +226,17 @@ public class GeradorCodigo extends DepthFirstAdapter {
     // Operadores relacionais e booleanos
     @Override
     public void caseAMaiorQueExp(AMaiorQueExp node) { // MAIOR QUE
-        emitirBinario(node.getLeft(), ">", node.getRight());
+        emitirChamadaBinaria("q__gt", node.getLeft(), node.getRight());
     }
 
     @Override
     public void caseAMenorQueExp(AMenorQueExp node) { // MENOR QUE
-        emitirBinario(node.getLeft(), "<", node.getRight());
+        emitirChamadaBinaria("q__lt", node.getLeft(), node.getRight());
     }
 
     @Override
     public void caseAIgualdadeExp(AIgualdadeExp node) { // IGUAL
-        emitirBinario(node.getLeft(), "==", node.getRight());
+        emitirChamadaBinaria("q__eq", node.getLeft(), node.getRight());
     }
 
     @Override
@@ -264,14 +253,6 @@ public class GeradorCodigo extends DepthFirstAdapter {
     public void caseANotExp(ANotExp node) { // NOT
         codigo.append("(!(");
         node.getExp().apply(this);
-        codigo.append("))");
-    }
-
-    private void emitirBinario(PExp left, String operadorC, PExp right) {
-        codigo.append("((");
-        left.apply(this);
-        codigo.append(") ").append(operadorC).append(" (");
-        right.apply(this);
         codigo.append("))");
     }
 
