@@ -1,0 +1,4 @@
+[ numero Teste [ numero xx | booleano xx | numero Op [ numero ] | booleano Op [ booleano ] ] :
+    [ 1 ]
+]
+++ [ numero Main [] : [ 0 ] ]

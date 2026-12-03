@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 
 # Compila o projeto
-# ./build.sh
+./build.sh
 
 # Determina os caminhos dos arquivos de entrada (.qui) e saída (.c e .o)
 ARQUIVO="teste/teste.qui"

@@ -1,0 +1,13 @@
+++ [ numero Main [] :
+    [
+        [
+            [ numero RES [
+                [
+                    [ numero INTERNA [ 10 ] ]
+                    INTERNA
+                ]
+            ] ]
+            RES + INTERNA
+        ]
+    ]
+]

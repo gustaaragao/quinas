@@ -1,0 +1,8 @@
+++ [ numero Main [] :
+    [
+        [
+            [ numero AA [ AA + 1 ] ]
+            AA
+        ]
+    ]
+]

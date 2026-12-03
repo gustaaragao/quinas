@@ -1,0 +1,15 @@
+++ [ numero Main [] :
+    [
+        [
+            [ numero AA [ 1 + 2,5 ] ]
+            [ numero BB [ 3,5 - 1 ] ]
+            [ numero CC [ 2 . 1,5 ] ]
+            [ numero DD [ 5 / 2 ] ]
+            [ numero EE [ 5,0 / 2,0 ] ]
+            [ numero FF [ 2 ´ 0,5 ] ]
+            [ booleano GG [ <1 >> 0,5> ^ <0,5 << 1> ^ <1 == 1,0> ] ]
+            [ numero HH [ [ || GG = 1 || # = 2,5 ] ] ]
+            AA + BB + CC + DD + EE + FF + HH
+        ]
+    ]
+]

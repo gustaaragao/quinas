@@ -1,0 +1,5 @@
+[ numero Seno [ numero xx ] : [ xx ] ]
+[ numero Cosseno [ numero xx ] : [ xx ] ]
+[ numero Tangente [ numero xx ] : [ xx ] ]
+[ numero Logaritmo [ numero xx ] : [ xx ] ]
+++ [ numero Main [] : [ Seno [ 1 ] ] ]

@@ -1,0 +1,8 @@
+++ [ booleano Main [ numero aa | booleano flag | numero bb | booleano neg ] :
+    [
+        [
+            || neg = ¬< <aa + bb == 10,5> ^ flag >
+            || # = <aa + bb == 10,5> ^ flag
+        ]
+    ]
+]

@@ -1,0 +1,11 @@
+[ numero Dobro [ numero xx ] : [ xx . 2 ] ]
+[ numero Triplo [ numero xx ] : [ xx . 3 ] ]
+[ numero MuitosParams [ numero paaa | numero paab | numero paac | numero paad | numero paae | numero paaf | numero paag | numero paah | numero paai | numero paaj | numero paak | numero paal | numero paam | numero paan | numero paao | numero paap | numero paaq | numero paar | numero paas | numero paat | booleano baaa | booleano baab | booleano baac | numero Ff [ numero ] | numero Gg [ numero ] ] :
+    [
+        [
+            || <baaa ^ baab ^ baac> = paaa + paab + paac + paad + paae + paaf + paag + paah + paai + paaj + paak + paal + paam + paan + paao + paap + paaq + paar + paas + paat + Ff [ 10 ] + Gg [ 10 ]
+            || # = 0
+        ]
+    ]
+]
+++ [ numero Main [] : [ MuitosParams [ 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | V | V | V | Dobro | Triplo ] ] ]

@@ -1,0 +1,24 @@
+[ numero Dobro [ numero xx ] : [ xx . 2 ] ]
+[ numero SOMA [ numero aa | numero bb ] : [ aa + bb ] ]
+[ booleano EhPos [ numero xx ] : [ xx >> 0 ] ]
+[ numero Aplica [ numero Ff [ numero ] | numero xx ] : [ Ff [ xx ] ] ]
+[ numero Meta [ numero Gg [ numero Hh [ numero ] | numero ] | numero xx ] : [ Gg [ Dobro | xx ] ] ]
+
+++ [ numero Main [] :
+    [
+        [
+            [ numero CONST [ 5 ] ]
+            Aplica [ EhPos | 1 ]
+            + Aplica [ SOMA | 1 ]
+            + Aplica [ CONST | 1 ]
+            + Aplica [ NaoExiste | 1 ]
+            + Aplica [ NAOEXISTE | 1 ]
+            + Dobro [ Dobro ]
+            + Dobro [ SOMA ]
+            + Dobro [ 1 | 2 | zz ]
+            + Dobro []
+            + Meta [ Dobro | 1 ]
+            + FuncInexistente [ OutraInexistente | 1 ]
+        ]
+    ]
+]

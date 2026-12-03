@@ -1,0 +1,19 @@
+++ [ booleano Main [] : [ Par [ 100 ] ^ Impar [ 99 ] ^ ¬Par [ 77 ] ] ]
+
+[ booleano Par [ numero nn ] :
+    [
+        [
+            || <nn == 0> = V
+            || # = Impar [ nn - 1 ]
+        ]
+    ]
+]
+
+[ booleano Impar [ numero nn ] :
+    [
+        [
+            || <nn == 0> = F
+            || # = Par [ nn - 1 ]
+        ]
+    ]
+]

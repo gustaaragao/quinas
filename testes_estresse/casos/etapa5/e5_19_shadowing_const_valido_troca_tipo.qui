@@ -1,0 +1,17 @@
+++ [ numero Main [] :
+    [
+        [
+            [ numero AA [ 100 ] ]
+            [ numero BB [
+                [
+                    [ booleano AA [ V ] ]
+                    [
+                        || AA = 23
+                        || # = 0
+                    ]
+                ]
+            ] ]
+            AA + BB
+        ]
+    ]
+]

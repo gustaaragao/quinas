@@ -1,0 +1,9 @@
+[ numero FOO [ numero xx ] : [ xx + 1 ] ]
+++ [ numero Main [] :
+    [
+        [
+            [ numero FOO [ 10 ] ]
+            FOO [ 5 ]
+        ]
+    ]
+]

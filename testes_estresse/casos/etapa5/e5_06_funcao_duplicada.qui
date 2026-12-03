@@ -1,0 +1,5 @@
+[ numero Calc [ numero xx ] : [ xx + 1 ] ]
+[ booleano Calc [ booleano bb ] : [ bb ] ]
+[ numero FOO [ numero xx ] : [ xx ] ]
+[ numero FOO [] : [ 1 ] ]
+++ [ numero Main [] : [ Calc [ 1 ] + FOO [ 2 ] ] ]

@@ -1,0 +1,4 @@
+[ numero Aplica [ numero Ff [ numero ] | numero xx ] : [ Ff [ xx ] ] ]
+[ numero RepassaOk [ numero OP [ numero ] | numero xx ] : [ Aplica [ OP | xx ] ] ]
+[ numero RepassaErro [ booleano BAD [ numero ] | numero xx ] : [ Aplica [ BAD | xx ] ] ]
+++ [ numero Main [] : [ 0 ] ]

@@ -1,0 +1,13 @@
+[ numero Aplica [ numero Ff [ numero ] | numero xx ] : [ Ff [ xx ] ] ]
+
+++ [ numero Main [] :
+    [
+        Aplica [ Seno | 0 ]
+        + Aplica [ Cosseno | 0 ]
+        + Aplica [ Tangente | 0 ]
+        + Aplica [ Logaritmo | 1000 ]
+        + Seno [ 0 ]
+        + Cosseno [ 0 ]
+        + Logaritmo [ 100 ]
+    ]
+]

@@ -1,0 +1,19 @@
+[ numero SomaRiemann [ numero Ff [ numero ] | numero aa | numero hh | numero passos ] :
+    [
+        [
+            || <passos == 0> = 0
+            || # = <Ff [ aa ] . hh> + SomaRiemann [ Ff | aa + hh | hh | passos - 1 ]
+        ]
+    ]
+]
+
+++ [ numero Main [] :
+    [
+        [
+            [ numero PI [ 3,141592653589793 ] ]
+            [ numero PASSOS [ 5000 ] ]
+            [ numero PASSO [ PI / PASSOS ] ]
+            SomaRiemann [ Seno | 0 | PASSO | PASSOS ]
+        ]
+    ]
+]

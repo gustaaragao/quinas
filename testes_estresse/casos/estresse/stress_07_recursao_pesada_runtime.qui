@@ -1,0 +1,45 @@
+[ numero Ack [ numero mm | numero nn ] :
+    [
+        [
+            || <mm == 0> = nn + 1
+            || <nn == 0> = Ack [ mm - 1 | 1 ]
+            || # = Ack [ mm - 1 | Ack [ mm | nn - 1 ] ]
+        ]
+    ]
+]
+
+[ numero Fib [ numero nn ] :
+    [
+        [
+            || <nn << 2> = nn
+            || # = Fib [ nn - 1 ] + Fib [ nn - 2 ]
+        ]
+    ]
+]
+
+[ booleano Par [ numero nn ] :
+    [
+        [
+            || <nn == 0> = V
+            || # = Impar [ nn - 1 ]
+        ]
+    ]
+]
+
+[ booleano Impar [ numero nn ] :
+    [
+        [
+            || <nn == 0> = F
+            || # = Par [ nn - 1 ]
+        ]
+    ]
+]
+
+++ [ numero Main [] :
+    [
+        [
+            || Par [ 10000 ] = Ack [ 3 | 7 ] + Fib [ 26 ]
+            || # = -1
+        ]
+    ]
+]

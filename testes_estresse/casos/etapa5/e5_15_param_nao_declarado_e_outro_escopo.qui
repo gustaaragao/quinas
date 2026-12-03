@@ -1,0 +1,2 @@
+[ numero FuncA [ numero alpha ] : [ alpha ] ]
+++ [ numero Main [] : [ alpha + beta ] ]

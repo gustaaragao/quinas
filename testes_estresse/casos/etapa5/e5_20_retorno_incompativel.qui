@@ -1,0 +1,2 @@
+[ numero RetBool [] : [ [ [ numero AA [ 1 ] ] V ] ] ]
+++ [ booleano Main [] : [ 42 ] ]

@@ -1,0 +1,2 @@
+[ numero Div [ numero aa | numero bb ] : [ aa // bb ] ]
+++ [ numero Main [] : [ Div [ 10 | 0 ] ] ]

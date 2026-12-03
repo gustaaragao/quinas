@@ -1,0 +1,8 @@
+++ [ numero Main [] :
+    [
+        [
+            || V = [ [ numero SOGRAMO [ 5 ] ] SOGRAMO ]
+            || # = SOGRAMO
+        ]
+    ]
+]

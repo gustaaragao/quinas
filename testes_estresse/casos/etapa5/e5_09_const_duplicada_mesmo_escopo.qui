@@ -1,0 +1,9 @@
+++ [ numero Main [] :
+    [
+        [
+            [ numero AA [ 1 ] ]
+            [ booleano AA [ V ] ]
+            AA
+        ]
+    ]
+]
