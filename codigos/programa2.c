@@ -57,11 +57,10 @@ static inline ld q__ler_numero(const char *nome) {
     return strtold(buf, NULL);
 }
 static inline bool q__ler_booleano(const char *nome) {
-    char buf[32];
+    char c = 'F';
     printf("%s = ", nome);
-    if (scanf("%31s", buf) != 1) return false;
-    return (buf[0] == 'V' || buf[0] == 'v' || buf[0] == '1'
-            || buf[0] == 'T' || buf[0] == 't');
+    if (scanf(" %c", &c) != 1) return false;
+    return (c == 'V' || c == 'v' || c == '1');
 }
 
 // Cabeçalhos das funções

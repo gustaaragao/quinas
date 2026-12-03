@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import quinas.analysis.DepthFirstAdapter;
 import quinas.node.*;
 
@@ -19,6 +20,10 @@ public class GeradorCodigo extends DepthFirstAdapter {
 
     private String indentacao() {
         return "    ".repeat(nivelIndent);
+    }
+
+    private void emitir(String formato, Object... args) {
+        codigo.append(String.format(Locale.ROOT, formato, args));
     }
 
     public String getCodigo() {
@@ -99,11 +104,10 @@ public class GeradorCodigo extends DepthFirstAdapter {
         codigo.append("    return strtold(buf, NULL);\n");
         codigo.append("}\n");
         codigo.append("static inline bool q__ler_booleano(const char *nome) {\n");
-        codigo.append("    char buf[32];\n");
+        codigo.append("    char c = 'F';\n");
         codigo.append("    printf(\"%s = \", nome);\n");
-        codigo.append("    if (scanf(\"%31s\", buf) != 1) return false;\n");
-        codigo.append("    return (buf[0] == 'V' || buf[0] == 'v' || buf[0] == '1'\n");
-        codigo.append("            || buf[0] == 'T' || buf[0] == 't');\n");
+        codigo.append("    if (scanf(\" %c\", &c) != 1) return false;\n");
+        codigo.append("    return (c == 'V' || c == 'v' || c == '1');\n");
         codigo.append("}\n\n");
 
         List<ADecFuncaoDecFuncao> funcoes = new ArrayList<>();
@@ -118,7 +122,7 @@ public class GeradorCodigo extends DepthFirstAdapter {
         // Passo 1: Cabeçalhos das Funções
         codigo.append("// Cabeçalhos das funções\n");
         for (ADecFuncaoDecFuncao func : funcoes) {
-            codigo.append(gerarCabecalhoFuncao(func)).append(";\n");
+            emitir("%s;\n", gerarCabecalhoFuncao(func));
         }
         codigo.append("\n");
 
@@ -135,11 +139,9 @@ public class GeradorCodigo extends DepthFirstAdapter {
     // Declaração de funções
     @Override
     public void caseADecFuncaoDecFuncao(ADecFuncaoDecFuncao node) {
-        codigo.append(gerarCabecalhoFuncao(node)).append(" {\n");
-        codigo.append("    return ");
+        emitir("%s {\n    return ", gerarCabecalhoFuncao(node));
         node.getExp().apply(this);
-        codigo.append(";\n");
-        codigo.append("}\n\n");
+        codigo.append(";\n}\n\n");
     }
 
     private String gerarCabecalhoFuncao(ADecFuncaoDecFuncao node) {
@@ -148,14 +150,14 @@ public class GeradorCodigo extends DepthFirstAdapter {
 
         List<PParam> params = node.getParam();
         if (params.isEmpty()) {
-            return tipoRetorno + " " + nomeFunc + "(void)";
+            return String.format("%s %s(void)", tipoRetorno, nomeFunc);
         }
 
         List<String> paramsC = new ArrayList<>();
         for (PParam p : params) {
             paramsC.add(gerarParametro(p));
         }
-        return tipoRetorno + " " + nomeFunc + "(" + String.join(", ", paramsC) + ")";
+        return String.format("%s %s(%s)", tipoRetorno, nomeFunc, String.join(", ", paramsC));
     }
 
     private String gerarParametro(PParam param) {
@@ -342,22 +344,9 @@ public class GeradorCodigo extends DepthFirstAdapter {
             String tipo = Utils.converterTipo(dec.getTipo());
             String nome = Utils.identificador(dec.getIdConstante().getText());
             String temp = "_init_" + (contadorTemp++);
-            codigo.append(indent)
-                  .append("const ")
-                  .append(tipo)
-                  .append(" ")
-                  .append(temp)
-                  .append(" = ");
+            emitir("%sconst %s %s = ", indent, tipo, temp);
             dec.getExp().apply(this);
-            codigo.append(";\n");
-            codigo.append(indent)
-                  .append("const ")
-                  .append(tipo)
-                  .append(" ")
-                  .append(nome)
-                  .append(" = ")
-                  .append(temp)
-                  .append(";\n");
+            emitir(";\n%sconst %s %s = %s;\n", indent, tipo, nome, temp);
         }
 
         codigo.append(indent);
@@ -406,25 +395,22 @@ public class GeradorCodigo extends DepthFirstAdapter {
                     argsChamada.add(nomeC);
 
                     if (comum.getTipo() instanceof ATipoNumTipo) {
-                        codigo.append("    ld ").append(nomeC)
-                              .append(" = q__ler_numero(\"").append(nomeOriginal).append("\");\n");
+                        emitir("    ld %s = q__ler_numero(\"%s\");\n", nomeC, nomeOriginal);
                     } else if (comum.getTipo() instanceof ATipoBoolTipo) {
-                        codigo.append("    bool ").append(nomeC)
-                              .append(" = q__ler_booleano(\"").append(nomeOriginal).append("\");\n");
+                        emitir("    bool %s = q__ler_booleano(\"%s\");\n", nomeC, nomeOriginal);
                     }
                 }
             }
 
-            String chamada = nomeMain + "(" + String.join(", ", argsChamada) + ")";
+            String chamada = String.format("%s(%s)", nomeMain, String.join(", ", argsChamada));
             if (funcaoMain.getTipo() instanceof ATipoNumTipo) {
-                codigo.append("    ld _resultado = ").append(chamada).append(";\n");
-                codigo.append("    printf(\"%.15Lf\\n\", _resultado);\n");
+                emitir("    ld _resultado = %s;\n", chamada);
+                emitir("    printf(\"%%.15Lf\\n\", _resultado);\n");
             } else if (funcaoMain.getTipo() instanceof ATipoBoolTipo) {
-                codigo.append("    bool _resultado = ").append(chamada).append(";\n");
-                codigo.append("    printf(\"%s\\n\", _resultado ? \"V\" : \"F\");\n");
+                emitir("    bool _resultado = %s;\n", chamada);
+                emitir("    printf(\"%%s\\n\", _resultado ? \"V\" : \"F\");\n");
             }
         }
-        codigo.append("    return 0;\n");
-        codigo.append("}\n");
+        codigo.append("    return 0;\n}\n");
     }
 }
