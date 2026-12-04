@@ -19,7 +19,7 @@ O script `build.sh` gera os analisadores a partir de `src/quinas.sable` e compil
 
 ## Execução
 
-O script `run.sh` recompila o projeto e executa a classe principal `quinas.Main`:
+O script `run.sh` executa a classe principal `quinas.Main`:
 
 ```bash
 ./run.sh codigos/programa1.qui # Também é possível passar especificamente o arquivo que você quer compilar
@@ -36,7 +36,7 @@ boolean mostrarAst = false;
 boolean mostrarTabela = true;
 ```
 
-Opções disponíveis em `src/quinas/Main.java`:
+Opções disponíveis em `src/quinas/Main.java` (também podem ser passadas via linha de comando com `--tabela`, `--ast`, `--display` e `-o <saida.c>`):
 
 - `arquivo`: caminho do arquivo `.qui` a ser analisado (padrão: `"teste/teste.qui"`);
 - `mostrarTabela`: quando `true`, exibe a tabela de símbolos por escopo e as coerções implícitas (`inteiro -> real`) detectadas (padrão: `true`);
