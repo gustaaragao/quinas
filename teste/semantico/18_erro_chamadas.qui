@@ -1,0 +1,22 @@
+-- Erro semantico: aridade errada, tipo de argumento errado e assinatura funcional incompativel
+[numero Soma [numero aa | numero bb] :
+  [ <aa + bb> ]
+]
+
+[numero Aplica [numero xx | numero Func [numero]] :
+  [ Func [xx] ]
+]
+
+++ [numero Principal [] :
+  [
+    [
+      [numero CONSTANTE [5]]
+      [numero CHAMADAUM [Soma [10]]]
+      [numero CHAMADADOIS [Soma [10 | V]]]
+      [numero CHAMADATRES [CONSTANTE [10]]]
+      [numero CHAMADAQUATRO [Aplica [10 | CONSTANTE]]]
+      [numero CHAMADACINCO [Aplica [10 | Soma]]]
+      0
+    ]
+  ]
+]

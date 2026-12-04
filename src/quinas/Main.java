@@ -22,7 +22,7 @@ public class Main {
         String arquivoSaida = null;
         boolean mostrarDisplay = false;
         boolean mostrarAst = false;
-        boolean mostrarTabela = false;
+        boolean mostrarTabela = true;
 
         for (int i = 0; i < args.length; i++) {
             String arg = args[i];
@@ -74,7 +74,8 @@ public class Main {
             }
 
             if (semantico.possuiErros()) {
-                System.err.println(VERMELHO_NEGRITO + "Erros semânticos encontrados (" + semantico.getErros().size() + "):" + RESET);
+                System.err.println(VERMELHO_NEGRITO + "Erros semânticos encontrados (" + semantico.getErros().size()
+                        + "):" + RESET);
                 for (String erro : semantico.getErros()) {
                     System.err.println(VERMELHO + "  * " + erro + RESET);
                 }
