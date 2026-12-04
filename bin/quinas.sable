@@ -39,7 +39,6 @@ Tokens
 
 	// Comentários
 	comentario_linha = '--' tudo_exceto_quebra*;
-	// Gustavo: Corrigi o fechamento para exigir --/; -/ sozinho continua dentro do comentário.
 	comentario_bloco = '/--' (tudo_exceto_traco | '-' tudo_exceto_traco | '--' '-'* tudo_exceto_traco_barra)* '--' '-'* '/';
 
 	// Operadores
@@ -88,11 +87,9 @@ Productions
 	programa {-> programa} = dec_funcao+ {-> New programa.programa([dec_funcao])};
 	
 	// Declaração de uma função
-	// Gustavo: Troquei id_funcao por nome_funcao para aceitar nomes como MAIN.
 	dec_funcao {-> dec_funcao} = modificador_func_main? [primeiro_esq]:colch_esq tipo nome_funcao [segundo_esq]:colch_esq lista_params [primeiro_dir]:colch_dir dois_pontos [terceiro_esq]:colch_esq exp [segundo_dir]:colch_dir [terceiro_dir]:colch_dir {-> New dec_funcao.dec_funcao(modificador_func_main, tipo.tipo, nome_funcao.nome_funcao, [lista_params.param], exp.exp)};
 
-	// Gustavo: Criei esta regra porque o lexer classifica nomes como MAIN como id_constante,
-	// mas eles também podem nomear funções em declarações, assinaturas e chamadas.
+	// Nome Função
 	nome_funcao {-> nome_funcao} =
 		{misto} id_funcao {-> New nome_funcao.misto(id_funcao)}
 		| {maiusculo} id_constante {-> New nome_funcao.maiusculo(id_constante)};
@@ -116,7 +113,7 @@ Productions
 		{param_comum} tipo id_parametro {-> New param.param_comum(tipo.tipo, id_parametro)}
 		| {param_func} assinatura {-> New param.param_func(assinatura.assinatura)};
 		
-	// Gustavo: Usei nome_funcao também nas assinaturas para aceitar parâmetros como OP.
+	// Assinatura função
 	assinatura {-> assinatura} =
 		{ass_func} tipo nome_funcao colch_esq ass_params colch_dir {-> New assinatura.ass_func(tipo.tipo, nome_funcao.nome_funcao, [ass_params.ass_param])};
 		
@@ -130,16 +127,13 @@ Productions
 		
 	outros_ass_params {-> ass_param} = {ass_params_separados} separador_param ass_param {-> ass_param.ass_param};
 	
-	// Gustavo: Removi atribuicao daqui para impedir constantes declaradas fora de bloco_exp.
 	exp {-> exp} = {termo_or} termo_or {-> termo_or.exp};
 
 	// Operadores lógicos 
-	// Gustavo: Corrigi o rótulo para {or}.
 	termo_or {-> exp} =
 		{termo_and} termo_and {-> termo_and.exp}
 		| {or} termo_or bool_or termo_and {-> New exp.or(termo_or.exp, termo_and.exp)};
 	
-	// Gustavo: Corrigi o rótulo para {and}.
 	termo_and {-> exp} =
 		{termo_eq} termo_eq {-> termo_eq.exp}
 		| {and} termo_and bool_and termo_eq {-> New exp.and(termo_and.exp, termo_eq.exp)};
@@ -160,17 +154,23 @@ Productions
 		| {sub} parcela sub fator {-> New exp.sub(parcela.exp, fator.exp)};
 	
 	fator {-> exp} =
+		{unario} unario {-> unario.exp}
+		| {mult} fator mult unario {-> New exp.mult(fator.exp, unario.exp)}
+		| {divisao_real} fator divisao_real unario {-> New exp.divisao_real(fator.exp, unario.exp)}
+		| {divisao_inteira} fator divisao_inteira unario {-> New exp.divisao_inteira(fator.exp, unario.exp)}
+		| {resto} fator resto unario {-> New exp.resto(fator.exp, unario.exp)};
+
+	// A potência tem precedência maior que os operadores unários.
+	unario {-> exp} =
 		{pot} pot {-> pot.exp}
-		| {mult} fator mult pot {-> New exp.mult(fator.exp, pot.exp)}
-		| {divisao_real} fator divisao_real pot {-> New exp.divisao_real(fator.exp, pot.exp)}
-		| {divisao_inteira} fator divisao_inteira pot {-> New exp.divisao_inteira(fator.exp, pot.exp)}
-		| {resto} fator resto pot {-> New exp.resto(fator.exp, pot.exp)};
+		| {menos} sub unario {-> New exp.menos(unario.exp)}
+		| {not} bool_not unario {-> New exp.not(unario.exp)};
 		
 	pot {-> exp} =
-		{expoente} expoente {-> expoente.exp}
+		{termo_par} termo_par {-> termo_par.exp}
 		|{potenciacao} pot potencia expoente {-> New exp.potenciacao(pot.exp, expoente.exp)};
 		
-	// Gustavo: Fiz o operando voltar a expoente para permitir unários encadeados, como - - 1 e ¬ ¬ V.
+	// Permite expoentes com unários encadeados, preservando a associatividade da potência à esquerda.
 	expoente {-> exp} =
 		{termo_par} termo_par {-> termo_par.exp}
 		| {menos} sub expoente {-> New exp.menos(expoente.exp)}
@@ -189,7 +189,6 @@ Productions
 	if {-> if} = {if} barra_dupla [primeira_exp]:exp igual [segunda_exp]:exp {-> New if.if(primeira_exp.exp, segunda_exp.exp)};
 	
 	// Chamada de função
-	// Gustavo: Usei nome_funcao nas chamadas para aceitar nomes como SOMA[1 | 2].
 	chamada {-> exp} = {chamada_func} nome_funcao colch_esq lista_args colch_dir {-> New exp.chamada_func(nome_funcao.nome_funcao, [lista_args.arg])};
 	
 	lista_args {-> arg*} =
@@ -199,17 +198,13 @@ Productions
 	arg {-> arg} =
 		{arg_exp} exp {-> New arg.exp(exp.exp)}
 		| {arg_func} id_funcao {-> New arg.arg_func(id_funcao)};
-	// Gustavo: Mantive nomes maiúsculos isolados como id_const em exp para evitar ambiguidade
-	// entre constante e função como argumento;
 		
 	outros_args {-> arg} = {arg_separado} separador_param arg {-> arg.arg};
 	
 	// Bloco de expressão (Escopo)
-	// Gustavo: Troquei dec_const por dec_const+ para aceitar várias constantes antes da expressão final.
 	bloco_exp {-> exp} = {escopo} colch_esq dec_const+ exp colch_dir {-> New exp.escopo([dec_const], exp.exp)};
 	
 	// Declaração de uma constante
-	// Gustavo: Troquei termo_or por exp no inicializador para seguir a produção do PDF.
 	dec_const {-> dec_const} = {dec_const} [primeiro_esq]:colch_esq tipo id_constante [segundo_esq]:colch_esq exp [primeiro_dir]:colch_dir [segundo_dir]:colch_dir {-> New dec_const.dec_const(tipo.tipo, id_constante, exp.exp)};
 	
 	// Valores finais
