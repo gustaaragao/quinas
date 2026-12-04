@@ -1,0 +1,16 @@
+[numero Fibonacci[numero num] :
+	[
+		[
+			|| num << 0 = 0
+			|| num == 0 = 0
+			|| num == 1 = 1
+			|| # = Fibonacci[num - 1] + Fibonacci[num - 2]
+		]
+	]
+]
+
+++[numero Principal[] : 
+	[
+		Fibonacci[10]
+	]
+]

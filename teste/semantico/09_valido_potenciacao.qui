@@ -1,0 +1,14 @@
+[ numero Potaleatoria [ numero base | numero expoente ] :
+	[
+		[
+			[numero ALEATORIO [base + expoente]]
+			ALEATORIO´base´ALEATORIO
+		]
+	]
+]
+
+++ [ numero Principal[] :
+	[
+		Potaleatoria[2 | 3]
+	]
+]

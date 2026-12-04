@@ -1,0 +1,36 @@
+-- Teste valido: funcoes de alta ordem, assinatura aninhada e recursao
+[numero Fatorial [numero nn] :
+  [
+    [
+      || <nn == 0> = 1
+      || # = <nn . Fatorial [<nn - 1>]>
+    ]
+  ]
+]
+
+[numero Dobro [numero xx] :
+  [ <xx . 2> ]
+]
+
+[numero AplicaUnario [numero valor | numero Func [numero]] :
+  [ Func [valor] ]
+]
+
+[numero Composicao [numero valor | numero FuncUm [numero] | numero FuncDois [numero]] :
+  [ FuncUm [FuncDois [valor]] ]
+]
+
+[numero MetaExecutor [numero nn | numero Executor [numero | numero SubFunc [numero]] | numero Alvo [numero]] :
+  [ Executor [nn | Alvo] ]
+]
+
+++ [numero Principal [] :
+  [
+    [
+      [numero RESULTADOUM [Composicao [1,5 | Dobro | Seno]]]
+      [numero RESULTADODOIS [MetaExecutor [10 | AplicaUnario | Dobro]]]
+      [numero FAT [Fatorial [5]]]
+      < <RESULTADOUM + RESULTADODOIS> + FAT>
+    ]
+  ]
+]
