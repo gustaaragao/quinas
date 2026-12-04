@@ -1,8 +1,27 @@
-[numero Funcao [booleano Minhafuncao [numero | booleano Outrafuncao[numero]] | numero um | booleano Novafuncao[numero]] : 
-	[
-		[
-			[booleano VALOR [Minhafuncao[1 | Novafuncao]]]
-			VALOR >> um
-		]
-	]
+/--
+Programa 1:
+Funções para verificar se existe divisores de um número em um determinado intervalo e para verificar se um número é primo
+--/
+[ booleano TemDivisor [numero dividendo | numero limitesuperior | numero limiteinferior] :
+    [
+        [
+            || <limiteinferior >> limitesuperior> = F
+            || <dividendo \ limitesuperior == 0 v dividendo \ limiteinferior == 0> = V
+            || # = TemDivisor [dividendo | limitesuperior - 1 | limiteinferior + 1]
+        ]
+    ]
+]
+
+[ booleano Primo [numero nu] :
+    [
+        [
+            || <nu == 1 v nu == 0> = F
+            || # = ¬TemDivisor [nu | nu - 1 | 2]
+        ]
+    ]
+]
+
+-- Função Principal Main
+++ [ booleano Main [] :
+    [ Primo [12233445] ]
 ]
