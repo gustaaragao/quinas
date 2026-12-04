@@ -19,18 +19,10 @@ public class Main {
         String arquivo = "teste/teste.qui";
         boolean mostrarDisplay = false;
         boolean mostrarAst = false;
-        boolean mostrarTabela = false;
+        boolean mostrarTabela = true;
 
         for (String arg : args) {
-            if ("--display".equals(arg)) {
-                mostrarDisplay = true;
-            } else if ("--ast".equals(arg)) {
-                mostrarAst = true;
-            } else if ("--tabela".equals(arg)) {
-                mostrarTabela = true;
-            } else {
-                arquivo = arg;
-            }
+            arquivo = arg;
         }
 
         boolean guiAtiva = mostrarDisplay && !GraphicsEnvironment.isHeadless();
@@ -64,7 +56,8 @@ public class Main {
             }
 
             if (semantico.possuiErros()) {
-                System.err.println(VERMELHO_NEGRITO + "Erros semânticos encontrados (" + semantico.getErros().size() + "):" + RESET);
+                System.err.println(VERMELHO_NEGRITO + "Erros semânticos encontrados (" + semantico.getErros().size()
+                        + "):" + RESET);
                 for (String erro : semantico.getErros()) {
                     System.err.println(VERMELHO + "  * " + erro + RESET);
                 }
