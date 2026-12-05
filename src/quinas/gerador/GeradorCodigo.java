@@ -75,29 +75,29 @@ public class GeradorCodigo extends DepthFirstAdapter {
 
         // Funções Predefinidas de Seno, Cosseno, Tangente e Log
         codigo.append("// Funções matemáticas predefinidas de Quinas\n");
-        codigo.append("static inline ld q_Seno(ld x) { return sinl(x); }\n");
-        codigo.append("static inline ld q_Cosseno(ld x) { return cosl(x); }\n");
-        codigo.append("static inline ld q_Tangente(ld x) { return tanl(x); }\n");
-        codigo.append("static inline ld q_Logaritmo(ld x) { return log10l(x); }\n");
+        codigo.append("inline ld q_Seno(ld x) { return sinl(x); }\n");
+        codigo.append("inline ld q_Cosseno(ld x) { return cosl(x); }\n");
+        codigo.append("inline ld q_Tangente(ld x) { return tanl(x); }\n");
+        codigo.append("inline ld q_Logaritmo(ld x) { return log10l(x); }\n");
 
         // Funções auxiliar de Leitura
         codigo.append("// Funções auxiliares de Leitura\n");
         // 1. Ler um número
-        codigo.append("static inline ld q__ler_numero(const char *nome) { ");
+        codigo.append("inline ld q__ler_numero(const char *nome) { ");
         codigo.append("printf(\"%s (inteiro) = \", nome); ld valor; scanf(\"%Lf\", &valor); return valor; }\n");
         // 2. Ler um booleano
-        codigo.append("static inline bool q__ler_booleano(const char *nome) { ");
+        codigo.append("inline bool q__ler_booleano(const char *nome) { ");
         codigo.append("printf(\"%s (booleano) = \", nome); int valor; scanf(\"%d\", &valor); return (valor != 0); }\n");
 
         // Funções para facilitar a operações
         codigo.append("// Funções para facilitar a operações\n");
         codigo.append("// 1. Divisão Inteira e Resto\n");
-        codigo.append("static inline ld q__div_int(ld a, ld b) { return truncl(truncl(a) / truncl(b)); }\n");
-        codigo.append("static inline ld q__resto(ld a, ld b) { return fmodl(truncl(a), truncl(b)); }\n");
+        codigo.append("inline ld q__div_int(ld a, ld b) { return truncl(truncl(a) / truncl(b)); }\n");
+        codigo.append("inline ld q__resto(ld a, ld b) { return fmodl(truncl(a), truncl(b)); }\n");
         codigo.append("// 2. Comparação\n");
-        codigo.append("static inline bool q__eq(ld a, ld b) { return fabsl(a - b) <= EPS; }\n");
-        codigo.append("static inline bool q__gt(ld a, ld b) { return (a - b) > EPS; }\n");
-        codigo.append("static inline bool q__lt(ld a, ld b) { return (b - a) > EPS; }\n\n");
+        codigo.append("inline bool q__eq(ld a, ld b) { return fabsl(a - b) <= EPS; }\n");
+        codigo.append("inline bool q__gt(ld a, ld b) { return (a - b) > EPS; }\n");
+        codigo.append("inline bool q__lt(ld a, ld b) { return (b - a) > EPS; }\n\n");
 
         List<ADecFuncaoDecFuncao> funcoes = new ArrayList<>();
         for (PDecFuncao dec : node.getDecFuncao()) {
